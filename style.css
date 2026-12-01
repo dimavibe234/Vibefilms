@@ -2494,3 +2494,78 @@ body.light .pp-avatar-wrap img { background: #fff; }
 }
 .anketa-section { display: none; }
 .anketa-section.active { display: block; animation: fadeUp 0.25s ease; }
+/* ——— ТОП-БАР (телефон) ——— */  
+.pf-topbar { display:none; position:sticky; top:0; z-index:40;  
+  height:56px; padding:0 12px; align-items:center; gap:12px;  
+  background:#111; border-bottom:1px solid #222; }  
+.pf-logo { font-weight:700; font-size:18px; color:#fff; text-decoration:none; flex:1; }  
+.pf-topbar-actions { display:flex; gap:6px; }  
+.pf-icon { background:none; border:0; color:#fff; font-size:20px;  
+  width:40px; height:40px; border-radius:10px; cursor:pointer; }  
+.pf-icon:active { background:#222; }
+
+/* бургер — 3 полоски */  
+.pf-burger { width:44px; height:44px; background:none; border:0; cursor:pointer;  
+  display:flex; flex-direction:column; justify-content:center; gap:5px; padding:10px; }  
+.pf-burger span { display:block; height:2px; background:#fff; border-radius:2px; }  
+
+/* ——— DRAWER (выезжающее меню) ——— */  
+.pf-drawer { position:fixed; top:0; left:0; bottom:0; width:min(82vw,320px);  
+  background:#151515; z-index:60; transform:translateX(-100%);  
+  transition:transform .22s ease; padding:16px 8px; overflow-y:auto; }  
+.pf-drawer.open { transform:translateX(0); }  
+.pf-drawer-head { display:flex; align-items:center; justify-content:space-between;  
+  padding:4px 8px 16px; font-weight:700; }  
+.pf-navlink { display:flex; align-items:center; gap:12px;  
+  height:52px; padding:0 12px; border-radius:10px;  
+  color:#ddd; text-decoration:none; font-size:16px; }  
+.pf-navlink.active { background:#242424; color:#fff; }  
+.pf-navlink:active { background:#2a2a2a; }  
+.pf-sep { border:0; border-top:1px solid #2a2a2a; margin:12px 8px; }
+
+.pf-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.5);  
+  z-index:50; opacity:0; pointer-events:none; transition:opacity .22s; }  
+.pf-backdrop.open { opacity:1; pointer-events:auto; }
+
+/* ——— BOTTOM SHEET (фильтры снизу) ——— */  
+.pf-sheet { position:fixed; left:0; right:0; bottom:0; z-index:60;  
+  background:#151515; border-radius:18px 18px 0 0;  
+  max-height:82vh; display:flex; flex-direction:column;  
+  transform:translateY(100%); transition:transform .25s ease; }  
+.pf-sheet.open { transform:translateY(0); }  
+.pf-sheet-grab { width:40px; height:4px; background:#3a3a3a;  
+  border-radius:2px; margin:8px auto; }  
+.pf-sheet-head { display:flex; justify-content:space-between; align-items:center;  
+  padding:4px 16px 12px; }  
+.pf-sheet-body { padding:0 16px; overflow-y:auto; flex:1; }  
+.pf-sheet-foot { display:flex; gap:10px; padding:12px 16px 20px;  
+  border-top:1px solid #222; }  
+.pf-group { margin-bottom:18px; }  
+.pf-group-title { font-size:13px; color:#888; margin-bottom:8px; }  
+.pf-chips { display:flex; flex-wrap:wrap; gap:8px; }  
+.pf-chip { height:36px; padding:0 14px; border-radius:18px;  
+  background:#222; color:#ddd; border:1px solid #2e2e2e; font-size:14px; cursor:pointer; }  
+.pf-chip.on { background:#3a5cff; color:#fff; border-color:#3a5cff; }  
+.pf-select { width:100%; height:44px; border-radius:10px; background:#222;  
+  color:#fff; border:1px solid #2e2e2e; padding:0 12px; }  
+.pf-btn { height:46px; border-radius:12px; font-size:15px; cursor:pointer;  
+  border:0; padding:0 18px; }  
+.pf-btn.ghost { background:#222; color:#ddd; }  
+.pf-btn.solid { background:#3a5cff; color:#fff; flex:1; }  
+.pf-badge { background:#3a5cff; color:#fff; border-radius:10px;  
+  padding:1px 7px; font-size:12px; margin-left:4px; }
+
+/* липкая панель снизу на телефоне */  
+.pf-mobile-bar { display:none; position:sticky; bottom:0; z-index:30;  
+  gap:8px; padding:8px 12px; background:#111; border-top:1px solid #222; }  
+
+/* ——— МЕДИАЗАПРОСЫ ——— */  
+@media (max-width: 768px) {  
+  .pf-topbar { display:flex; }  
+  .pf-mobile-bar { display:flex; }  
+  /* старое горизонтальное меню скрыть */  
+  .nav-desktop, header .nav > a:not(.pf-navlink) { display:none !important; }  
+}  
+@media (min-width: 769px) {  
+  .pf-drawer, .pf-backdrop, .pf-sheet { display:none !important; }  
+}  

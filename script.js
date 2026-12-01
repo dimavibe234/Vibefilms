@@ -3631,6 +3631,78 @@ function initPeopleModule() {
 
   updateAnketaButtonState();
 }
+(function () {  
+  const burger   = document.getElementById('pfBurger');  
+  const drawer   = document.getElementById('pfDrawer');  
+  const backdrop = document.getElementById('pfBackdrop');  
+  const closeD   = document.getElementById('pfDrawerClose');
+
+  function lockScroll(on) {  
+    document.body.style.overflow = on ? 'hidden' : '';  
+  }  
+  function openDrawer() {  
+    drawer.classList.add('open');  
+    backdrop.classList.add('open');  
+    burger.setAttribute('aria-expanded', 'true');  
+    drawer.setAttribute('aria-hidden', 'false');  
+    lockScroll(true);  
+  }  
+  function closeDrawer() {  
+    drawer.classList.remove('open');  
+    backdrop.classList.remove('open');  
+    burger.setAttribute('aria-expanded', 'false');  
+    drawer.setAttribute('aria-hidden', 'true');  
+    lockScroll(false);  
+  }  
+  burger   && burger.addEventListener('click', openDrawer);  
+  closeD   && closeD.addEventListener('click', closeDrawer);  
+  backdrop && backdrop.addEventListener('click', closeDrawer);  
+  document.addEventListener('keydown', e => {  
+    if (e.key === 'Escape') { closeDrawer(); closeSheet(); }  
+  });  
+  drawer && drawer.querySelectorAll('.pf-navlink').forEach(a =>  
+    a.addEventListener('click', closeDrawer));
+
+  /* ——— BOTTOM SHEET ——— */  
+  const sheet    = document.getElementById('pfSheet');  
+  const openBtns = [  
+    document.getElementById('pfOpenSheet'),  
+    document.getElementById('pfOpenSheet2')  
+  ];  
+  const closeS   = document.getElementById('pfSheetClose');
+
+  function openSheet() {  
+    sheet.classList.add('open');  
+    backdrop.classList.add('open');  
+    sheet.setAttribute('aria-hidden', 'false');  
+    lockScroll(true);  
+  }  
+  function closeSheet() {  
+    sheet.classList.remove('open');  
+    if (!drawer.classList.contains('open')) {  
+      backdrop.classList.remove('open');  
+      lockScroll(false);  
+    }  
+    sheet.setAttribute('aria-hidden', 'true');  
+  }  
+  openBtns.forEach(b => b && b.addEventListener('click', openSheet));  
+  closeS && closeS.addEventListener('click', closeSheet);  
+  backdrop && backdrop.addEventListener('click', closeSheet);
+
+  /* чипсы — переключение */  
+  document.querySelectorAll('.pf-chip').forEach(chip =>  
+    chip.addEventListener('click', () => chip.classList.toggle('on')));
+
+  /* свайп вниз — закрыть sheet */  
+  let startY = 0;  
+  sheet && sheet.addEventListener('touchstart', e => {  
+    startY = e.touches[0].clientY;  
+  }, { passive: true });  
+  sheet && sheet.addEventListener('touchmove', e => {  
+    const dy = e.touches[0].clientY - startY;  
+    if (dy > 80) closeSheet();  
+  }, { passive: true });  
+})();  
 
 // ============================================================  
 // КОНЕЦ ЧАСТИ 3 — файл завершён                                  
