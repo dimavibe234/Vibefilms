@@ -11,6 +11,413 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" defer></script>
+
+  <style>
+  /* ═══════════════════════════════════════════════════════════ */
+  /* ВСТРОЕННЫЕ СТИЛИ — перебивают style.css через !important   */
+  /* ═══════════════════════════════════════════════════════════ */
+
+  /* Эмодзи-шрифт */
+  .mg-ico, .qc-mark, .mc-ico, .nav-ico, .di-ico, .tab-ico,
+  .hi-ico, .bp-ico, .pl-ico, .qc-arrow, .f-ico {
+    font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color",sans-serif !important;
+    font-style: normal !important;
+  }
+
+  /* ─── БУРГЕР ─── */
+  .main-nav { display: none !important; }
+  .burger-btn {
+    display: flex !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 11px 9px !important;
+    border-radius: 11px !important;
+    background: var(--bg-card, #161a23) !important;
+    border: 1px solid var(--border, #2a2f3a) !important;
+    color: var(--text, #e8eaed) !important;
+    cursor: pointer !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    flex-shrink: 0 !important;
+  }
+  .burger-btn span {
+    display: block !important;
+    height: 2px !important;
+    background: currentColor !important;
+    border-radius: 2px !important;
+    transition: transform .25s, opacity .2s !important;
+  }
+  .burger-btn.open span:nth-child(1) { transform: translateY(8px) rotate(45deg) !important; }
+  .burger-btn.open span:nth-child(2) { opacity: 0 !important; }
+  .burger-btn.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg) !important; }
+
+  .top-bar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .top-bar .logo { flex-shrink: 0 !important; }
+  .top-bar .actions { margin-left: auto !important; display: flex !important; align-items: center !important; gap: 6px !important; }
+
+  .drawer-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 199 !important;
+    background: rgba(0,0,0,.7) !important;
+    backdrop-filter: blur(4px) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity .25s !important;
+  }
+  .drawer-backdrop.open { opacity: 1 !important; pointer-events: auto !important; }
+
+  .mobile-drawer {
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; bottom: 0 !important;
+    z-index: 200 !important;
+    width: min(82vw, 320px) !important;
+    background: var(--bg-card, #161a23) !important;
+    border-right: 1px solid var(--border, #2a2f3a) !important;
+    padding: 18px 12px !important;
+    overflow-y: auto !important;
+    transform: translateX(-102%) !important;
+    visibility: hidden !important;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility .3s !important;
+    box-shadow: 20px 0 60px rgba(0,0,0,.55) !important;
+  }
+  .mobile-drawer.open {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+  }
+  .drawer-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 6px 16px !important;
+    border-bottom: 1px solid var(--border, #2a2f3a) !important;
+    margin-bottom: 10px !important;
+  }
+  .drawer-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    padding: 13px 14px !important;
+    border-radius: 12px !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-muted, #9aa1ae) !important;
+    font-size: 0.94rem !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    margin-bottom: 3px !important;
+    transition: background .15s, color .15s !important;
+  }
+  .drawer-item:hover { background: rgba(255,255,255,.06) !important; color: var(--text, #e8eaed) !important; }
+  .drawer-item.active {
+    background: linear-gradient(135deg, var(--accent, #6366f1), var(--accent-hover, #8b5cf6)) !important;
+    color: #fff !important;
+  }
+  .di-ico {
+    width: 24px !important;
+    text-align: center !important;
+    font-size: 1.15rem !important;
+    flex-shrink: 0 !important;
+  }
+  .drawer-divider {
+    height: 1px !important;
+    background: var(--border, #2a2f3a) !important;
+    margin: 12px 6px !important;
+  }
+
+  /* ─── ЖАНРЫ КИНО (#moods) ─── */
+  .mood-grid, #moods {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    grid-template-columns: none !important;
+  }
+  .mood-grid > button, #moods > button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 10px 16px !important;
+    border-radius: 999px !important;
+    gap: 8px !important;
+    border: 1px solid rgba(255,255,255,.1) !important;
+    background: rgba(255,255,255,.04) !important;
+    color: #e8eaed !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-direction: row !important;
+    margin: 0 !important;
+    transition: all .2s ease !important;
+    cursor: pointer !important;
+  }
+  .mood-grid > button .mg-ico, #moods > button .mg-ico {
+    display: inline-flex !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  .mood-grid > button .mg-lbl, #moods > button .mg-lbl {
+    font-size: 0.88rem !important;
+    white-space: nowrap !important;
+    max-width: none !important;
+  }
+  .mood-grid > button:hover, #moods > button:hover {
+    border-color: #8b5cf6 !important;
+    transform: translateY(-2px) !important;
+    color: #fff !important;
+  }
+  .mood-grid > button.active, #moods > button.active {
+    background: linear-gradient(135deg,#6366f1,#8b5cf6) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+  }
+  .mood-grid > button .mg-ico:empty, #moods > button .mg-ico:empty { display: none !important; }
+
+  /* ─── НАСТРОЕНИЯ ИГР (#game-moods) ─── */
+  .mood-chips, #game-moods {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    grid-template-columns: none !important;
+  }
+  #game-moods > button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 10px 16px !important;
+    border-radius: 999px !important;
+    gap: 8px !important;
+    border: 1px solid rgba(255,255,255,.1) !important;
+    background: rgba(255,255,255,.04) !important;
+    color: #e8eaed !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    transition: all .2s ease !important;
+    cursor: pointer !important;
+  }
+  #game-moods > button .mc-ico {
+    display: inline-flex !important;
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  #game-moods > button .mc-lbl {
+    font-size: 0.88rem !important;
+    white-space: nowrap !important;
+  }
+  #game-moods > button:hover {
+    border-color: #8b5cf6 !important;
+    transform: translateY(-2px) !important;
+    color: #fff !important;
+  }
+  #game-moods > button.active {
+    background: linear-gradient(135deg,#6366f1,#8b5cf6) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+  }
+
+  /* ─── БЫСТРЫЙ СТАРТ ─── */
+  .quick-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+  .quick-card {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 16px !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    background: rgba(255,255,255,.03) !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: all .2s ease !important;
+    width: 100% !important;
+    color: #e8eaed !important;
+  }
+  .quick-card:hover {
+    border-color: #8b5cf6 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 28px rgba(99,102,241,.25) !important;
+  }
+  .quick-card .qc-mark {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    border-radius: 12px !important;
+    font-size: 1.6rem !important;
+    line-height: 1 !important;
+    background: linear-gradient(135deg, rgba(99,102,241,.22), rgba(139,92,246,.22)) !important;
+    border: none !important;
+    flex-shrink: 0 !important;
+  }
+  .quick-card .qc-mark:empty { display: none !important; }
+  .quick-card .qc-body { flex: 1 !important; min-width: 0 !important; }
+  .quick-card .qc-title {
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    color: #e8eaed !important;
+    margin-bottom: 3px !important;
+    line-height: 1.25 !important;
+  }
+  .quick-card .qc-sub {
+    font-size: 0.8rem !important;
+    color: #9aa1ae !important;
+    line-height: 1.3 !important;
+  }
+  .quick-card .qc-arrow {
+    font-size: 1.2rem !important;
+    color: #8b9dff !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* ─── ПОДСКАЗКИ НЕЙРОСЕТИ ─── */
+  .ai-hints {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .ai-hint-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    background: rgba(255,255,255,.03) !important;
+    color: #e8eaed !important;
+    cursor: pointer !important;
+    transition: all .2s ease !important;
+    text-align: left !important;
+  }
+  .ai-hint-chip:hover {
+    border-color: #8b5cf6 !important;
+    transform: translateY(-1px) !important;
+  }
+  .ai-hint-chip .hi-ico {
+    font-size: 1.3rem !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+  }
+  .ai-hint-chip .hi-body { text-align: left !important; }
+  .ai-hint-chip .hi-title {
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    color: #e8eaed !important;
+    margin-bottom: 1px !important;
+  }
+  .ai-hint-chip .hi-sub {
+    font-size: 0.72rem !important;
+    color: #9aa1ae !important;
+  }
+
+  /* ─── ТАБЫ ПОИСК/НЕЙРОСЕТЬ ─── */
+  .tab-btn .tab-ico {
+    font-size: 1.1rem !important;
+    line-height: 1 !important;
+    margin-right: 4px !important;
+  }
+
+  /* ─── ФИЛЬТРЫ (фильмы и игры) ─── */
+  .filters-panel {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 14px !important;
+  }
+  .filter-item label {
+    display: block !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    color: #9aa1ae !important;
+    margin-bottom: 6px !important;
+  }
+  .filter-select {
+    width: 100% !important;
+    padding: 11px 14px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255,255,255,.1) !important;
+    background: rgba(255,255,255,.04) !important;
+    color: #e8eaed !important;
+    font-size: 0.88rem !important;
+    cursor: pointer !important;
+  }
+  .filter-select:focus {
+    outline: none !important;
+    border-color: #8b5cf6 !important;
+  }
+  .filter-select option {
+    background: #161a23 !important;
+    color: #e8eaed !important;
+  }
+
+  /* ─── ТАБЫ КИНО / СЕРИАЛЫ / МУЛЬТИКИ ─── */
+  .type-switch {
+    display: flex !important;
+    gap: 8px !important;
+    max-width: 560px !important;
+    margin: 0 auto 22px !important;
+    padding: 6px !important;
+    background: rgba(255,255,255,.03) !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    border-radius: 16px !important;
+  }
+  .type-switch button {
+    flex: 1 !important;
+    padding: 13px 10px !important;
+    border-radius: 11px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #9aa1ae !important;
+    font-size: 0.9rem !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    transition: all .22s ease !important;
+  }
+  .type-switch button:hover { color: #e8eaed !important; }
+  .type-switch button.active {
+    background: linear-gradient(135deg,#6366f1,#8b5cf6) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    box-shadow: 0 8px 20px rgba(99,102,241,.35) !important;
+  }
+
+  /* ─── КОМПАКТНАЯ ШАПКА ─── */
+  @media (max-width: 480px) {
+    .top-bar { padding: 10px 12px !important; gap: 8px !important; }
+    .top-bar .logo-text { display: none !important; }
+    .actions .btn-text span:not(.pl-ico) { display: none !important; }
+    .actions .btn-text { padding: 8px 10px !important; }
+    .type-switch button { padding: 11px 6px !important; font-size: 0.82rem !important; }
+    .quick-grid { grid-template-columns: 1fr !important; }
+    .quick-card { padding: 14px !important; }
+    .quick-card .qc-mark { width: 42px !important; height: 42px !important; font-size: 1.4rem !important; }
+  }
+
+  /* ─── ФИКС ЗАДВОЕННЫХ ИД ─── */
+  #pc-cpu-input, #pc-gpu-input {
+    width: 100% !important;
+  }
+  </style>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -102,6 +509,7 @@
   </nav>
 
   <main class="container">
+    <!-- ═══ ФИЛЬМЫ ═══ -->
     <section id="section-movies" class="main-section active">
       <div class="hero-block">
         <h1 class="hero-title">Что посмотрим?</h1>
@@ -183,37 +591,38 @@
           <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Фильтры</div>
           <div class="filters-panel">
             <div class="filter-item">
-              <label for="rating-filter">Рейтинг от</label>
+              <label for="rating-filter"> Рейтинг от</label>
               <div class="filter-range">
                 <input type="range" id="rating-filter" min="0" max="10" step="0.5" value="0">
                 <span id="rating-value" class="ri-val">0</span>
               </div>
             </div>
             <div class="filter-item">
-              <label for="year-filter">Год от</label>
+              <label for="year-filter"> Год от</label>
               <input type="number" id="year-filter" min="1900" max="2100" value="1900">
             </div>
             <div class="filter-item filter-checks">
-              <label class="check-row"><input type="checkbox" id="filter-unwatched"><span>Только непросмотренные</span></label>
-              <label class="check-row"><input type="checkbox" id="filter-new"><span>Только новинки</span></label>
+              <label class="check-row"><input type="checkbox" id="filter-unwatched"><span> Только непросмотренные</span></label>
+              <label class="check-row"><input type="checkbox" id="filter-new"><span> Только новинки</span></label>
             </div>
           </div>
         </div>
       </div>
 
       <div class="type-switch" id="type-switch" style="display: none;">
-        <button type="button" data-type="movie" class="active">Фильмы</button>
-        <button type="button" data-type="series">Сериалы</button>
-        <button type="button" data-type="cartoon">Мультики</button>
+        <button type="button" data-type="movie" class="active"> Фильмы</button>
+        <button type="button" data-type="series"> Сериалы</button>
+        <button type="button" data-type="cartoon"> Мультики</button>
       </div>
 
       <div id="results" class="results" aria-live="polite"></div>
       <button type="button" id="load-more" class="load-more" style="display: none;">Показать ещё</button>
     </section>
 
+    <!-- ═══ ИГРЫ (переработано так же!) ═══ -->
     <section id="section-games" class="main-section">
       <div class="hero-block">
-        <h1 class="hero-title">Во что поиграем?</h1>
+        <h1 class="hero-title"> Во что поиграем?</h1>
         <p class="hero-subtitle">Найди игру по названию или опиши нейросети, какое настроение тебе сейчас по душе.</p>
       </div>
 
@@ -243,12 +652,48 @@
 
           <div class="section-title" style="margin-top:16px;"><span class="st-dot" aria-hidden="true"></span>Готовые подсказки</div>
           <div class="ai-hints">
-            <button type="button" class="ai-hint-chip" data-query="хочу расслабиться и отдохнуть"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">Расслабиться</div><div class="hi-sub">casual · chill</div></div></button>
-            <button type="button" class="ai-hint-chip" data-query="игра с глубоким сюжетом и выборами"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">Глубокий сюжет</div><div class="hi-sub">narrative · choice</div></div></button>
-            <button type="button" class="ai-hint-chip" data-query="сложная игра с высокой сложностью как Dark Souls"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">Хардкор</div><div class="hi-sub">souls-like · challenge</div></div></button>
-            <button type="button" class="ai-hint-chip" data-query="короткая игра на вечер до 5 часов"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">На вечер</div><div class="hi-sub">short · до 5 часов</div></div></button>
-            <button type="button" class="ai-hint-chip" data-query="игра для компании с друзьями онлайн"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">С друзьями</div><div class="hi-sub">co-op · multiplayer</div></div></button>
-            <button type="button" class="ai-hint-chip" data-query="самая лучшая игра всех времен"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">Шедевр</div><div class="hi-sub">top-rated · classic</div></div></button>
+            <button type="button" class="ai-hint-chip" data-query="хочу расслабиться и отдохнуть">
+              <span class="hi-ico" aria-hidden="true"></span>
+              <div class="hi-body">
+                <div class="hi-title">Расслабиться</div>
+                <div class="hi-sub">casual · chill</div>
+              </div>
+            </button>
+            <button type="button" class="ai-hint-chip" data-query="игра с глубоким сюжетом и выборами">
+              <span class="hi-ico" aria-hidden="true"></span>
+              <div class="hi-body">
+                <div class="hi-title">Глубокий сюжет</div>
+                <div class="hi-sub">narrative · choice</div>
+              </div>
+            </button>
+            <button type="button" class="ai-hint-chip" data-query="сложная игра с высокой сложностью как Dark Souls">
+              <span class="hi-ico" aria-hidden="true"></span>
+              <div class="hi-body">
+                <div class="hi-title">Хардкор</div>
+                <div class="hi-sub">souls-like · challenge</div>
+              </div>
+            </button>
+            <button type="button" class="ai-hint-chip" data-query="короткая игра на вечер до 5 часов">
+              <span class="hi-ico" aria-hidden="true"></span>
+              <div class="hi-body">
+                <div class="hi-title">На вечер</div>
+                <div class="hi-sub">short · до 5 часов</div>
+              </div>
+            </button>
+            <button type="button" class="ai-hint-chip" data-query="игра для компании с друзьями онлайн">
+              <span class="hi-ico" aria-hidden="true"></span>
+              <div class="hi-body">
+                <div class="hi-title">С друзьями</div>
+                <div class="hi-sub">co-op · multiplayer</div>
+              </div>
+            </button>
+            <button type="button" class="ai-hint-chip" data-query="самая лучшая игра всех времен">
+              <span class="hi-ico" aria-hidden="true"></span>
+              <div class="hi-body">
+                <div class="hi-title">Шедевр</div>
+                <div class="hi-sub">top-rated · classic</div>
+              </div>
+            </button>
           </div>
         </div>
 
@@ -290,17 +735,17 @@
           <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Фильтры</div>
           <div class="filters-panel filters-games">
             <div class="filter-item">
-              <label for="game-price-filter">Цена</label>
+              <label for="game-price-filter">🏷 Цена</label>
               <select id="game-price-filter" class="filter-select">
                 <option value="all">Любая</option>
-                <option value="free">Бесплатные</option>
+                <option value="free"> Бесплатные</option>
                 <option value="under10">До 10 $</option>
                 <option value="10to20">10 – 20 $</option>
                 <option value="over20">Дороже 20 $</option>
               </select>
             </div>
             <div class="filter-item">
-              <label for="game-year-filter">Год</label>
+              <label for="game-year-filter"> Год</label>
               <select id="game-year-filter" class="filter-select">
                 <option value="all">Все годы</option>
                 <option value="2020+">2020 и новее</option>
@@ -311,7 +756,7 @@
               </select>
             </div>
             <div class="filter-item">
-              <label for="game-sort-filter">Сортировка</label>
+              <label for="game-sort-filter">↓ Сортировка</label>
               <select id="game-sort-filter" class="filter-select">
                 <option value="popular">Сначала популярные</option>
                 <option value="metacritic">По Metacritic</option>
@@ -337,41 +782,44 @@
       <button type="button" id="games-load-more" class="load-more" style="display: none;">Показать ещё</button>
     </section>
 
+    <!-- ═══ МОЯ ВОЛНА ═══ -->
     <section id="section-wave" class="main-section">
       <div class="hero-block">
-        <h1 class="hero-title">Моя волна</h1>
+        <h1 class="hero-title">〜 Моя волна</h1>
         <p class="hero-subtitle">Персональные рекомендации на основе ваших интересов, избранного и предпочтений</p>
       </div>
       <div class="type-switch" id="wave-switch">
-        <button type="button" data-wave="games" class="active" onclick="switchWaveType('games')">Игры</button>
-        <button type="button" data-wave="movies" onclick="switchWaveType('movies')">Фильмы</button>
+        <button type="button" data-wave="games" class="active" onclick="switchWaveType('games')"> Игры</button>
+        <button type="button" data-wave="movies" onclick="switchWaveType('movies')"> Фильмы</button>
       </div>
       <div id="wave-stats" class="wave-stats"></div>
       <div id="wave-info" class="results-info"></div>
       <div id="wave-results" class="results" aria-live="polite"></div>
     </section>
 
+    <!-- ═══ ИЗБРАННОЕ ═══ -->
     <section id="section-favorites" class="main-section">
       <div class="hero-block">
         <h1 class="hero-title">♥ Избранное</h1>
         <p class="hero-subtitle">Сохранённые игры и фильмы — синхронизируются со всеми устройствами</p>
       </div>
       <div class="type-switch" id="favorites-switch">
-        <button type="button" data-fav="games" class="active" onclick="switchFavoritesType('games')">Игры</button>
-        <button type="button" data-fav="movies" onclick="switchFavoritesType('movies')">Фильмы</button>
+        <button type="button" data-fav="games" class="active" onclick="switchFavoritesType('games')"> Игры</button>
+        <button type="button" data-fav="movies" onclick="switchFavoritesType('movies')"> Фильмы</button>
       </div>
       <div id="favorites-info" class="results-info"></div>
       <div id="favorites-results" class="results" aria-live="polite"></div>
     </section>
 
+    <!-- ═══ ЛЮДИ ═══ -->
     <section id="section-people" class="main-section">
       <div class="hero-block">
-        <h1 class="hero-title">Люди</h1>
+        <h1 class="hero-title"> Люди</h1>
         <p class="hero-subtitle">Анкеты с похожими вкусами — пропускайте и отправляйте заявки в друзья</p>
       </div>
       <div class="type-switch" id="people-switch">
-        <button type="button" data-people="games" class="active" onclick="switchPeopleType('games')">Игры</button>
-        <button type="button" data-people="movies" onclick="switchPeopleType('movies')">Фильмы</button>
+        <button type="button" data-people="games" class="active" onclick="switchPeopleType('games')"> Игры</button>
+        <button type="button" data-people="movies" onclick="switchPeopleType('movies')"> Фильмы</button>
       </div>
       <div class="people-toolbar">
         <div id="people-info" class="results-info" aria-live="polite"></div>
@@ -383,29 +831,31 @@
       <div id="people-results" class="people-results" aria-live="polite"></div>
     </section>
 
+    <!-- ═══ ДРУЗЬЯ ═══ -->
     <section id="section-friends" class="main-section">
       <div class="hero-block">
-        <h1 class="hero-title">Друзья</h1>
+        <h1 class="hero-title"> Друзья</h1>
         <p class="hero-subtitle">Заявки, друзья и переписка — всё синхронизируется через облако</p>
       </div>
       <div class="friends-grid">
         <div class="friends-col">
-          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Входящие заявки</div>
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span> Входящие заявки</div>
           <div id="inbound-list" class="requests-list"></div>
-          <div class="section-title" style="margin-top:24px;"><span class="st-dot" aria-hidden="true"></span>Мои заявки</div>
+          <div class="section-title" style="margin-top:24px;"><span class="st-dot" aria-hidden="true"></span> Мои заявки</div>
           <div id="outbound-list" class="requests-list"></div>
         </div>
         <div class="friends-col">
-          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Мои друзья</div>
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>✓ Мои друзья</div>
           <div id="friends-list" class="friends-list"></div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ═══ НАСТРОЙКИ ═══ -->
   <aside id="settings-panel" class="side-panel" aria-hidden="true">
     <div class="panel-header">
-      <h2>Настройки</h2>
+      <h2>⚙ Настройки</h2>
       <button type="button" id="settings-close" class="btn-icon" aria-label="Закрыть настройки">✕</button>
     </div>
     <div class="setting-group">
@@ -423,29 +873,30 @@
     <div class="setting-group">
       <label>Тема</label>
       <div class="row">
-        <button type="button" class="theme-btn active" data-theme="dark">Тёмная</button>
-        <button type="button" class="theme-btn" data-theme="light">Светлая</button>
+        <button type="button" class="theme-btn active" data-theme="dark"> Тёмная</button>
+        <button type="button" class="theme-btn" data-theme="light">☀ Светлая</button>
       </div>
     </div>
     <div class="setting-group">
       <label>Облако</label>
       <button type="button" id="force-sync-btn" class="reset-btn" style="border-color:#06b6d4;color:#06b6d4;margin-bottom:10px;">
-        Синхронизировать сейчас  
+        ☁ Синхронизировать сейчас  
       </button>
       <div id="force-sync-info" style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:6px;"></div>
     </div>
     <div class="setting-group">
       <label>Мои предпочтения</label>
       <button type="button" id="clear-wave-stats" class="reset-btn" style="border-color:#f59e0b;color:#f59e0b;">
-        Сбросить историю интересов  
+        🗑 Сбросить историю интересов  
       </button>
     </div>
-    <button type="button" id="settings-reset" class="reset-btn">Сбросить оформление</button>
+    <button type="button" id="settings-reset" class="reset-btn">↺ Сбросить оформление</button>
   </aside>
 
+  <!-- ═══ ПЛЕЙЛИСТЫ ═══ -->
   <aside id="playlists-panel" class="side-panel" aria-hidden="true">
     <div class="panel-header">
-      <h2>Плейлисты</h2>
+      <h2>≡ Плейлисты</h2>
       <button type="button" id="playlists-close" class="btn-icon" aria-label="Закрыть плейлисты">✕</button>
     </div>
     <div class="playlist-create">
@@ -455,25 +906,26 @@
     <div id="playlists-list" class="playlists-list"></div>
   </aside>
 
+  <!-- ═══ МОЙ ПК ═══ -->
   <aside id="pc-panel" class="side-panel" aria-hidden="true">
     <div class="panel-header">
-      <h2>Мой компьютер</h2>
+      <h2> Мой компьютер</h2>
       <button type="button" id="pc-close" class="btn-icon" aria-label="Закрыть панель ПК">✕</button>
     </div>
     <div class="setting-group">
-      <label for="pc-cpu-input">Процессор (CPU)</label>
+      <label for="pc-cpu-input"> Процессор (CPU)</label>
       <input type="text" id="pc-cpu-input" class="input" list="cpu-list"
              placeholder="Intel Core i5-12400 / Ryzen 5 5600X">
       <div id="pc-cpu-tier" class="pc-tier"></div>
     </div>
     <div class="setting-group">
-      <label for="pc-gpu-input">Видеокарта (GPU)</label>
+      <label for="pc-gpu-input"> Видеокарта (GPU)</label>
       <input type="text" id="pc-gpu-input" class="input" list="gpu-list"
              placeholder="RTX 3060 / RX 6600 XT">
       <div id="pc-gpu-tier" class="pc-tier"></div>
     </div>
     <div class="setting-group">
-      <label>Оперативная память</label>
+      <label> Оперативная память</label>
       <div class="row" id="pc-ram-row">
         <button type="button" data-ram="4">4 GB</button>
         <button type="button" data-ram="8">8 GB</button>
@@ -482,12 +934,13 @@
         <button type="button" data-ram="64">64 GB</button>
       </div>
     </div>
-    <button type="button" id="pc-save" class="btn-primary" style="width:100%; margin-top:14px;">Сохранить ПК</button>
+    <button type="button" id="pc-save" class="btn-primary" style="width:100%; margin-top:14px;"> Сохранить ПК</button>
     <div style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:10px;">
-      Синхронизируется со всеми устройствами через Firebase  
+      ☁ Синхронизируется со всеми устройствами через Firebase  
     </div>
   </aside>
 
+  <!-- ═══ МОДАЛКИ ═══ -->
   <div id="movie-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-content">
       <button type="button" id="movie-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
@@ -506,7 +959,7 @@
     <div class="modal-content" style="max-width:540px;">
       <button type="button" id="profile-modal-close" class="btn-icon modal-close" aria-label="Закрыть профиль">✕</button>
       <div style="padding:24px;">
-        <h2>Профиль</h2>
+        <h2> Профиль</h2>
         <div class="profile-preview" id="profile-preview">
           <div class="pp-banner pb-none" id="profile-preview-banner"></div>
           <div class="pp-body">
@@ -570,15 +1023,11 @@
           <label class="setting-label">Бейдж рядом с ником</label>
           <div class="pick-row" data-group="badge">
             <button type="button" class="pick-btn" data-value="">Без</button>
-            <button type="button" class="pick-btn" data-value=""></button>
-            <button type="button" class="pick-btn" data-value=""></button>
-            <button type="button" class="pick-btn" data-value=""></button>
-            <button type="button" class="pick-btn" data-value=""></button>
-            <button type="button" class="pick-btn" data-value=""></button>
-            <button type="button" class="pick-btn" data-value=""></button>
-            <button type="button" class="pick-btn" data-value=""></button>
-            <button type="button" class="pick-btn" data-value=""></button>
-            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value="star"></button>
+            <button type="button" class="pick-btn" data-value="fire"></button>
+            <button type="button" class="pick-btn" data-value="crown"></button>
+            <button type="button" class="pick-btn" data-value="heart"></button>
+            <button type="button" class="pick-btn" data-value="gem"></button>
           </div>
         </div>
 
@@ -594,7 +1043,7 @@
         </div>
 
         <div id="profile-stats" class="stats-box"></div>
-        <button type="button" id="profile-save-btn" class="btn-primary" style="width:100%; margin-top:20px;">Сохранить</button>
+        <button type="button" id="profile-save-btn" class="btn-primary" style="width:100%; margin-top:20px;"> Сохранить</button>
       </div>
     </div>
   </div>
@@ -603,10 +1052,10 @@
     <div class="modal-content" style="max-width:640px;">
       <button type="button" id="anketa-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
       <div style="padding:24px;">
-        <h2>Анкета</h2>
+        <h2> Анкета</h2>
         <div class="anketa-tabs">
-          <button type="button" class="anketa-tab active" data-anketa="movies">Кино</button>
-          <button type="button" class="anketa-tab" data-anketa="games">Игры</button>
+          <button type="button" class="anketa-tab active" data-anketa="movies"> Кино</button>
+          <button type="button" class="anketa-tab" data-anketa="games"> Игры</button>
         </div>
         <div id="anketa-movies" class="anketa-section active">
           <label class="setting-label" for="ak-movies-taste">Что смотришь чаще (через запятую)</label>
@@ -665,7 +1114,7 @@
           <label class="setting-label" for="ak-games-about">О себе</label>
           <textarea id="ak-games-about" class="input" rows="2" maxlength="200"></textarea>
         </div>
-        <button type="button" id="anketa-save-btn" class="btn-primary" style="width:100%; margin-top:20px;">Сохранить анкету</button>
+        <button type="button" id="anketa-save-btn" class="btn-primary" style="width:100%; margin-top:20px;"> Сохранить анкету</button>
       </div>
     </div>
   </div>

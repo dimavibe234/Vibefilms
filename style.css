@@ -2941,3 +2941,176 @@ body.light #type-switch button:hover { background: rgba(15, 20, 36, 0.06); }
   .top-bar .logo-text { display: none !important; }
   .actions .btn-text span:not(.pl-ico) { display: none !important; }
 }
+/* ═══════════════════════════════════════════════════ */
+/* ФИНАЛ: ЖАНРЫ + БЫСТРЫЙ СТАРТ                       */
+/* ═══════════════════════════════════════════════════ */
+
+/* Общий эмодзи-шрифт, чтобы глифы были цветными */
+.mg-ico, .qc-mark, .mc-ico, .nav-ico, .di-ico,
+.tab-ico, .hi-ico, .bp-ico, .pl-ico, .qc-arrow,
+.mg-lbl, .mc-lbl {
+  font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color",sans-serif !important;
+}
+
+/* ─── Жанры кино: горизонтальные пилюли ─── */
+.mood-grid, #moods {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  grid-template-columns: none !important;
+}
+.mood-grid > button, #moods > button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  gap: 8px !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  background: rgba(255,255,255,0.04) !important;
+  color: #e8eaed !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-direction: row !important;
+  margin: 0 !important;
+  transition: all .2s ease !important;
+}
+.mood-grid > button .mg-ico, #moods > button .mg-ico {
+  display: inline-flex !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  font-size: 1.15rem !important;
+  line-height: 1 !important;
+  background: transparent !important;
+  border: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+}
+.mood-grid > button .mg-lbl, #moods > button .mg-lbl {
+  font-size: 0.88rem !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  max-width: none !important;
+  text-overflow: clip !important;
+}
+.mood-grid > button:hover, #moods > button:hover {
+  border-color: #8b5cf6 !important;
+  transform: translateY(-2px) !important;
+}
+.mood-grid > button.active, #moods > button.active {
+  background: linear-gradient(135deg,#6366f1,#8b5cf6) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+/* Если иконки нет — не занимает места */
+.mood-grid > button .mg-ico:empty, #moods > button .mg-ico:empty {
+  display: none !important;
+}
+
+/* То же для игровых настроений */
+.mood-chips, #game-moods {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+#game-moods > button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  gap: 8px !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  background: rgba(255,255,255,0.04) !important;
+  color: #e8eaed !important;
+  align-items: center !important;
+  flex-direction: row !important;
+}
+#game-moods > button .mc-ico {
+  display: inline-flex !important;
+  font-size: 1.15rem !important;
+  line-height: 1 !important;
+  background: transparent !important;
+  border: none !important;
+}
+#game-moods > button.active {
+  background: linear-gradient(135deg,#6366f1,#8b5cf6) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+/* ─── Быстрый старт: карточки с иконкой в квадрате ─── */
+.quick-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+}
+.quick-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 16px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  background: rgba(255,255,255,0.03) !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: all .2s ease !important;
+  width: 100% !important;
+}
+.quick-card:hover {
+  border-color: #8b5cf6 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 28px rgba(99,102,241,.25) !important;
+}
+.quick-card .qc-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 12px !important;
+  font-size: 1.6rem !important;
+  line-height: 1 !important;
+  background: linear-gradient(135deg, rgba(99,102,241,.22), rgba(139,92,246,.22)) !important;
+  border: none !important;
+  flex-shrink: 0 !important;
+}
+.quick-card .qc-mark:empty {
+  display: none !important;
+}
+.quick-card .qc-body {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+.quick-card .qc-title {
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  color: #e8eaed !important;
+  margin-bottom: 3px !important;
+  line-height: 1.25 !important;
+}
+.quick-card .qc-sub {
+  font-size: 0.8rem !important;
+  color: #9aa1ae !important;
+  line-height: 1.3 !important;
+}
+.quick-card .qc-arrow {
+  font-size: 1.2rem !important;
+  color: #8b9dff !important;
+  flex-shrink: 0 !important;
+  opacity: .9 !important;
+}
+
+@media (max-width: 640px) {
+  .quick-grid { grid-template-columns: 1fr !important; }
+  .quick-card { padding: 14px !important; }
+  .quick-card .qc-mark { width: 42px !important; height: 42px !important; font-size: 1.4rem !important; }
+}
