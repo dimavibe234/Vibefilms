@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PlayFrame — подбор фильмов и игр по настроению, персональная волна рекомендаций, избранное и плейлисты.">
   <meta name="description" content="PlayFrame — подбор фильмов и игр, друзья по интересам, чаты.">
   <meta name="theme-color" content="#05060a">
   <title>PlayFrame</title>
@@ -15,48 +13,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" defer></script>
 </head>
 <body>
-  <script>  
-(function(){
-  var btn = document.getElementById('burger-btn');
-  var drawer = document.getElementById('mobile-drawer');
-  var back = document.getElementById('drawer-backdrop');
-  var closeBtn = document.getElementById('drawer-close');
-  function open(){
-    if (!drawer) return;
-    drawer.classList.add('open');
-    back && back.classList.add('open');
-    btn && btn.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function close(){
-    drawer && drawer.classList.remove('open');
-    back && back.classList.remove('open');
-    btn && btn.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  btn && btn.addEventListener('click', open);
-  back && back.addEventListener('click', close);
-  closeBtn && closeBtn.addEventListener('click', close);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-
-  document.querySelectorAll('.drawer-item[data-tab]').forEach(function(b){
-    b.addEventListener('click', function(){
-      if (typeof window.switchMainTab === 'function') window.switchMainTab(b.dataset.tab);
-      document.querySelectorAll('.drawer-item[data-tab]').forEach(function(x){
-        x.classList.toggle('active', x === b);
-      });
-      close();
-    });
-  });
-  var pcb = document.getElementById('drawer-pc');
-  pcb && pcb.addEventListener('click', function(){ close(); document.getElementById('pc-toggle')?.click(); });
-  var stb = document.getElementById('drawer-settings');
-  stb && stb.addEventListener('click', function(){ close(); document.getElementById('settings-toggle')?.click(); });
-  var plb = document.getElementById('drawer-playlists');
-  plb && plb.addEventListener('click', function(){ close(); document.getElementById('playlists-toggle')?.click(); });
-})();
-</script>  
-
   <div class="bg-glow" aria-hidden="true"></div>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
@@ -78,7 +34,7 @@
         <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Игры</span>
       </button>
       <button type="button" class="nav-link nav-wave" id="nav-wave" onclick="switchMainTab('wave')">
-        <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Моя волна</span>
+        <span class="nav-ico" aria-hidden="true">〜</span><span class="nav-lbl">Моя волна</span>
       </button>
       <button type="button" class="nav-link nav-fav" id="nav-favorites" onclick="switchMainTab('favorites')">
         <span class="nav-ico" aria-hidden="true">♥</span><span class="nav-lbl">Избранное</span>
@@ -95,54 +51,55 @@
     <div class="actions">
       <span id="sync-status" class="sync-status" title="Статус синхронизации" aria-live="polite"></span>
       <button type="button" id="pc-toggle" class="btn-icon" title="Мой ПК" aria-label="Мой ПК"></button>
-      <button type="button" id="settings-toggle" class="btn-icon" title="Настройки" aria-label="Настройки"></button>
+      <button type="button" id="settings-toggle" class="btn-icon" title="Настройки" aria-label="Настройки">⚙</button>
       <button type="button" id="playlists-toggle" class="btn-text" title="Плейлисты">
-        <span class="pl-ico" aria-hidden="true"></span><span>Плейлисты</span>
+        <span class="pl-ico" aria-hidden="true">≡</span><span>Плейлисты</span>
       </button>
     </div>
   </header>
-<!-- ═══ МОБИЛЬНОЕ МЕНЮ ═══ -->
-<div class="drawer-backdrop" id="drawer-backdrop"></div>
-<nav class="mobile-drawer" id="mobile-drawer" aria-label="Меню разделов">
-  <div class="drawer-head">
-    <div class="logo">
-      <span class="logo-mark" aria-hidden="true"></span>
-      <span class="logo-text">PlayFrame</span>
+
+  <!-- ═══ ВЫЕЗЖАЮЩЕЕ МЕНЮ ═══ -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Меню разделов">
+    <div class="drawer-head">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">PlayFrame</span>
+      </div>
+      <button type="button" class="btn-icon" id="drawer-close" aria-label="Закрыть">✕</button>
     </div>
-    <button type="button" class="btn-icon" id="drawer-close" aria-label="Закрыть">✕</button>
-  </div>
 
-  <button type="button" class="drawer-item active" data-tab="movies">
-    <span class="di-ico"></span><span>Фильмы</span>
-  </button>
-  <button type="button" class="drawer-item" data-tab="games">
-    <span class="di-ico"></span><span>Игры</span>
-  </button>
-  <button type="button" class="drawer-item" data-tab="wave">
-    <span class="di-ico">〜</span><span>Моя волна</span>
-  </button>
-  <button type="button" class="drawer-item" data-tab="favorites">
-    <span class="di-ico">♥</span><span>Избранное</span>
-  </button>
-  <button type="button" class="drawer-item" data-tab="people">
-    <span class="di-ico"></span><span>Люди</span>
-  </button>
-  <button type="button" class="drawer-item" data-tab="friends">
-    <span class="di-ico"></span><span>Друзья</span>
-  </button>
+    <button type="button" class="drawer-item active" data-tab="movies">
+      <span class="di-ico"></span><span>Фильмы</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="games">
+      <span class="di-ico"></span><span>Игры</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="wave">
+      <span class="di-ico">〜</span><span>Моя волна</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="favorites">
+      <span class="di-ico">♥</span><span>Избранное</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="people">
+      <span class="di-ico"></span><span>Люди</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="friends">
+      <span class="di-ico"></span><span>Друзья</span>
+    </button>
 
-  <div class="drawer-divider"></div>
+    <div class="drawer-divider"></div>
 
-  <button type="button" class="drawer-item" id="drawer-pc">
-    <span class="di-ico"></span><span>Мой ПК</span>
-  </button>
-  <button type="button" class="drawer-item" id="drawer-settings">
-    <span class="di-ico">⚙</span><span>Настройки</span>
-  </button>
-  <button type="button" class="drawer-item" id="drawer-playlists">
-    <span class="di-ico">≡</span><span>Плейлисты</span>
-  </button>
-</nav>
+    <button type="button" class="drawer-item" id="drawer-pc">
+      <span class="di-ico"></span><span>Мой ПК</span>
+    </button>
+    <button type="button" class="drawer-item" id="drawer-settings">
+      <span class="di-ico">⚙</span><span>Настройки</span>
+    </button>
+    <button type="button" class="drawer-item" id="drawer-playlists">
+      <span class="di-ico">≡</span><span>Плейлисты</span>
+    </button>
+  </nav>
 
   <main class="container">
     <section id="section-movies" class="main-section active">
@@ -280,7 +237,7 @@
         <div id="game-tab-ai" class="game-tab-content tab-content">
           <form class="input-row" onsubmit="document.getElementById('game-ai-btn').click(); return false;">
             <input type="text" id="game-ai-input" placeholder="Опиши, во что хочешь поиграть: расслабиться, как Dark Souls, с сюжетом..." aria-label="Описание настроения игры">
-            <button type="button" id="game-ai-btn"><span>Подобрать</span><span class="btn-ico" aria-hidden="true"></span></button>
+            <button type="button" id="game-ai-btn"><span>Подобрать</span><span class="btn-ico" aria-hidden="true">→</span></button>
           </form>
           <p id="game-ai-status" class="status" aria-live="polite"></p>
 
@@ -406,6 +363,7 @@
       <div id="favorites-info" class="results-info"></div>
       <div id="favorites-results" class="results" aria-live="polite"></div>
     </section>
+
     <section id="section-people" class="main-section">
       <div class="hero-block">
         <h1 class="hero-title">Люди</h1>
@@ -418,12 +376,13 @@
       <div class="people-toolbar">
         <div id="people-info" class="results-info" aria-live="polite"></div>
         <button type="button" id="anketa-btn" class="btn-perf">
-          <span class="bp-ico" aria-hidden="true"></span>
+          <span class="bp-ico" aria-hidden="true">✎</span>
           <span class="bp-lbl">Заполнить анкету</span>
         </button>
       </div>
       <div id="people-results" class="people-results" aria-live="polite"></div>
     </section>
+
     <section id="section-friends" class="main-section">
       <div class="hero-block">
         <h1 class="hero-title">Друзья</h1>
@@ -505,14 +464,12 @@
       <label for="pc-cpu-input">Процессор (CPU)</label>
       <input type="text" id="pc-cpu-input" class="input" list="cpu-list"
              placeholder="Intel Core i5-12400 / Ryzen 5 5600X">
-      <input type="text" id="pc-cpu-input" class="input" list="cpu-list" placeholder="Intel Core i5-12400 / Ryzen 5 5600X">
       <div id="pc-cpu-tier" class="pc-tier"></div>
     </div>
     <div class="setting-group">
       <label for="pc-gpu-input">Видеокарта (GPU)</label>
       <input type="text" id="pc-gpu-input" class="input" list="gpu-list"
              placeholder="RTX 3060 / RX 6600 XT">
-      <input type="text" id="pc-gpu-input" class="input" list="gpu-list" placeholder="RTX 3060 / RX 6600 XT">
       <div id="pc-gpu-tier" class="pc-tier"></div>
     </div>
     <div class="setting-group">
@@ -545,13 +502,11 @@
     </div>
   </div>
 
-  <!-- ============ ПРОФИЛЬ: РАСШИРЕННАЯ КАСТОМИЗАЦИЯ ============ -->
   <div id="profile-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-content" style="max-width:540px;">
       <button type="button" id="profile-modal-close" class="btn-icon modal-close" aria-label="Закрыть профиль">✕</button>
       <div style="padding:24px;">
         <h2>Профиль</h2>
-        <!-- Превью карточки -->
         <div class="profile-preview" id="profile-preview">
           <div class="pp-banner pb-none" id="profile-preview-banner"></div>
           <div class="pp-body">
@@ -563,7 +518,6 @@
           </div>
         </div>
 
-        <!-- Основные поля -->
         <label class="setting-label" for="profile-name-input">Ник</label>
         <input type="text" id="profile-name-input" class="input" maxlength="40" placeholder="Как тебя зовут на сайте">
 
@@ -573,7 +527,6 @@
         <label class="setting-label" for="profile-bio-input">О себе (до 120 символов)</label>
         <input type="text" id="profile-bio-input" class="input" maxlength="120" placeholder="Люблю сюжетки и субтитры">
 
-        <!-- Рамка аватара -->
         <div class="profile-pick-group">
           <label class="setting-label">Рамка аватара</label>
           <div class="pick-row" data-group="avatarFrame">
@@ -588,7 +541,6 @@
           </div>
         </div>
 
-        <!-- Фон -->
         <div class="profile-pick-group">
           <label class="setting-label">Фон карточки</label>
           <div class="pick-row" data-group="banner">
@@ -603,7 +555,6 @@
           </div>
         </div>
 
-        <!-- Стиль ника -->
         <div class="profile-pick-group">
           <label class="setting-label">Стиль ника</label>
           <div class="pick-row" data-group="nameStyle">
@@ -615,7 +566,6 @@
           </div>
         </div>
 
-        <!-- Бейдж -->
         <div class="profile-pick-group">
           <label class="setting-label">Бейдж рядом с ником</label>
           <div class="pick-row" data-group="badge">
@@ -632,7 +582,6 @@
           </div>
         </div>
 
-        <!-- Цвет ника -->
         <label class="setting-label">Цвет ника</label>
         <div class="color-row" style="margin-bottom:20px;">
           <button type="button" class="profile-color-dot active" data-color="#e8eaed" style="background:#e8eaed" aria-label="Белый"></button>
@@ -720,6 +669,7 @@
       </div>
     </div>
   </div>
+
   <div id="chat-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-content" style="max-width:540px;">
       <button type="button" id="chat-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
@@ -739,8 +689,8 @@
       </div>
     </div>
   </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <datalist id="cpu-list"></datalist>
   <datalist id="gpu-list"></datalist>
 
@@ -789,70 +739,61 @@
 
     window.dispatchEvent(new Event('firebase-ready'));
   </script>
+
   <script src="script.js"></script>
+
   <script>
-(function(){
-  var btn       = document.getElementById('burger-btn');
-  var drawer    = document.getElementById('mobile-drawer');
-  var backdrop  = document.getElementById('drawer-backdrop');
-  var closeBtn  = document.getElementById('drawer-close');
+  (function(){
+    function ready(fn){
+      if (document.readyState !== 'loading') fn();
+      else document.addEventListener('DOMContentLoaded', fn);
+    }
+    ready(function(){
+      var btn      = document.getElementById('burger-btn');
+      var drawer   = document.getElementById('mobile-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+      var closeBtn = document.getElementById('drawer-close');
 
-  function openDrawer(){
-    if (!drawer) return;
-    drawer.classList.add('open');
-    if (backdrop) backdrop.classList.add('open');
-    if (btn){ btn.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
-    document.body.style.overflow = 'hidden';
-  }
-  function closeDrawer(){
-    if (!drawer) return;
-    drawer.classList.remove('open');
-    if (backdrop) backdrop.classList.remove('open');
-    if (btn){ btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
-    document.body.style.overflow = '';
-  }
-  window.openDrawer = openDrawer;
-  window.closeDrawer = closeDrawer;
+      function open(){
+        if (!drawer) return;
+        drawer.classList.add('open');
+        if (backdrop) backdrop.classList.add('open');
+        if (btn){ btn.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+        document.body.style.overflow = 'hidden';
+      }
+      function close(){
+        if (!drawer) return;
+        drawer.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('open');
+        if (btn){ btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+        document.body.style.overflow = '';
+      }
+      window.openDrawer = open;
+      window.closeDrawer = close;
 
-  if (btn)      btn.addEventListener('click', openDrawer);
-  if (backdrop) backdrop.addEventListener('click', closeDrawer);
-  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') closeDrawer();
-  });
+      if (btn)      btn.addEventListener('click', open);
+      if (backdrop) backdrop.addEventListener('click', close);
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
 
-  // пункты меню → переключение раздела  
-  var items = drawer ? drawer.querySelectorAll('.drawer-item[data-tab]') : [];
-  items.forEach(function(b){
-    b.addEventListener('click', function(){
-      var tab = b.dataset.tab;
-      if (tab && typeof window.switchMainTab === 'function') window.switchMainTab(tab);
-      items.forEach(function(x){ x.classList.toggle('active', x === b); });
-      closeDrawer();
+      document.querySelectorAll('.drawer-item[data-tab]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var tab = b.dataset.tab;
+          if (tab && typeof window.switchMainTab === 'function') window.switchMainTab(tab);
+          document.querySelectorAll('.drawer-item[data-tab]').forEach(function(x){
+            x.classList.toggle('active', x === b);
+          });
+          close();
+        });
+      });
+      var pcb = document.getElementById('drawer-pc');
+      if (pcb) pcb.addEventListener('click', function(){ close(); var t = document.getElementById('pc-toggle'); if (t) t.click(); });
+      var stb = document.getElementById('drawer-settings');
+      if (stb) stb.addEventListener('click', function(){ close(); var t = document.getElementById('settings-toggle'); if (t) t.click(); });
+      var plb = document.getElementById('drawer-playlists');
+      if (plb) plb.addEventListener('click', function(){ close(); var t = document.getElementById('playlists-toggle'); if (t) t.click(); });
     });
-  });
-
-  // доп. кнопки  
-  var pcBtn = document.getElementById('drawer-pc');
-  if (pcBtn) pcBtn.addEventListener('click', function(){
-    closeDrawer();
-    var t = document.getElementById('pc-toggle');
-    if (t) t.click();
-  });
-  var setBtn = document.getElementById('drawer-settings');
-  if (setBtn) setBtn.addEventListener('click', function(){
-    closeDrawer();
-    var t = document.getElementById('settings-toggle');
-    if (t) t.click();
-  });
-  var plBtn = document.getElementById('drawer-playlists');
-  if (plBtn) plBtn.addEventListener('click', function(){
-    closeDrawer();
-    var t = document.getElementById('playlists-toggle');
-    if (t) t.click();
-  });
-})();
-</script>
-
+  })();
+  </script>
 </body>
 </html>

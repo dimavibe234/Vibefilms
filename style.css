@@ -2742,62 +2742,62 @@ body.light #type-switch button:hover { background: rgba(15, 20, 36, 0.06); }
   #moods button { padding: 9px 13px; font-size: 0.8rem; }
   #moods .mg-ico { width: 20px; height: 20px; font-size: 1rem; }
 }
-/* ══════════════════════════════════════════════════════════ */
-/* БУРГЕР + ВЫЕЗЖАЮЩЕЕ МЕНЮ                                   */
-/* ══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════ */
+/* БУРГЕР + ВЫЕЗЖАЮЩЕЕ МЕНЮ — ВСЕГДА, на компе тоже           */
+/* ═══════════════════════════════════════════════════════════ */
 
 .burger-btn {
-  display: none;
-  width: 42px;
-  height: 42px;
-  padding: 11px 9px;
-  border-radius: 11px;
-  background: var(--bg-card, #161a23);
-  border: 1px solid var(--border, #2a2f3a);
-  color: var(--text, #e8eaed);
-  cursor: pointer;
-  flex-direction: column;
-  justify-content: space-between;
-  flex-shrink: 0;
+  display: flex !important;
+  width: 42px !important;
+  height: 42px !important;
+  padding: 11px 9px !important;
+  border-radius: 11px !important;
+  background: var(--bg-card, #161a23) !important;
+  border: 1px solid var(--border, #2a2f3a) !important;
+  color: var(--text, #e8eaed) !important;
+  cursor: pointer !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  flex-shrink: 0 !important;
 }
 .burger-btn span {
-  display: block;
-  height: 2px;
-  background: currentColor;
-  border-radius: 2px;
-  transition: transform .25s, opacity .2s;
+  display: block !important;
+  height: 2px !important;
+  background: currentColor !important;
+  border-radius: 2px !important;
+  transition: transform .25s, opacity .2s !important;
 }
-.burger-btn.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.burger-btn.open span:nth-child(2) { opacity: 0; }
-.burger-btn.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.burger-btn.open span:nth-child(1) { transform: translateY(8px) rotate(45deg) !important; }
+.burger-btn.open span:nth-child(2) { opacity: 0 !important; }
+.burger-btn.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg) !important; }
+
+/* Строку "Фильмы Игры Моя волна ..." в шапке прячем ВСЕГДА */
+.main-nav { display: none !important; }
 
 .drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 199;
-  background: rgba(0, 0, 0, 0.7);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 199 !important;
+  background: rgba(0,0,0,.7) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .25s !important;
 }
-.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.drawer-backdrop.open { opacity: 1 !important; pointer-events: auto !important; }
 
-/*  КЛЮЧЕВОЕ: drawer должен быть СКРЫТ по умолчанию */
 .mobile-drawer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  z-index: 200;
-  width: min(82vw, 320px);
-  background: var(--bg-card, #161a23);
-  border-right: 1px solid var(--border, #2a2f3a);
-  padding: 18px 12px;
-  overflow-y: auto;
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; bottom: 0 !important;
+  z-index: 200 !important;
+  width: min(82vw, 320px) !important;
+  background: var(--bg-card, #161a23) !important;
+  border-right: 1px solid var(--border, #2a2f3a) !important;
+  padding: 18px 12px !important;
+  overflow-y: auto !important;
   transform: translateX(-102%) !important;
   visibility: hidden !important;
-  transition: transform .3s ease, visibility .3s;
-  box-shadow: 20px 0 60px rgba(0,0,0,.55);
+  transition: transform .3s ease, visibility .3s !important;
+  box-shadow: 20px 0 60px rgba(0,0,0,.55) !important;
 }
 .mobile-drawer.open {
   transform: translateX(0) !important;
@@ -2805,66 +2805,139 @@ body.light #type-switch button:hover { background: rgba(15, 20, 36, 0.06); }
 }
 
 .drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 6px 16px;
-  border-bottom: 1px solid var(--border, #2a2f3a);
-  margin-bottom: 10px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 6px 16px !important;
+  border-bottom: 1px solid var(--border, #2a2f3a) !important;
+  margin-bottom: 10px !important;
 }
 .drawer-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px 14px;
-  border-radius: 12px;
-  border: none;
-  background: transparent;
-  color: var(--text-muted, #9aa1ae);
-  font-size: 0.94rem;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-  margin-bottom: 3px;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  padding: 13px 14px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-muted, #9aa1ae) !important;
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  margin-bottom: 3px !important;
 }
-.drawer-item:hover { background: rgba(255,255,255,.06); color: var(--text, #e8eaed); }
+.drawer-item:hover { background: rgba(255,255,255,.06) !important; color: var(--text, #e8eaed) !important; }
 .drawer-item.active {
-  background: linear-gradient(135deg, var(--accent, #6366f1), var(--accent-hover, #8b5cf6));
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent, #6366f1), var(--accent-hover, #8b5cf6)) !important;
+  color: #fff !important;
 }
 .di-ico {
-  width: 24px;
-  text-align: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
+  width: 24px !important;
+  text-align: center !important;
+  font-size: 1.1rem !important;
+  flex-shrink: 0 !important;
 }
 .drawer-divider {
-  height: 1px;
-  background: var(--border, #2a2f3a);
-  margin: 12px 6px;
+  height: 1px !important;
+  background: var(--border, #2a2f3a) !important;
+  margin: 12px 6px !important;
 }
 
-/* ══════════════════════════════════════════════════════════ */
-/* НА МОБИЛКЕ: скрыть строку, показать бургер                 */
-/* ══════════════════════════════════════════════════════════ */
-@media (max-width: 860px) {
-  .burger-btn { display: flex !important; }
-  .main-nav { display: none !important; }
-  .top-bar {
-    padding: 10px 14px !important;
-    gap: 10px !important;
-    flex-wrap: nowrap !important;
-  }
-  .top-bar .logo { flex-shrink: 0; }
-  .top-bar .logo-text { display: none; }
-  .actions { margin-left: auto; gap: 6px; }
-  .actions .btn-text span:not(.pl-ico) { display: none; }
+/* ─────────────────────────────────────────────── */
+/* ЖАНРЫ (#moods) — горизонтальные чипсы-пилюли    */
+/* ─────────────────────────────────────────────── */
+#moods {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+#moods button {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  font-size: 0.86rem !important;
+  text-align: left !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  border: 1px solid var(--border, #2a2f3a) !important;
+  background: var(--bg-card, #161a23) !important;
+  color: var(--text-muted, #9aa1ae) !important;
+  transition: all .22s ease !important;
+}
+#moods button .mg-ico {
+  width: auto !important;
+  height: auto !important;
+  border: none !important;
+  background: transparent !important;
+  font-size: 1.05rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#moods button .mg-lbl {
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: none !important;
+}
+#moods button:hover {
+  border-color: var(--accent, #6366f1) !important;
+  color: var(--text, #e8eaed) !important;
+  transform: translateY(-2px) !important;
+}
+#moods button.active {
+  background: linear-gradient(135deg, var(--accent, #6366f1), var(--accent-hover, #8b5cf6)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
 }
 
-/* На десктопе — бургер и drawer не нужны совсем */
-@media (min-width: 861px) {
-  .burger-btn,
-  .mobile-drawer,
-  .drawer-backdrop { display: none !important; }
+/* ─────────────────────────────────────────────── */
+/* Фильмы / Сериалы / Мультики — крупные табы      */
+/* ─────────────────────────────────────────────── */
+#type-switch {
+  display: flex !important;
+  gap: 8px !important;
+  max-width: 560px !important;
+  margin: 0 auto 22px !important;
+  padding: 6px !important;
+  background: var(--bg-input, #1e222b) !important;
+  border: 1px solid var(--border, #2a2f3a) !important;
+  border-radius: 16px !important;
+}
+#type-switch button {
+  flex: 1 !important;
+  padding: 13px 10px !important;
+  border-radius: 11px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-muted, #9aa1ae) !important;
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all .22s ease !important;
+}
+#type-switch button:hover { color: var(--text, #e8eaed) !important; }
+#type-switch button.active {
+  background: linear-gradient(135deg, var(--accent, #6366f1), var(--accent-hover, #8b5cf6)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* ─────────────────────────────────────────────── */
+/* На маленьких экранах — не сжимать логотип       */
+/* ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .top-bar { padding: 10px 14px !important; gap: 10px !important; }
+  .top-bar .logo-text { display: none !important; }
+  .actions .btn-text span:not(.pl-ico) { display: none !important; }
 }
