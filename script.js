@@ -369,12 +369,14 @@ var MOOD_RULES = {
     minMeta: 68, minVotes: 200  
   },
   horror: {
+    include: /\b(?:horror|zombie|undead|vampire|scary|terror|creepy|nightmare|monster|ghost|demon|paranormal|survival.?horror|fnaf|amnesia|outlast|silent.?hill|resident.?evil|dead.?space|phasmophobia|layers.?of.?fear|until.?dawn|evil.?within|visage|blair.?witch|penumbra|soma|cult|exorcist|haunted)\b/i,
     genresOnly: /horror/i,
     include: /\b(?:survival.?horror|zombie|undead|vampire|fnaf|five.?nights.?at.?freddy|amnesia|outlast|silent.?hill|resident.?evil|dead.?space|phasmophobia|layers.?of.?fear|until.?dawn|the.?evil.?within|visage|blair.?witch|penumbra|exorcist)\b/i,
     exclude: null,
     minMeta: 55, minVotes: 100  
-  },
-};
+  }
+  };
+
 
 var kinopoiskCache = {};
 try { kinopoiskCache = JSON.parse(localStorage.getItem("kinopoisk_cache") || "{}"); } catch (e) {}
@@ -1780,7 +1782,7 @@ function loadGames() {
     });
 }
 
- 
+
 
 function applyGameFilters() {
   var result = allGames.slice();
@@ -1796,6 +1798,14 @@ function applyGameFilters() {
   if (gameFilters.mood !== 'all') {
     var rule = MOOD_RULES[gameFilters.mood];
     if (rule) {
+      result = result.map(function (g) { return { game: g, score: computeMoodScore(g, rule) }; })
+        .filter(function (x) { return x.score > 0; })
+        .sort(function (a, b) {
+          return Math.abs(b.score - a.score) > 0.5  
+            ? b.score - a.score  
+            : (parseFloat(b.game.recommendations_total) || 0) - (parseFloat(a.game.recommendations_total) || 0);
+        })
+        .map(function (x) { return x.game; });
       result = result.filter(function (g) {
         var meta = parseFloat(g.metacritic_score) || 0;
         var votes = parseFloat(g.recommendations_total) || 0;
@@ -3631,78 +3641,6 @@ function initPeopleModule() {
 
   updateAnketaButtonState();
 }
-(function () {  
-  const burger   = document.getElementById('pfBurger');  
-  const drawer   = document.getElementById('pfDrawer');  
-  const backdrop = document.getElementById('pfBackdrop');  
-  const closeD   = document.getElementById('pfDrawerClose');
-
-  function lockScroll(on) {  
-    document.body.style.overflow = on ? 'hidden' : '';  
-  }  
-  function openDrawer() {  
-    drawer.classList.add('open');  
-    backdrop.classList.add('open');  
-    burger.setAttribute('aria-expanded', 'true');  
-    drawer.setAttribute('aria-hidden', 'false');  
-    lockScroll(true);  
-  }  
-  function closeDrawer() {  
-    drawer.classList.remove('open');  
-    backdrop.classList.remove('open');  
-    burger.setAttribute('aria-expanded', 'false');  
-    drawer.setAttribute('aria-hidden', 'true');  
-    lockScroll(false);  
-  }  
-  burger   && burger.addEventListener('click', openDrawer);  
-  closeD   && closeD.addEventListener('click', closeDrawer);  
-  backdrop && backdrop.addEventListener('click', closeDrawer);  
-  document.addEventListener('keydown', e => {  
-    if (e.key === 'Escape') { closeDrawer(); closeSheet(); }  
-  });  
-  drawer && drawer.querySelectorAll('.pf-navlink').forEach(a =>  
-    a.addEventListener('click', closeDrawer));
-
-  /* ——— BOTTOM SHEET ——— */  
-  const sheet    = document.getElementById('pfSheet');  
-  const openBtns = [  
-    document.getElementById('pfOpenSheet'),  
-    document.getElementById('pfOpenSheet2')  
-  ];  
-  const closeS   = document.getElementById('pfSheetClose');
-
-  function openSheet() {  
-    sheet.classList.add('open');  
-    backdrop.classList.add('open');  
-    sheet.setAttribute('aria-hidden', 'false');  
-    lockScroll(true);  
-  }  
-  function closeSheet() {  
-    sheet.classList.remove('open');  
-    if (!drawer.classList.contains('open')) {  
-      backdrop.classList.remove('open');  
-      lockScroll(false);  
-    }  
-    sheet.setAttribute('aria-hidden', 'true');  
-  }  
-  openBtns.forEach(b => b && b.addEventListener('click', openSheet));  
-  closeS && closeS.addEventListener('click', closeSheet);  
-  backdrop && backdrop.addEventListener('click', closeSheet);
-
-  /* чипсы — переключение */  
-  document.querySelectorAll('.pf-chip').forEach(chip =>  
-    chip.addEventListener('click', () => chip.classList.toggle('on')));
-
-  /* свайп вниз — закрыть sheet */  
-  let startY = 0;  
-  sheet && sheet.addEventListener('touchstart', e => {  
-    startY = e.touches[0].clientY;  
-  }, { passive: true });  
-  sheet && sheet.addEventListener('touchmove', e => {  
-    const dy = e.touches[0].clientY - startY;  
-    if (dy > 80) closeSheet();  
-  }, { passive: true });  
-})();  
 
 // ============================================================  
 // КОНЕЦ ЧАСТИ 3 — файл завершён                                  

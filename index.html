@@ -1,1203 +1,711 @@
-<!doctype html>
++ 175
+- 20
+Изменено строк: 175 добавлений и 20 удалений.
+Исходный номер строки файла	Номер строки	Изменение строки в зависимости от контекста
+@@ -1,562 +1,717 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="PlayFrame — подбор фильмов и игр, друзья по интересам, чаты.">
-<meta name="theme-color" content="#05060a">
-<title>PlayFrame</title>
-<link rel="stylesheet" href="style.css">
-<style>
-  /* ═══ ТОЛЬКО НОВОЕ — бургер + нижняя навигация + адаптив ═══ */
-  .pf-burger{display:none;width:40px;height:40px;border:0;background:none;
-    padding:10px 8px;flex-direction:column;justify-content:space-between;cursor:pointer;border-radius:10px}
-  .pf-burger:active{background:rgba(255,255,255,.08)}
-  .pf-burger span{display:block;height:2px;background:currentColor;border-radius:2px}
-  .pf-drawer{position:fixed;top:0;left:0;bottom:0;z-index:900;width:min(80vw,300px);
-    background:#0e1118;padding:16px 10px;overflow-y:auto;
-    transform:translateX(-102%);visibility:hidden;transition:transform .22s,visibility .22s;
-    box-shadow:0 20px 50px rgba(0,0,0,.7)}
-  .pf-drawer.open{transform:translateX(0);visibility:visible}
-  .pf-drawer-head{display:flex;align-items:center;justify-content:space-between;
-    padding:0 8px 12px;font-weight:800;font-size:17px;color:#e8eaee}
-  .pf-drawer .nav-link{display:flex;align-items:center;gap:12px;width:100%;height:48px;
-    padding:0 12px;border-radius:11px;color:#9aa1ae;font-size:15px;font-weight:600;
-    background:none;border:0;text-align:left;cursor:pointer;margin-bottom:2px}
-  .pf-drawer .nav-link:hover{background:rgba(255,255,255,.06);color:#e8eaee}
-  .pf-drawer .nav-link.active{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
-  .pf-drawer-back{position:fixed;inset:0;z-index:880;background:rgba(0,0,0,.6);
-    opacity:0;pointer-events:none;transition:opacity .22s}
-  .pf-drawer-back.open{opacity:1;pointer-events:auto}
-  .pf-bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;
-    background:rgba(14,17,24,.96);backdrop-filter:blur(12px);
-    border-top:1px solid rgba(255,255,255,.08);
-    padding-bottom:env(safe-area-inset-bottom)}
-  .pf-bottom .nav-link{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:2px;height:58px;color:#9aa1ae;font-size:10px;font-weight:600;
-    background:none;border:0;cursor:pointer;position:relative}
-  .pf-bottom .nav-link .nav-ico{font-size:19px;line-height:1}
-  .pf-bottom .nav-link.active{color:#8b9dff}
-  .pf-bottom .nav-link .nav-badge{position:absolute;top:8px;right:calc(50% - 20px);
-    background:#6366f1;color:#fff;font-size:10px;font-weight:800;min-width:16px;height:16px;
-    border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center}
-  @media (max-width:899px){
-    .pf-burger{display:flex}
-    .pf-bottom{display:flex}
-    header .nav{display:none !important}
-    body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
-  }
-  @media (min-width:900px){
-    .pf-drawer,.pf-drawer-back,.pf-bottom{display:none !important}
-  }
-  /* тулбар «Люди» */
-  .people-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
-    margin-bottom:14px;flex-wrap:wrap}
-  .btn-perf{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;
-    border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.04);
-    color:#e8eaee;font-size:13px;font-weight:600;cursor:pointer}
-  .btn-perf:hover{border-color:#8b5cf6;color:#a8b1ff}
-  /* анкета */
-  .anketa-tabs{display:flex;gap:4px;background:rgba(255,255,255,.05);padding:4px;
-    border-radius:12px;margin-bottom:16px}
-  .anketa-tab{flex:1;height:38px;border:0;border-radius:9px;background:transparent;
-    color:#9aa1ae;font-size:13px;font-weight:600;cursor:pointer}
-  .anketa-tab.active{background:rgba(255,255,255,.1);color:#e8eaee}
-  .anketa-section{display:none}
-  .anketa-section.active{display:block}
-  /* чат */
-  .chat-wrap{display:flex;flex-direction:column;height:min(70vh,540px)}
-  .chat-head{display:flex;align-items:center;gap:12px;padding:14px 24px;
-    border-bottom:1px solid rgba(255,255,255,.08)}
-  .chat-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#1e222b}
-  .chat-name{font-weight:700;font-size:15px}
-  .chat-status{color:#9aa1ae;font-size:12px}
-  .chat-messages{flex:1;overflow-y:auto;padding:16px 24px;display:flex;flex-direction:column;gap:8px}
-  .chat-msg{max-width:80%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;
-    word-break:break-word}
-  .chat-msg.me{align-self:flex-end;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
-  .chat-msg.them{align-self:flex-start;background:rgba(255,255,255,.08);color:#e8eaee}
-  .chat-form{display:flex;gap:8px;padding:12px 24px;border-top:1px solid rgba(255,255,255,.08)}
-  .chat-form input{flex:1;height:42px;padding:0 14px;border:1px solid rgba(255,255,255,.1);
-    border-radius:11px;background:rgba(255,255,255,.04);color:#e8eaee;font-size:14px}
-  .chat-form input:focus{outline:none;border-color:#6366f1}
-  .chat-form button{height:42px;padding:0 18px;border-radius:11px;border:0;
-    background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-weight:700;cursor:pointer}
-  /* профиль превью */
-  .profile-preview{border:1px solid rgba(255,255,255,.1);border-radius:14px;
-    overflow:hidden;margin-bottom:16px;background:#141822}
-  .pp-banner{height:80px;background:linear-gradient(135deg,#6366f1,#8b5cf6)}
-  .pp-body{padding:14px 16px;display:flex;gap:12px;align-items:center}
-  .pp-avatar{width:52px;height:52px;border-radius:50%;
-    background:linear-gradient(135deg,#a5b4fc,#c4b5fd);color:#0a0d14;
-    font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
-  .pp-name{font-size:16px;font-weight:700}
-  .pp-bio{color:#9aa1ae;font-size:12px}
-  /* пик-группы */
-  .profile-pick-group{margin:10px 0}
-  .pick-row{display:flex;gap:8px;flex-wrap:wrap}
-  .pick-row button{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);
-    background:rgba(255,255,255,.04);cursor:pointer;color:#e8eaee;font-size:14px}
-  .pick-row button.active{border-color:#8b5cf6;box-shadow:0 0 0 2px rgba(139,92,246,.3)}
-  .color-row{display:flex;gap:8px;flex-wrap:wrap}
-  .profile-color-dot{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}
-  .profile-color-dot.active{border-color:#fff;box-shadow:0 0 0 2px rgba(139,92,246,.6)}
-  /* друзья */
-  .friends-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .friends-col .section-title{font-size:13px;font-weight:700;color:#9aa1ae;
-    margin-bottom:10px;display:flex;align-items:center;gap:8px;letter-spacing:.3px;text-transform:uppercase}
-  .st-dot{width:6px;height:6px;border-radius:50%;background:#8b5cf6}
-  .requests-list,.friends-list{display:flex;flex-direction:column;gap:8px}
-  .requests-list.empty,.friends-list.empty{color:#6b7280;font-size:13px;padding:14px;text-align:center;
-    border:1px dashed rgba(255,255,255,.1);border-radius:10px}
-  /* люди */
-  .people-results{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-  /* settings panel */
-  .side-panel{position:fixed;top:0;right:0;bottom:0;z-index:900;width:min(85vw,380px);
-    background:#0e1118;padding:18px;overflow-y:auto;
-    transform:translateX(102%);visibility:hidden;transition:transform .22s,visibility .22s;
-    box-shadow:-20px 0 50px rgba(0,0,0,.7)}
-  .side-panel.open{transform:translateX(0);visibility:visible}
-  .side-panel-head{display:flex;align-items:center;justify-content:space-between;
-    margin-bottom:16px;font-weight:800;font-size:16px}
-  .setting-group{margin-bottom:14px}
-  .setting-group label{display:block;font-size:12px;color:#9aa1ae;margin-bottom:6px;font-weight:600}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PlayFrame — подбор фильмов и игр по настроению, персональная волна рекомендаций, избранное и плейлисты.">
+  <meta name="description" content="PlayFrame — подбор фильмов и игр, друзья по интересам, чаты.">
+  <meta name="theme-color" content="#05060a">
+  <title>PlayFrame</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" defer></script>
 </head>
 <body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<!-- ═══ HEADER ═══ -->
-<header class="app-header">
-  <button type="button" class="pf-burger" id="pfBurger" aria-label="Меню">
-    <span></span><span></span><span></span>
-  </button>
-
-  <a class="brand" href="./" aria-label="PlayFrame">PlayFrame</a>
-
-  <nav class="nav" aria-label="Основная навигация">
-    <button type="button" class="nav-link nav-games active" id="nav-games" onclick="switchMainTab('games')">
-      <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Игры</span>
-    </button>
-    <button type="button" class="nav-link nav-movies" id="nav-movies" onclick="switchMainTab('movies')">
-      <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Фильмы</span>
-    </button>
-    <button type="button" class="nav-link nav-wave" id="nav-wave" onclick="switchMainTab('wave')">
-      <span class="nav-ico" aria-hidden="true">〜</span><span class="nav-lbl">Моя волна</span>
-    </button>
-    <button type="button" class="nav-link nav-people" id="nav-people" onclick="switchMainTab('people')">
-      <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Люди</span>
-    </button>
-    <button type="button" class="nav-link nav-friends" id="nav-friends" onclick="switchMainTab('friends')">
-      <span class="nav-ico" aria-hidden="true"></span>
-      <span class="nav-lbl">Друзья <span id="friends-badge" class="nav-badge" style="display:none;">0</span></span>
-    </button>
-    <button type="button" class="nav-link nav-fav" id="nav-favorites" onclick="switchMainTab('favorites')">
-      <span class="nav-ico" aria-hidden="true">♥</span><span class="nav-lbl">Избранное</span>
-    </button>
-    <button type="button" class="nav-link nav-playlists" id="nav-playlists" onclick="switchMainTab('playlists')">
-      <span class="nav-ico" aria-hidden="true">≡</span><span class="nav-lbl">Плейлисты</span>
-    </button>
-  </nav>
-
-  <div class="actions">
-    <button type="button" class="btn-icon" id="settings-open" aria-label="Настройки">⚙</button>
-    <button type="button" class="btn-icon" id="pc-open" aria-label="Мой компьютер"></button>
-    <button type="button" class="btn-icon" id="profile-open" aria-label="Профиль"></button>
-    <button type="button" class="btn-primary" id="login-btn" onclick="loginWithGoogle()">Войти</button>
-    <button type="button" class="btn-icon" id="logout-btn" style="display:none;" onclick="logoutUser()" title="Выйти">⎋</button>
-  </div>
-</header>
-
-<!-- ═══ DRAWER (мобилка) ═══ -->
-<div class="pf-drawer-back" id="pfDrawerBack"></div>
-<nav class="pf-drawer" id="pfDrawer" aria-label="Мобильное меню">
-  <div class="pf-drawer-head"><span>Меню</span><button type="button" class="btn-icon" id="pfDrawerClose">✕</button></div>
-  <button type="button" class="nav-link nav-games active" data-tab="games"> Игры</button>
-  <button type="button" class="nav-link nav-movies" data-tab="movies"> Фильмы</button>
-  <button type="button" class="nav-link nav-wave" data-tab="wave">〜 Моя волна</button>
-  <button type="button" class="nav-link nav-people" data-tab="people"> Люди</button>
-  <button type="button" class="nav-link nav-friends" data-tab="friends"> Друзья</button>
-  <button type="button" class="nav-link nav-fav" data-tab="favorites">♥ Избранное</button>
-  <button type="button" class="nav-link nav-playlists" data-tab="playlists">≡ Плейлисты</button>
-  <hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:10px 6px">
-  <button type="button" class="nav-link" id="pfDrawerSettings">⚙ Настройки</button>
-  <button type="button" class="nav-link" id="pfDrawerPC"> Мой компьютер</button>
-  <button type="button" class="nav-link" id="pfDrawerProfile"> Профиль</button>
-</nav>
-
-<!-- ═══ MAIN ═══ -->
-<main class="app-main">
-  <!-- ИГРЫ -->
-  <section id="section-games" class="main-section active">
-    <div class="hero-block">
-      <h1 class="hero-title"> Игры</h1>
-      <p class="hero-subtitle">Каталог игр по жанрам и оценкам</p>
+  <header class="top-bar glass-panel">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">PlayFrame</span>
     </div>
-    <div id="games-info" class="results-info"></div>
-    <div id="games-results" class="results" aria-live="polite"></div>
-  </section>
 
-  <!-- ФИЛЬМЫ -->
-  <section id="section-movies" class="main-section">
-    <div class="hero-block">
-      <h1 class="hero-title"> Фильмы</h1>
-      <p class="hero-subtitle">Фильмы на вечер — из каталога облака</p>
-    </div>
-    <div id="movies-info" class="results-info"></div>
-    <div id="movies-results" class="results" aria-live="polite"></div>
-  </section>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <button type="button" class="nav-link active" id="nav-movies" onclick="switchMainTab('movies')">
+        <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Фильмы</span>
+      </button>
+      <button type="button" class="nav-link" id="nav-games" onclick="switchMainTab('games')">
+        <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Игры</span>
+      </button>
+      <button type="button" class="nav-link nav-wave" id="nav-wave" onclick="switchMainTab('wave')">
+        <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Моя волна</span>
+      </button>
+      <button type="button" class="nav-link nav-fav" id="nav-favorites" onclick="switchMainTab('favorites')">
+        <span class="nav-ico" aria-hidden="true">♥</span><span class="nav-lbl">Избранное</span>
+      </button>
+      <button type="button" class="nav-link nav-people" id="nav-people" onclick="switchMainTab('people')">
+        <span class="nav-ico" aria-hidden="true"></span><span class="nav-lbl">Люди</span>
+      </button>
+      <button type="button" class="nav-link nav-friends" id="nav-friends" onclick="switchMainTab('friends')">
+        <span class="nav-ico" aria-hidden="true"></span>
+        <span class="nav-lbl">Друзья <span id="friends-badge" class="nav-badge" style="display:none;">0</span></span>
+      </button>
+    </nav>
 
-  <!-- МОЯ ВОЛНА -->
-  <section id="section-wave" class="main-section">
-    <div class="hero-block">
-      <h1 class="hero-title">〜 Моя волна</h1>
-      <p class="hero-subtitle">Персональные рекомендации по твоим вкусам</p>
-    </div>
-    <div class="type-switch" id="wave-switch">
-      <button type="button" data-wave="games" class="active" onclick="switchWaveType('games')">Игры</button>
-      <button type="button" data-wave="movies" onclick="switchWaveType('movies')">Фильмы</button>
-    </div>
-    <div id="wave-info" class="results-info"></div>
-    <div id="wave-results" class="results" aria-live="polite"></div>
-  </section>
-
-  <!-- ЛЮДИ -->
-  <section id="section-people" class="main-section">
-    <div class="hero-block">
-      <h1 class="hero-title"> Люди</h1>
-      <p class="hero-subtitle">Анкеты с похожими вкусами — пропускайте и отправляйте заявки</p>
-    </div>
-    <div class="type-switch" id="people-switch">
-      <button type="button" data-people="games" class="active" onclick="switchPeopleType('games')">Игры</button>
-      <button type="button" data-people="movies" onclick="switchPeopleType('movies')">Фильмы</button>
-    </div>
-    <div class="people-toolbar">
-      <div id="people-info" class="results-info" aria-live="polite"></div>
-      <button type="button" id="anketa-btn" class="btn-perf" onclick="openAnketa()">
-        <span class="bp-ico" aria-hidden="true">✎</span>
-        <span class="bp-lbl">Заполнить анкету</span>
+    <div class="actions">
+      <span id="sync-status" class="sync-status" title="Статус синхронизации" aria-live="polite"></span>
+      <button type="button" id="pc-toggle" class="btn-icon" title="Мой ПК" aria-label="Мой ПК"></button>
+      <button type="button" id="settings-toggle" class="btn-icon" title="Настройки" aria-label="Настройки"></button>
+      <button type="button" id="playlists-toggle" class="btn-text" title="Плейлисты">
+        <span class="pl-ico" aria-hidden="true"></span><span>Плейлисты</span>
       </button>
     </div>
-    <div id="people-results" class="people-results" aria-live="polite"></div>
-  </section>
+  </header>
 
-  <!-- ДРУЗЬЯ -->
-  <section id="section-friends" class="main-section">
-    <div class="hero-block">
-      <h1 class="hero-title">Друзья</h1>
-      <p class="hero-subtitle">Заявки, друзья и переписка — через облако</p>
-    </div>
-    <div class="friends-grid">
-      <div class="friends-col">
-        <div class="section-title"><span class="st-dot"></span>Входящие заявки</div>
-        <div id="inbound-list" class="requests-list"></div>
-        <div class="section-title" style="margin-top:24px"><span class="st-dot"></span>Мои заявки</div>
-        <div id="outbound-list" class="requests-list"></div>
+  <main class="container">
+    <section id="section-movies" class="main-section active">
+      <div class="hero-block">
+        <h1 class="hero-title">Что посмотрим?</h1>
+        <p class="hero-subtitle">Найди фильм по названию, жанру или опиши настроение — подберём.</p>
       </div>
-      <div class="friends-col">
-        <div class="section-title"><span class="st-dot"></span>Мои друзья</div>
-        <div id="friends-list" class="friends-list"></div>
+
+      <div class="auth-block">
+        <button type="button" id="google-login-btn" class="google-btn">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" alt="">
+          Войти через Google  
+        </button>
+        <div id="user-info" class="user-info" style="display: none;"></div>
       </div>
-    </div>
-  </section>
 
-  <!-- ИЗБРАННОЕ -->
-  <section id="section-favorites" class="main-section">
-    <div class="hero-block">
-      <h1 class="hero-title">♥ Избранное</h1>
-      <p class="hero-subtitle">Всё, что ты сохранил</p>
-    </div>
-    <div id="favorites-info" class="results-info"></div>
-    <div id="favorites-results" class="results" aria-live="polite"></div>
-  </section>
-
-  <!-- ПЛЕЙЛИСТЫ -->
-  <section id="section-playlists" class="main-section">
-    <div class="hero-block">
-      <h1 class="hero-title">≡ Плейлисты</h1>
-      <p class="hero-subtitle">Подборки игр и фильмов</p>
-    </div>
-    <div id="playlists-info" class="results-info"></div>
-    <div id="playlists-results" class="results" aria-live="polite"></div>
-  </section>
-</main>
-
-<!-- ═══ BOTTOM NAV (мобилка) ═══ -->
-<nav class="pf-bottom" id="pfBottom" aria-label="Нижняя навигация">
-  <button type="button" class="nav-link active" data-tab="games"><span class="nav-ico"></span>Игры</button>
-  <button type="button" class="nav-link" data-tab="movies"><span class="nav-ico"></span>Фильмы</button>
-  <button type="button" class="nav-link" data-tab="wave"><span class="nav-ico">〜</span>Волна</button>
-  <button type="button" class="nav-link" data-tab="people"><span class="nav-ico"></span>Люди</button>
-  <button type="button" class="nav-link" data-tab="favorites"><span class="nav-ico">♥</span>Избранное</button>
-</nav>
-
-<!-- ═══ SIDE PANEL: НАСТРОЙКИ ═══ -->
-<aside id="settings-panel" class="side-panel" aria-hidden="true">
-  <div class="side-panel-head">
-    <h2>Настройки</h2>
-    <button type="button" id="settings-close" class="btn-icon" aria-label="Закрыть">✕</button>
-  </div>
-  <div class="setting-group">
-    <label>Здесь твои настройки</label>
-    <p style="color:#9aa1ae;font-size:13px;line-height:1.5">Если были поля — допиши их из старого файла. Я не видел полный набор.</p>
-  </div>
-</aside>
-
-<!-- ═══ MODAL: МОЙ КОМПЬЮТЕР ═══ -->
-<div id="pc-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="modal-content" style="max-width:520px">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08)">
-      <h2>Мой компьютер</h2>
-      <button type="button" id="pc-close" class="btn-icon" aria-label="Закрыть панель ПК">✕</button>
-    </div>
-    <div style="padding:20px 24px">
-      <div class="setting-group">
-        <label for="pc-cpu-input">Процессор (CPU)</label>
-        <input type="text" id="pc-cpu-input" class="input" list="cpu-list" placeholder="Intel Core i5-12400 / Ryzen 5 5600X">
-        <div id="pc-cpu-tier" class="pc-tier"></div>
-      </div>
-      <div class="setting-group">
-        <label for="pc-gpu-input">Видеокарта (GPU)</label>
-        <input type="text" id="pc-gpu-input" class="input" list="gpu-list" placeholder="RTX 3060 / RX 6600 XT">
-        <div id="pc-gpu-tier" class="pc-tier"></div>
-      </div>
-      <div class="setting-group">
-        <label>Оперативная память</label>
-        <div class="row" id="pc-ram-row">
-          <button type="button" data-ram="8">8 GB</button>
-          <button type="button" data-ram="16" class="active">16 GB</button>
-          <button type="button" data-ram="32">32 GB</button>
-          <button type="button" data-ram="64">64 GB</button>
+      <div class="control-panel glass-panel">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-target="tab-name">
+            <span class="tab-ico" aria-hidden="true"></span><span class="tab-lbl">Поиск</span>
+          </button>
+          <button type="button" class="tab-btn" data-target="tab-ai">
+            <span class="tab-ico" aria-hidden="true"></span><span class="tab-lbl">Нейросеть</span>
+          </button>
         </div>
-      </div>
-      <button type="button" id="pc-save" class="btn-primary" style="width:100%;margin-top:14px">Сохранить ПК</button>
-      <div style="font-size:12px;color:#9aa1ae;text-align:center;margin-top:10px">
-        Синхронизируется со всеми устройствами через Firebase  
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- ═══ MODAL: ПРОФИЛЬ ═══ -->
-<div id="profile-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="modal-content" style="max-width:540px">
-    <button type="button" id="profile-modal-close" class="btn-icon modal-close" aria-label="Закрыть профиль">✕</button>
-    <div style="padding:24px">
-      <h2>Профиль</h2>
-      <div class="profile-preview" id="profile-preview">
-        <div class="pp-banner pb-none" id="profile-preview-banner"></div>
-        <div class="pp-body">
-          <div class="pp-avatar" id="profile-preview-avatar">P</div>
-          <div>
-            <div class="pp-name" id="profile-preview-name">PlayFrame User</div>
-            <div class="pp-bio" id="profile-preview-bio">Люблю сюжетки и субтитры</div>
+        <div id="tab-name" class="tab-content active">
+          <form class="input-row" onsubmit="document.getElementById('search-btn').click(); return false;">
+            <input type="text" id="search-input" placeholder="Введите название фильма..." aria-label="Название фильма">
+            <button type="button" id="search-btn"><span>Найти</span><span class="btn-ico" aria-hidden="true">→</span></button>
+          </form>
+        </div>
+
+        <div id="tab-ai" class="tab-content">
+          <form class="input-row" onsubmit="document.getElementById('ai-button').click(); return false;">
+            <input type="text" id="ai-input" placeholder="Опиши, что хочется: «грустное про океан», «как Марсианин»" aria-label="Описание настроения">
+            <button type="button" id="ai-button"><span>Подобрать</span><span class="btn-ico" aria-hidden="true">→</span></button>
+          </form>
+          <p id="ai-status" class="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Быстрый старт</div>
+          <div class="quick-grid">
+            <button type="button" id="random-btn" class="quick-card quick-random">
+              <span class="qc-mark" aria-hidden="true"></span>
+              <div class="qc-body">
+                <div class="qc-title">Удиви меня</div>
+                <div class="qc-sub">Случайный фильм по жанру</div>
+              </div>
+              <span class="qc-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" id="masterpiece-btn" class="quick-card quick-gold">
+              <span class="qc-mark" aria-hidden="true"></span>
+              <div class="qc-body">
+                <div class="qc-title">Шедевр</div>
+                <div class="qc-sub">Топовые фильмы всех времён</div>
+              </div>
+              <span class="qc-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Жанры</div>
+          <div class="mood-grid" id="moods">
+            <button type="button" data-mood="action"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Боевики</span></button>
+            <button type="button" data-mood="comedy"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Комедии</span></button>
+            <button type="button" data-mood="scifi"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Фантастика</span></button>
+            <button type="button" data-mood="fantasy"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Фэнтези</span></button>
+            <button type="button" data-mood="thriller"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Триллеры</span></button>
+            <button type="button" data-mood="crime"><span class="mg-ico" aria-hidden="true">🕵️</span><span class="mg-lbl">Криминал</span></button>
+            <button type="button" data-mood="romance"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Мелодрамы</span></button>
+            <button type="button" data-mood="cartoon"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Мультфильмы</span></button>
+            <button type="button" data-mood="horror"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Ужасы</span></button>
+            <button type="button" data-mood="adventure"><span class="mg-ico" aria-hidden="true"></span><span class="mg-lbl">Приключения</span></button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Фильтры</div>
+          <div class="filters-panel">
+            <div class="filter-item">
+              <label for="rating-filter">Рейтинг от</label>
+              <div class="filter-range">
+                <input type="range" id="rating-filter" min="0" max="10" step="0.5" value="0">
+                <span id="rating-value" class="ri-val">0</span>
+              </div>
+            </div>
+            <div class="filter-item">
+              <label for="year-filter">Год от</label>
+              <input type="number" id="year-filter" min="1900" max="2100" value="1900">
+            </div>
+            <div class="filter-item filter-checks">
+              <label class="check-row"><input type="checkbox" id="filter-unwatched"><span>Только непросмотренные</span></label>
+              <label class="check-row"><input type="checkbox" id="filter-new"><span>Только новинки</span></label>
+            </div>
           </div>
         </div>
       </div>
 
-      <label class="setting-label" for="profile-name-input">Ник</label>
-      <input type="text" id="profile-name-input" class="input" maxlength="40" placeholder="Как тебя зовут на сайте">
+      <div class="type-switch" id="type-switch" style="display: none;">
+        <button type="button" data-type="movie" class="active">Фильмы</button>
+        <button type="button" data-type="series">Сериалы</button>
+        <button type="button" data-type="cartoon">Мультики</button>
+      </div>
 
-      <label class="setting-label" for="profile-bio-input">О себе (до 120 символов)</label>
-      <input type="text" id="profile-bio-input" class="input" maxlength="120" placeholder="Люблю сюжетки и субтитры">
+      <div id="results" class="results" aria-live="polite"></div>
+      <button type="button" id="load-more" class="load-more" style="display: none;">Показать ещё</button>
+    </section>
 
-      <div class="profile-pick-group">
-        <label class="setting-label">Рамка аватара</label>
-        <div class="pick-row" data-group="avatarFrame">
-          <button type="button" data-value="none" class="active">—</button>
-          <button type="button" data-value="violet">◯</button>
-          <button type="button" data-value="gold">◯</button>
-          <button type="button" data-value="cyan">◯</button>
+    <section id="section-games" class="main-section">
+      <div class="hero-block">
+        <h1 class="hero-title">Во что поиграем?</h1>
+        <p class="hero-subtitle">Найди игру по названию или опиши нейросети, какое настроение тебе сейчас по душе.</p>
+      </div>
+
+      <div class="control-panel glass-panel">
+        <div class="tabs">
+          <button type="button" class="game-tab-btn tab-btn active" data-target="game-tab-name">
+            <span class="tab-ico" aria-hidden="true"></span><span class="tab-lbl">Поиск</span>
+          </button>
+          <button type="button" class="game-tab-btn tab-btn" data-target="game-tab-ai">
+            <span class="tab-ico" aria-hidden="true"></span><span class="tab-lbl">Нейросеть</span>
+          </button>
+        </div>
+
+        <div id="game-tab-name" class="game-tab-content tab-content active">
+          <form class="input-row" onsubmit="document.getElementById('game-search-btn').click(); return false;">
+            <input type="text" id="game-search-input" placeholder="Поиск игры по названию или описанию..." aria-label="Название игры">
+            <button type="button" id="game-search-btn"><span>Найти</span><span class="btn-ico" aria-hidden="true">→</span></button>
+          </form>
+        </div>
+
+        <div id="game-tab-ai" class="game-tab-content tab-content">
+          <form class="input-row" onsubmit="document.getElementById('game-ai-btn').click(); return false;">
+            <input type="text" id="game-ai-input" placeholder="Опиши, во что хочешь поиграть: расслабиться, как Dark Souls, с сюжетом..." aria-label="Описание настроения игры">
+            <button type="button" id="game-ai-btn"><span>Подобрать</span><span class="btn-ico" aria-hidden="true"></span></button>
+          </form>
+          <p id="game-ai-status" class="status" aria-live="polite"></p>
+
+          <div class="section-title" style="margin-top:16px;"><span class="st-dot" aria-hidden="true"></span>Готовые подсказки</div>
+          <div class="ai-hints">
+            <button type="button" class="ai-hint-chip" data-query="хочу расслабиться и отдохнуть"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">Расслабиться</div><div class="hi-sub">casual · chill</div></div></button>
+            <button type="button" class="ai-hint-chip" data-query="игра с глубоким сюжетом и выборами"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">Глубокий сюжет</div><div class="hi-sub">narrative · choice</div></div></button>
+            <button type="button" class="ai-hint-chip" data-query="сложная игра с высокой сложностью как Dark Souls"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">Хардкор</div><div class="hi-sub">souls-like · challenge</div></div></button>
+            <button type="button" class="ai-hint-chip" data-query="короткая игра на вечер до 5 часов"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">На вечер</div><div class="hi-sub">short · до 5 часов</div></div></button>
+            <button type="button" class="ai-hint-chip" data-query="игра для компании с друзьями онлайн"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">С друзьями</div><div class="hi-sub">co-op · multiplayer</div></div></button>
+            <button type="button" class="ai-hint-chip" data-query="самая лучшая игра всех времен"><span class="hi-ico" aria-hidden="true"></span><div class="hi-body"><div class="hi-title">Шедевр</div><div class="hi-sub">top-rated · classic</div></div></button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Быстрый старт</div>
+          <div class="quick-grid">
+            <button type="button" id="game-random-btn" class="quick-card quick-random">
+              <span class="qc-mark" aria-hidden="true"></span>
+              <div class="qc-body">
+                <div class="qc-title">Удиви меня</div>
+                <div class="qc-sub">Случайное настроение</div>
+              </div>
+              <span class="qc-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" id="game-popular-btn" class="quick-card quick-fire">
+              <span class="qc-mark" aria-hidden="true"></span>
+              <div class="qc-body">
+                <div class="qc-title">Популярное</div>
+                <div class="qc-sub">Топ по отзывам</div>
+              </div>
+              <span class="qc-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Настроение</div>
+          <div class="mood-chips" id="game-moods">
+            <button type="button" class="mood-chip active" data-mood="all"><span class="mc-ico" aria-hidden="true"></span><span class="mc-lbl">Все</span></button>
+            <button type="button" class="mood-chip" data-mood="relax"><span class="mc-ico" aria-hidden="true"></span><span class="mc-lbl">Расслабиться</span></button>
+            <button type="button" class="mood-chip" data-mood="action"><span class="mc-ico" aria-hidden="true"></span><span class="mc-lbl">Экшен</span></button>
+            <button type="button" class="mood-chip" data-mood="story"><span class="mc-ico" aria-hidden="true"></span><span class="mc-lbl">Сюжет</span></button>
+            <button type="button" class="mood-chip" data-mood="hardcore"><span class="mc-ico" aria-hidden="true"></span><span class="mc-lbl">Хардкор</span></button>
+            <button type="button" class="mood-chip" data-mood="horror"><span class="mc-ico" aria-hidden="true"></span><span class="mc-lbl">Хоррор</span></button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Фильтры</div>
+          <div class="filters-panel filters-games">
+            <div class="filter-item">
+              <label for="game-price-filter">Цена</label>
+              <select id="game-price-filter" class="filter-select">
+                <option value="all">Любая</option>
+                <option value="free">Бесплатные</option>
+                <option value="under10">До 10 $</option>
+                <option value="10to20">10 – 20 $</option>
+                <option value="over20">Дороже 20 $</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="game-year-filter">Год</label>
+              <select id="game-year-filter" class="filter-select">
+                <option value="all">Все годы</option>
+                <option value="2020+">2020 и новее</option>
+                <option value="2015_2019">2015 – 2019</option>
+                <option value="2010_2014">2010 – 2014</option>
+                <option value="2000_2009">2000 – 2009</option>
+                <option value="before2000">До 2000</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="game-sort-filter">Сортировка</label>
+              <select id="game-sort-filter" class="filter-select">
+                <option value="popular">Сначала популярные</option>
+                <option value="metacritic">По Metacritic</option>
+                <option value="price_asc">По цене ↑</option>
+                <option value="year_desc">По году выхода</option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="profile-pick-group">
-        <label class="setting-label">Фон карточки</label>
-        <div class="pick-row" data-group="banner">
-          <button type="button" data-value="none" class="active">—</button>
-          <button type="button" data-value="gradient"></button>
-          <button type="button" data-value="stars">✦</button>
+      <div id="game-loader" class="results-info">Загрузка базы игр...</div>
+
+      <div class="games-toolbar">
+        <div id="games-count" class="results-info" aria-live="polite"></div>
+        <button type="button" id="perf-toggle-btn" class="btn-perf" title="Показать FPS на вашем ПК">
+          <span class="bp-ico" aria-hidden="true"></span>
+          <span class="bp-lbl">Показать производительность</span>
+        </button>
+      </div>
+
+      <div id="games-results" class="results" aria-live="polite"></div>
+      <button type="button" id="games-load-more" class="load-more" style="display: none;">Показать ещё</button>
+    </section>
+
+    <section id="section-wave" class="main-section">
+      <div class="hero-block">
+        <h1 class="hero-title">Моя волна</h1>
+        <p class="hero-subtitle">Персональные рекомендации на основе ваших интересов, избранного и предпочтений</p>
+      </div>
+      <div class="type-switch" id="wave-switch">
+        <button type="button" data-wave="games" class="active" onclick="switchWaveType('games')">Игры</button>
+        <button type="button" data-wave="movies" onclick="switchWaveType('movies')">Фильмы</button>
+      </div>
+      <div id="wave-stats" class="wave-stats"></div>
+      <div id="wave-info" class="results-info"></div>
+      <div id="wave-results" class="results" aria-live="polite"></div>
+    </section>
+
+    <section id="section-favorites" class="main-section">
+      <div class="hero-block">
+        <h1 class="hero-title">♥ Избранное</h1>
+        <p class="hero-subtitle">Сохранённые игры и фильмы — синхронизируются со всеми устройствами</p>
+      </div>
+      <div class="type-switch" id="favorites-switch">
+        <button type="button" data-fav="games" class="active" onclick="switchFavoritesType('games')">Игры</button>
+        <button type="button" data-fav="movies" onclick="switchFavoritesType('movies')">Фильмы</button>
+      </div>
+      <div id="favorites-info" class="results-info"></div>
+      <div id="favorites-results" class="results" aria-live="polite"></div>
+    </section>
+    <section id="section-people" class="main-section">
+      <div class="hero-block">
+        <h1 class="hero-title">Люди</h1>
+        <p class="hero-subtitle">Анкеты с похожими вкусами — пропускайте и отправляйте заявки в друзья</p>
+      </div>
+      <div class="type-switch" id="people-switch">
+        <button type="button" data-people="games" class="active" onclick="switchPeopleType('games')">Игры</button>
+        <button type="button" data-people="movies" onclick="switchPeopleType('movies')">Фильмы</button>
+      </div>
+      <div class="people-toolbar">
+        <div id="people-info" class="results-info" aria-live="polite"></div>
+        <button type="button" id="anketa-btn" class="btn-perf">
+          <span class="bp-ico" aria-hidden="true"></span>
+          <span class="bp-lbl">Заполнить анкету</span>
+        </button>
+      </div>
+      <div id="people-results" class="people-results" aria-live="polite"></div>
+    </section>
+    <section id="section-friends" class="main-section">
+      <div class="hero-block">
+        <h1 class="hero-title">Друзья</h1>
+        <p class="hero-subtitle">Заявки, друзья и переписка — всё синхронизируется через облако</p>
+      </div>
+      <div class="friends-grid">
+        <div class="friends-col">
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Входящие заявки</div>
+          <div id="inbound-list" class="requests-list"></div>
+          <div class="section-title" style="margin-top:24px;"><span class="st-dot" aria-hidden="true"></span>Мои заявки</div>
+          <div id="outbound-list" class="requests-list"></div>
+        </div>
+        <div class="friends-col">
+          <div class="section-title"><span class="st-dot" aria-hidden="true"></span>Мои друзья</div>
+          <div id="friends-list" class="friends-list"></div>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="profile-pick-group">
-        <label class="setting-label">Стиль ника</label>
-        <div class="pick-row" data-group="nameStyle">
-          <button type="button" data-value="normal" class="active">Aa</button>
-          <button type="button" data-value="bold">A</button>
-          <button type="button" data-value="italic">A</button>
-          <button type="button" data-value="gradient">A</button>
-        </div>
+  <aside id="settings-panel" class="side-panel" aria-hidden="true">
+    <div class="panel-header">
+      <h2>Настройки</h2>
+      <button type="button" id="settings-close" class="btn-icon" aria-label="Закрыть настройки">✕</button>
+    </div>
+    <div class="setting-group">
+      <label>Цвет акцента</label>
+      <div class="color-row">
+        <button type="button" class="color-dot" data-accent="blue" style="background:#3b82f6" aria-label="Синий"></button>
+        <button type="button" class="color-dot" data-accent="purple" style="background:#a855f7" aria-label="Фиолетовый"></button>
+        <button type="button" class="color-dot" data-accent="pink" style="background:#ec4899" aria-label="Розовый"></button>
+        <button type="button" class="color-dot" data-accent="green" style="background:#10b981" aria-label="Зелёный"></button>
+        <button type="button" class="color-dot" data-accent="orange" style="background:#f59e0b" aria-label="Оранжевый"></button>
+        <button type="button" class="color-dot" data-accent="red" style="background:#ef4444" aria-label="Красный"></button>
+        <button type="button" class="color-dot" data-accent="cyan" style="background:#06b6d4" aria-label="Голубой"></button>
       </div>
-
-      <div class="profile-pick-group">
-        <label class="setting-label">Бейдж рядом с ником</label>
-        <div class="pick-row" data-group="badge">
-          <button type="button" data-value="none" class="active">—</button>
-          <button type="button" data-value="star">★</button>
-          <button type="button" data-value="crown">♛</button>
-          <button type="button" data-value="fire"></button>
-        </div>
+    </div>
+    <div class="setting-group">
+      <label>Тема</label>
+      <div class="row">
+        <button type="button" class="theme-btn active" data-theme="dark">Тёмная</button>
+        <button type="button" class="theme-btn" data-theme="light">Светлая</button>
       </div>
+    </div>
+    <div class="setting-group">
+      <label>Облако</label>
+      <button type="button" id="force-sync-btn" class="reset-btn" style="border-color:#06b6d4;color:#06b6d4;margin-bottom:10px;">
+        Синхронизировать сейчас  
+      </button>
+      <div id="force-sync-info" style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:6px;"></div>
+    </div>
+    <div class="setting-group">
+      <label>Мои предпочтения</label>
+      <button type="button" id="clear-wave-stats" class="reset-btn" style="border-color:#f59e0b;color:#f59e0b;">
+        Сбросить историю интересов  
+      </button>
+    </div>
+    <button type="button" id="settings-reset" class="reset-btn">Сбросить оформление</button>
+  </aside>
 
-      <label class="setting-label">Цвет ника</label>
-      <div class="color-row" style="margin-bottom:20px">
-        <button type="button" class="profile-color-dot active" data-color="#e8eaed" style="background:#e8eaed"></button>
-        <button type="button" class="profile-color-dot" data-color="#a5b4fc" style="background:#a5b4fc"></button>
-        <button type="button" class="profile-color-dot" data-color="#f9a8d4" style="background:#f9a8d4"></button>
-        <button type="button" class="profile-color-dot" data-color="#6ee7b7" style="background:#6ee7b7"></button>
-        <button type="button" class="profile-color-dot" data-color="#fcd34d" style="background:#fcd34d"></button>
+  <aside id="playlists-panel" class="side-panel" aria-hidden="true">
+    <div class="panel-header">
+      <h2>Плейлисты</h2>
+      <button type="button" id="playlists-close" class="btn-icon" aria-label="Закрыть плейлисты">✕</button>
+    </div>
+    <div class="playlist-create">
+      <input type="text" id="playlist-name-input" placeholder="Название..." aria-label="Название плейлиста">
+      <button type="button" id="playlist-create-btn">Создать</button>
+    </div>
+    <div id="playlists-list" class="playlists-list"></div>
+  </aside>
+
+  <aside id="pc-panel" class="side-panel" aria-hidden="true">
+    <div class="panel-header">
+      <h2>Мой компьютер</h2>
+      <button type="button" id="pc-close" class="btn-icon" aria-label="Закрыть панель ПК">✕</button>
+    </div>
+    <div class="setting-group">
+      <label for="pc-cpu-input">Процессор (CPU)</label>
+      <input type="text" id="pc-cpu-input" class="input" list="cpu-list"
+             placeholder="Intel Core i5-12400 / Ryzen 5 5600X">
+      <input type="text" id="pc-cpu-input" class="input" list="cpu-list" placeholder="Intel Core i5-12400 / Ryzen 5 5600X">
+      <div id="pc-cpu-tier" class="pc-tier"></div>
+    </div>
+    <div class="setting-group">
+      <label for="pc-gpu-input">Видеокарта (GPU)</label>
+      <input type="text" id="pc-gpu-input" class="input" list="gpu-list"
+             placeholder="RTX 3060 / RX 6600 XT">
+      <input type="text" id="pc-gpu-input" class="input" list="gpu-list" placeholder="RTX 3060 / RX 6600 XT">
+      <div id="pc-gpu-tier" class="pc-tier"></div>
+    </div>
+    <div class="setting-group">
+      <label>Оперативная память</label>
+      <div class="row" id="pc-ram-row">
+        <button type="button" data-ram="4">4 GB</button>
+        <button type="button" data-ram="8">8 GB</button>
+        <button type="button" data-ram="16" class="active">16 GB</button>
+        <button type="button" data-ram="32">32 GB</button>
+        <button type="button" data-ram="64">64 GB</button>
       </div>
+    </div>
+    <button type="button" id="pc-save" class="btn-primary" style="width:100%; margin-top:14px;">Сохранить ПК</button>
+    <div style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:10px;">
+      Синхронизируется со всеми устройствами через Firebase  
+    </div>
+  </aside>
 
-      <button type="button" id="profile-save" class="btn-primary" style="width:100%">Сохранить профиль</button>
+  <div id="movie-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" id="movie-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
+      <div id="movie-modal-body"></div>
     </div>
   </div>
-</div>
 
-<!-- ═══ MODAL: АНКЕТА ═══ -->
-<div id="anketa-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="modal-content" style="max-width:640px">
-    <button type="button" id="anketa-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
-    <div style="padding:24px">
-      <h2>Анкета</h2>
-      <div class="anketa-tabs">
-        <button type="button" class="anketa-tab active" data-anketa="movies">Кино</button>
-        <button type="button" class="anketa-tab" data-anketa="games">Игры</button>
-      </div>
-      <div id="anketa-movies" class="anketa-section active">
-        <label class="setting-label" for="ak-movies-taste">Что смотришь чаще (через запятую)</label>
-        <input type="text" id="ak-movies-taste" class="input" placeholder="мейнстрим, авторское, сериалы">
-        <label class="setting-label" for="ak-movies-top">3 любимых фильма и почему</label>
-        <input type="text" id="ak-movies-top" class="input" placeholder="Пылающий, Сталкер, Отчаянные">
-        <label class="setting-label" for="ak-movies-format">Как обсуждать</label>
-        <select id="ak-movies-format" class="filter-select">
-          <option value="watch-together">Смотрим вместе со звонком</option>
-          <option value="separate">Смотрим отдельно и обсуждаем</option>
-          <option value="chat">Просто болтаем о кино</option>
-        </select>
-        <label class="setting-label" for="ak-movies-spoiler">Спойлеры</label>
-        <select id="ak-movies-spoiler" class="filter-select">
-          <option value="no">Никаких спойлеров</option>
-          <option value="soft">Без спойлеров к несмотренному</option>
-          <option value="yes">Можно всё обсуждать</option>
-        </select>
-        <label class="setting-label" for="ak-movies-dubbing">Дубляж</label>
-        <select id="ak-movies-dubbing" class="filter-select">
-          <option value="dub">Дубляж</option>
-          <option value="subs">Субтитры</option>
-        </select>
-        <label class="setting-label" for="ak-movies-schedule">Когда удобно</label>
-        <input type="text" id="ak-movies-schedule" class="input" placeholder="будни-вечер, выходные-день">
-        <label class="setting-label" for="ak-movies-about">О себе</label>
-        <textarea id="ak-movies-about" class="input" rows="2" maxlength="200"></textarea>
-      </div>
-      <div id="anketa-games" class="anketa-section">
-        <label class="setting-label" for="ak-games-taste">Во что играешь</label>
-        <input type="text" id="ak-games-taste" class="input" placeholder="Dota 2, CS2, Helldivers 2">
-        <label class="setting-label" for="ak-games-top">3 игры, ради которых заходишь</label>
-        <input type="text" id="ak-games-top" class="input" placeholder="Elden Ring, DRG, It Takes Two">
-        <label class="setting-label" for="ak-games-platform">Платформа</label>
-        <select id="ak-games-platform" class="filter-select">
-          <option value="pc">PC</option>
-          <option value="ps">PlayStation</option>
-          <option value="xbox">Xbox</option>
-          <option value="switch">Switch</option>
-          <option value="mobile">Mobile</option>
-        </select>
-        <label class="setting-label" for="ak-games-goal">Цель</label>
-        <select id="ak-games-goal" class="filter-select">
-          <option value="ranked">Ранкед</option>
-          <option value="casual">Казуал</option>
-          <option value="coop">Кооп</option>
-          <option value="tournament">Турниры</option>
-        </select>
-        <label class="setting-label" for="ak-games-voice">Голосовой чат</label>
-        <select id="ak-games-voice" class="filter-select">
-          <option value="yes">Обязателен</option>
-          <option value="no">Не нужен</option>
-        </select>
-        <label class="setting-label" for="ak-games-schedule">Когда играю</label>
-        <input type="text" id="ak-games-schedule" class="input" placeholder="будни-вечер, выходные-день">
-        <label class="setting-label" for="ak-games-about">О себе</label>
-        <textarea id="ak-games-about" class="input" rows="2" maxlength="200"></textarea>
-      </div>
-      <button type="button" id="anketa-save-btn" class="btn-primary" style="width:100%;margin-top:20px">Сохранить анкету</button>
+  <div id="game-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" id="game-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
+      <div id="game-modal-body"></div>
     </div>
   </div>
-</div>
 
-<!-- ═══ MODAL: ЧАТ ═══ -->
-<div id="chat-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="modal-content" style="max-width:540px">
-    <button type="button" id="chat-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
-    <div class="chat-wrap">
-      <div class="chat-head">
-        <img id="chat-avatar" alt="">
-        <div>
-          <div id="chat-name" class="chat-name"></div>
-          <div class="chat-status">Личные сообщения</div>
+  <!-- ============ ПРОФИЛЬ: РАСШИРЕННАЯ КАСТОМИЗАЦИЯ ============ -->
+  <div id="profile-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content" style="max-width:540px;">
+      <button type="button" id="profile-modal-close" class="btn-icon modal-close" aria-label="Закрыть профиль">✕</button>
+      <div style="padding:24px;">
+        <h2>Профиль</h2>
+        <!-- Превью карточки -->
+        <div class="profile-preview" id="profile-preview">
+          <div class="pp-banner pb-none" id="profile-preview-banner"></div>
+          <div class="pp-body">
+            <div class="pp-avatar-wrap af-none" id="profile-preview-avatar-wrap">
+              <img id="profile-preview-avatar" alt="Аватар" src="https://via.placeholder.com/120x120/1a1d28/8f9bab?text=%3F">
+            </div>
+            <div class="pp-name ns-normal" id="profile-preview-name">Ваш ник</div>
+            <div class="pp-bio" id="profile-preview-bio">Коротко о себе</div>
+          </div>
         </div>
+
+        <!-- Основные поля -->
+        <label class="setting-label" for="profile-name-input">Ник</label>
+        <input type="text" id="profile-name-input" class="input" maxlength="40" placeholder="Как тебя зовут на сайте">
+
+        <label class="setting-label" for="profile-avatar-input">Аватар (URL)</label>
+        <input type="text" id="profile-avatar-input" class="input" placeholder="https://...">
+
+        <label class="setting-label" for="profile-bio-input">О себе (до 120 символов)</label>
+        <input type="text" id="profile-bio-input" class="input" maxlength="120" placeholder="Люблю сюжетки и субтитры">
+
+        <!-- Рамка аватара -->
+        <div class="profile-pick-group">
+          <label class="setting-label">Рамка аватара</label>
+          <div class="pick-row" data-group="avatarFrame">
+            <button type="button" class="pick-btn" data-value="none">Без</button>
+            <button type="button" class="pick-btn" data-value="purple">Пурпур</button>
+            <button type="button" class="pick-btn" data-value="pink">Розовая</button>
+            <button type="button" class="pick-btn" data-value="gold">Золото</button>
+            <button type="button" class="pick-btn" data-value="neon">Неон</button>
+            <button type="button" class="pick-btn" data-value="rainbow">Радуга</button>
+            <button type="button" class="pick-btn" data-value="glow">Свечение</button>
+            <button type="button" class="pick-btn" data-value="leaf">Лайм</button>
+          </div>
+        </div>
+
+        <!-- Фон -->
+        <div class="profile-pick-group">
+          <label class="setting-label">Фон карточки</label>
+          <div class="pick-row" data-group="banner">
+            <button type="button" class="pick-btn" data-value="none">Тёмный</button>
+            <button type="button" class="pick-btn" data-value="sunset">Закат</button>
+            <button type="button" class="pick-btn" data-value="ocean">Океан</button>
+            <button type="button" class="pick-btn" data-value="forest">Лес</button>
+            <button type="button" class="pick-btn" data-value="neon">Неон</button>
+            <button type="button" class="pick-btn" data-value="galaxy">Галактика</button>
+            <button type="button" class="pick-btn" data-value="mono">Моно</button>
+            <button type="button" class="pick-btn" data-value="candy">Карамель</button>
+          </div>
+        </div>
+
+        <!-- Стиль ника -->
+        <div class="profile-pick-group">
+          <label class="setting-label">Стиль ника</label>
+          <div class="pick-row" data-group="nameStyle">
+            <button type="button" class="pick-btn" data-value="normal">Обычный</button>
+            <button type="button" class="pick-btn" data-value="gradient">Градиент</button>
+            <button type="button" class="pick-btn" data-value="neon">Неон</button>
+            <button type="button" class="pick-btn" data-value="glow">Свечение</button>
+            <button type="button" class="pick-btn" data-value="mono">Моно</button>
+          </div>
+        </div>
+
+        <!-- Бейдж -->
+        <div class="profile-pick-group">
+          <label class="setting-label">Бейдж рядом с ником</label>
+          <div class="pick-row" data-group="badge">
+            <button type="button" class="pick-btn" data-value="">Без</button>
+            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value=""></button>
+            <button type="button" class="pick-btn" data-value=""></button>
+          </div>
+        </div>
+
+        <!-- Цвет ника -->
+        <label class="setting-label">Цвет ника</label>
+        <div class="color-row" style="margin-bottom:20px;">
+          <button type="button" class="profile-color-dot active" data-color="#e8eaed" style="background:#e8eaed" aria-label="Белый"></button>
+          <button type="button" class="profile-color-dot" data-color="#ff6b6b" style="background:#ff6b6b" aria-label="Красный"></button>
+          <button type="button" class="profile-color-dot" data-color="#ffd76e" style="background:#ffd76e" aria-label="Жёлтый"></button>
+          <button type="button" class="profile-color-dot" data-color="#10b981" style="background:#10b981" aria-label="Зелёный"></button>
+          <button type="button" class="profile-color-dot" data-color="#3b82f6" style="background:#3b82f6" aria-label="Синий"></button>
+          <button type="button" class="profile-color-dot" data-color="#a855f7" style="background:#a855f7" aria-label="Фиолетовый"></button>
+          <button type="button" class="profile-color-dot" data-color="#ec4899" style="background:#ec4899" aria-label="Розовый"></button>
+        </div>
+
+        <div id="profile-stats" class="stats-box"></div>
+        <button type="button" id="profile-save-btn" class="btn-primary" style="width:100%; margin-top:20px;">Сохранить</button>
       </div>
-      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
-      <form id="chat-form" class="chat-form" onsubmit="return false;">
-        <input id="chat-input" type="text" class="input" placeholder="Сообщение..." maxlength="2000">
-        <button type="button" id="chat-send" class="btn-primary">→</button>
-      </form>
     </div>
   </div>
-</div>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<datalist id="cpu-list"></datalist>
-<datalist id="gpu-list"></datalist>
+  <div id="anketa-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content" style="max-width:640px;">
+      <button type="button" id="anketa-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
+      <div style="padding:24px;">
+        <h2>Анкета</h2>
+        <div class="anketa-tabs">
+          <button type="button" class="anketa-tab active" data-anketa="movies">Кино</button>
+          <button type="button" class="anketa-tab" data-anketa="games">Игры</button>
+        </div>
+        <div id="anketa-movies" class="anketa-section active">
+          <label class="setting-label" for="ak-movies-taste">Что смотришь чаще (через запятую)</label>
+          <input type="text" id="ak-movies-taste" class="input" placeholder="мейнстрим, авторское, сериалы">
+          <label class="setting-label" for="ak-movies-top">3 любимых фильма и почему</label>
+          <input type="text" id="ak-movies-top" class="input" placeholder="Пылающий, Сталкер, Отчаянные (за атмосферу)">
+          <label class="setting-label" for="ak-movies-format">Как обсуждать</label>
+          <select id="ak-movies-format" class="filter-select">
+            <option value="watch-together">Смотрим вместе со звонком</option>
+            <option value="separate">Смотрим отдельно и обсуждаем</option>
+            <option value="chat">Просто болтаем о кино</option>
+          </select>
+          <label class="setting-label" for="ak-movies-spoiler">Спойлеры</label>
+          <select id="ak-movies-spoiler" class="filter-select">
+            <option value="no">Никаких спойлеров</option>
+            <option value="soft">Без спойлеров к несмотренному</option>
+            <option value="yes">Можно всё обсуждать</option>
+          </select>
+          <label class="setting-label" for="ak-movies-dubbing">Дубляж</label>
+          <select id="ak-movies-dubbing" class="filter-select">
+            <option value="dub">Дубляж</option>
+            <option value="subs">Субтитры</option>
+          </select>
+          <label class="setting-label" for="ak-movies-schedule">Когда удобно (через запятую)</label>
+          <input type="text" id="ak-movies-schedule" class="input" placeholder="будни-вечер, выходные-день">
+          <label class="setting-label" for="ak-movies-about">О себе</label>
+          <textarea id="ak-movies-about" class="input" rows="2" maxlength="200"></textarea>
+        </div>
+        <div id="anketa-games" class="anketa-section">
+          <label class="setting-label" for="ak-games-taste">Во что играешь (через запятую)</label>
+          <input type="text" id="ak-games-taste" class="input" placeholder="Dota 2, CS2, Helldivers 2">
+          <label class="setting-label" for="ak-games-top">3 игры, ради которых заходишь</label>
+          <input type="text" id="ak-games-top" class="input" placeholder="Elden Ring, Deep Rock Galactic, It Takes Two">
+          <label class="setting-label" for="ak-games-platform">Платформа</label>
+          <select id="ak-games-platform" class="filter-select">
+            <option value="pc">PC</option>
+            <option value="ps">PlayStation</option>
+            <option value="xbox">Xbox</option>
+            <option value="switch">Switch</option>
+            <option value="mobile">Mobile</option>
+          </select>
+          <label class="setting-label" for="ak-games-goal">Цель</label>
+          <select id="ak-games-goal" class="filter-select">
+            <option value="ranked">Ранкед</option>
+            <option value="casual">Казуал</option>
+            <option value="coop">Кооп</option>
+            <option value="tournament">Турниры</option>
+          </select>
+          <label class="setting-label" for="ak-games-voice">Голосовой чат</label>
+          <select id="ak-games-voice" class="filter-select">
+            <option value="yes">Обязателен</option>
+            <option value="no">Не нужен</option>
+          </select>
+          <label class="setting-label" for="ak-games-schedule">Когда играю (через запятую)</label>
+          <input type="text" id="ak-games-schedule" class="input" placeholder="будни-вечер, выходные-день">
+          <label class="setting-label" for="ak-games-about">О себе</label>
+          <textarea id="ak-games-about" class="input" rows="2" maxlength="200"></textarea>
+        </div>
+        <button type="button" id="anketa-save-btn" class="btn-primary" style="width:100%; margin-top:20px;">Сохранить анкету</button>
+      </div>
+    </div>
+  </div>
+  <div id="chat-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content" style="max-width:540px;">
+      <button type="button" id="chat-modal-close" class="btn-icon modal-close" aria-label="Закрыть">✕</button>
+      <div class="chat-wrap">
+        <div class="chat-head">
+          <img id="chat-avatar" alt="">
+          <div>
+            <div id="chat-name" class="chat-name"></div>
+            <div class="chat-status">Личные сообщения</div>
+          </div>
+        </div>
+        <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+        <form id="chat-form" class="chat-form" onsubmit="return false;">
+          <input id="chat-input" type="text" class="input" placeholder="Сообщение..." maxlength="2000">
+          <button type="button" id="chat-send" class="btn-primary">→</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<!-- ═══ FIREBASE + ЛОГИКА ═══ -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
-  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import {
-  getFirestore, doc, setDoc, getDoc, onSnapshot,
-  collection, addDoc, updateDoc, deleteDoc,
-  query, where, orderBy, limit, getDocs, serverTimestamp  
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  <datalist id="cpu-list"></datalist>
+  <datalist id="gpu-list"></datalist>
 
-/*  ЗАМЕНИ ОСТАЛЬНЫЕ ПОЛЯ ИЗ СВОЕГО firebaseConfig */
-const firebaseConfig = {
-  apiKey: "AIzaSyBd7a0IJ_54SacowpCs4EZF5BIFKy-3qxw",
-  authDomain: "playframe-XXXXX.firebaseapp.com",   // TODO  
-  projectId: "playframe-XXXXX",                     // TODO  
-  storageBucket: "playframe-XXXXX.appspot.com",     // TODO  
-  messagingSenderId: "000000000000",                // TODO  
-  appId: "1:000000000000:web:xxxxxxxxxxxxxx"        // TODO  
-};
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, onSnapshot,
+      collection, addDoc, updateDoc, deleteDoc,
+      query, where, orderBy, limit, getDocs, serverTimestamp  
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-const app  = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db   = getFirestore(app);
-const provider = new GoogleAuthProvider();
+    const firebaseConfig = {
+      apiKey: "AIzaSyBd7a0IJ_54SacowpCs4EZF5BIFKy-3qxw",
+      authDomain: "movie-a9fdf.firebaseapp.com",
+      projectId: "movie-a9fdf",
+      storageBucket: "movie-a9fdf.firebasestorage.app",
+      messagingSenderId: "398219529169",
+      appId: "1:398219529169:web:8cf9008857598dc8032ef0"
+    };
 
-/* Экспорт в window — чтобы обычные <script> и onclick работали */
-window.firebaseAuth = auth;
-window.firebaseDb = db;
-window.firebaseSignInWithPopup = signInWithPopup;
-window.firebaseProvider = provider;
-window.firebaseSignOut = signOut;
-window.firebaseOnAuthStateChanged = onAuthStateChanged;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-window.firebaseDoc = doc;
-window.firebaseSetDoc = setDoc;
-window.firebaseGetDoc = getDoc;
-window.firebaseOnSnapshot = onSnapshot;
-window.firebaseCollection = collection;
-window.firebaseAddDoc = addDoc;
-window.firebaseUpdateDoc = updateDoc;
-window.firebaseDeleteDoc = deleteDoc;
-window.firebaseQuery = query;
-window.firebaseWhere = where;
-window.firebaseOrderBy = orderBy;
-window.firebaseLimit = limit;
-window.firebaseGetDocs = getDocs;
-window.firebaseServerTimestamp = serverTimestamp;
+    window.firebaseAuth = auth;
+    window.firebaseDb = db;
+    window.googleProvider = new GoogleAuthProvider();
+    window.firebaseSignIn = signInWithPopup;
+    window.firebaseSignOut = signOut;
+    window.firebaseOnAuth = onAuthStateChanged;
+    window.firebaseDoc = doc;
+    window.firebaseSetDoc = setDoc;
+    window.firebaseGetDoc = getDoc;
+    window.firebaseOnSnapshot = onSnapshot;
+    window.firebaseCollection = collection;
+    window.firebaseAddDoc = addDoc;
+    window.firebaseUpdateDoc = updateDoc;
+    window.firebaseDeleteDoc = deleteDoc;
+    window.firebaseQuery = query;
+    window.firebaseWhere = where;
+    window.firebaseOrderBy = orderBy;
+    window.firebaseLimit = limit;
+    window.firebaseGetDocs = getDocs;
+    window.firebaseServerTimestamp = serverTimestamp;
 
-window.dispatchEvent(new Event('firebase-ready'));
-console.log('[firebase] ready');
-</script>
-
-<script>
-/* ═══ ЛОГИКА (не-модульная) ═══ */
-window.pfState = {
-  tab: 'games',
-  peopleType: 'games',
-  waveType: 'games',
-  user: null,
-  games: [], movies: [],
-  favorites: { games: [], movies: [] },
-  chatPeer: null,
-  profile: { name: 'PlayFrame User', bio: 'Люблю сюжетки и субтитры', frame:'none', banner:'none', nameStyle:'normal', badge:'none', color:'#e8eaed' },
-  pc: { cpu:'', gpu:'', ram: 16 },
-  anketa: { movies:{}, games:{} }
-};
-
-/* ═══ TOAST ═══ */
-function toast(msg){
-  var el = document.getElementById('toast');
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(function(){ el.classList.remove('show'); }, 2000);
-}
-
-/* ═══ НАВИГАЦИЯ ═══ */
-function switchMainTab(tab){
-  window.pfState.tab = tab;
-  document.querySelectorAll('.main-section').forEach(function(s){
-    s.classList.toggle('active', s.id === 'section-' + tab);
-  });
-  document.querySelectorAll('header .nav .nav-link').forEach(function(b){
-    b.classList.toggle('active', b.id === 'nav-' + tab);
-  });
-  document.querySelectorAll('.pf-drawer .nav-link[data-tab], .pf-bottom .nav-link[data-tab]').forEach(function(b){
-    b.classList.toggle('active', b.dataset.tab === tab);
-  });
-  closeMobileMenu();
-  if (tab === 'games')     loadGames();
-  if (tab === 'movies')    loadMovies();
-  if (tab === 'wave')      loadWave();
-  if (tab === 'people')    loadPeople();
-  if (tab === 'friends')   loadFriends();
-  if (tab === 'favorites') loadFavorites();
-  if (tab === 'playlists') loadPlaylists();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-window.switchMainTab = switchMainTab;
-
-function switchPeopleType(t){
-  window.pfState.peopleType = t;
-  document.querySelectorAll('#people-switch [data-people]').forEach(function(b){
-    b.classList.toggle('active', b.dataset.people === t);
-  });
-  loadPeople();
-}
-window.switchPeopleType = switchPeopleType;
-
-function switchWaveType(t){
-  window.pfState.waveType = t;
-  document.querySelectorAll('#wave-switch [data-wave]').forEach(function(b){
-    b.classList.toggle('active', b.dataset.wave === t);
-  });
-  loadWave();
-}
-window.switchWaveType = switchWaveType;
-
-/* ═══ ДАННЫЕ С БАКЕТА (игры, фильмы) ═══ */
-var DATA_BASE = 'https://storage.yandexcloud.net/playframe-data';
-
-function fetchJSON(url){
-  return fetch(url, {cache:'no-cache'}).then(function(r){
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  });
-}
-
-function loadShards(base, files, onProgress){
-  var all = [], seen = {}, done = 0, total = files.length, ptr = 0, CONC = 6;
-  return new Promise(function(resolve){
-    function worker(){
-      if (ptr >= total) return resolve(all);
-      var s = files[ptr++];
-      var file = String(s.file || s).replace(/^\/+/, '');
-      fetchJSON(DATA_BASE + '/' + file)
-        .then(function(arr){
-          if (Array.isArray(arr)) {
-            arr.forEach(function(g){
-              var id = String(g.appid || g.id || '');
-              if (!id || seen[id]) return;
-              seen[id] = 1; all.push(g);
-            });
-          }
-          done++;
-          if (onProgress) onProgress(done, total, all.length);
-        })
-        .catch(function(e){ console.warn('shard', file, e.message); })
-        .then(function(){ worker(); });
-    }
-    for (var i = 0; i < Math.min(CONC, total); i++) worker();
-  });
-}
-
-function loadGames(){
-  if (window.pfState.games.length) { renderGames(); return; }
-  var info = document.getElementById('games-info');
-  var results = document.getElementById('games-results');
-  info.textContent = 'Загрузка игр…';
-  results.innerHTML = '';
-  fetchJSON(DATA_BASE + '/games-index.json')
-    .then(function(idx){
-      var shards = (idx && Array.isArray(idx.shards)) ? idx.shards : [];
-      if (!shards.length) throw new Error('Индекс пуст');
-      return loadShards(DATA_BASE, shards, function(d, t, n){
-        info.textContent = 'Загрузка: ' + d + '/' + t + ' · ' + n + ' игр';
-      });
-    })
-    .then(function(all){
-      window.pfState.games = all;
-      renderGames();
-    })
-    .catch(function(e){
-      info.textContent = 'Ошибка: ' + e.message;
-      results.innerHTML = '<div class="empty">Не удалось загрузить игры. Проверь бакет и CORS.</div>';
-    });
-}
-
-function renderGames(){
-  var info = document.getElementById('games-info');
-  var results = document.getElementById('games-results');
-  var all = window.pfState.games || [];
-  if (!all.length){ info.textContent = '0 игр'; results.innerHTML = ''; return; }
-  info.textContent = 'Игр: ' + all.length.toLocaleString('ru-RU');
-  results.innerHTML = all.slice(0, 60).map(cardGame).join('');
-}
-
-function loadMovies(){
-  if (window.pfState.movies.length) { renderMovies(); return; }
-  var info = document.getElementById('movies-info');
-  var results = document.getElementById('movies-results');
-  info.textContent = 'Загрузка фильмов…';
-  results.innerHTML = '';
-  fetchJSON(DATA_BASE + '/movies-index.json')
-    .then(function(idx){
-      var shards = (idx && Array.isArray(idx.shards)) ? idx.shards : [];
-      if (!shards.length) throw new Error('movies-index.json пуст');
-      return loadShards(DATA_BASE, shards, function(d, t, n){
-        info.textContent = 'Загрузка: ' + d + '/' + t + ' · ' + n + ' фильмов';
-      });
-    })
-    .then(function(all){
-      window.pfState.movies = all;
-      renderMovies();
-    })
-    .catch(function(e){
-      info.textContent = 'Фильмы не подключены в бакете';
-      results.innerHTML = '<div class="empty">Каталог фильмов ещё не залит в бакет. Положи <code>movies-index.json</code> в <code>playframe-data</code> — раздел подхватит.</div>';
-    });
-}
-
-function renderMovies(){
-  var info = document.getElementById('movies-info');
-  var results = document.getElementById('movies-results');
-  var all = window.pfState.movies || [];
-  if (!all.length){ info.textContent = '0 фильмов'; results.innerHTML = ''; return; }
-  info.textContent = 'Фильмов: ' + all.length.toLocaleString('ru-RU');
-  results.innerHTML = all.slice(0, 60).map(cardMovie).join('');
-}
-
-/* ═══ КАРТОЧКИ ═══ */
-function hash(str){ var h=0; for (var i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))|0; return Math.abs(h); }
-function grad(t){ var h=hash(String(t||'?')); return 'linear-gradient(135deg,hsl('+(h%360)+',55%,32%),hsl('+((h+60)%360)+',65%,46%))'; }
-
-function cardGame(g){
-  var img = g.header_image || g.poster_url || '';
-  var sub = (g.genres||[]).slice(0,2).join(' · ');
-  if (g.release_year) sub = sub ? sub + ' · ' + g.release_year : String(g.release_year);
-  var price = g.is_free ? 'Бесплатно' : (g.price_usd ? '$'+Number(g.price_usd).toFixed(2) : '—');
-  return '<article class="card" data-appid="'+esc(g.appid)+'">'
-    + '<div class="card-thumb" style="background:'+grad(g.name)+';aspect-ratio:460/215;overflow:hidden;border-radius:12px 12px 0 0">'
-    + (img ? '<img loading="lazy" src="'+esc(img)+'" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">' : '')
-    + '</div>'
-    + '<div class="card-body" style="padding:10px 12px">'
-    + '<h3 class="card-title" style="margin:0;font-size:14px;font-weight:700;line-height:1.3">'+esc(g.name)+'</h3>'
-    + '<div style="color:#9aa1ae;font-size:12px;margin-top:4px">'+esc(sub)+'</div>'
-    + '<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:600">'
-    + '<span style="color:#10b981">'+esc(price)+'</span>'
-    + (g.metacritic ? '<span style="color:#f59e0b">★ '+esc(g.metacritic)+'</span>' : '')
-    + '</div></div></article>';
-}
-
-function cardMovie(m){
-  var img = m.poster_url || m.header_image || '';
-  var sub = (m.genres||[]).slice(0,2).join(' · ');
-  if (m.year || m.release_year) sub = sub ? sub + ' · ' + (m.year||m.release_year) : String(m.year||m.release_year);
-  return '<article class="card" data-movie="'+esc(m.id||m.appid)+'">'
-    + '<div class="card-thumb" style="background:'+grad(m.title||m.name)+';aspect-ratio:2/3;overflow:hidden;border-radius:12px 12px 0 0">'
-    + (img ? '<img loading="lazy" src="'+esc(img)+'" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">' : '')
-    + '</div>'
-    + '<div class="card-body" style="padding:10px 12px">'
-    + '<h3 class="card-title" style="margin:0;font-size:14px;font-weight:700;line-height:1.3">'+esc(m.title||m.name||'—')+'</h3>'
-    + '<div style="color:#9aa1ae;font-size:12px;margin-top:4px">'+esc(sub)+'</div>'
-    + (m.rating ? '<div style="color:#f59e0b;font-size:13px;font-weight:600;margin-top:6px">★ '+esc(m.rating)+'</div>' : '')
-    + '</div></article>';
-}
-
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-
-/* ═══ МОЯ ВОЛНА ═══ */
-function loadWave(){
-  var info = document.getElementById('wave-info');
-  var results = document.getElementById('wave-results');
-  var type = window.pfState.waveType;
-  var src = type === 'games' ? window.pfState.games : window.pfState.movies;
-  if (!src || !src.length){
-    // подгружаем базу  
-    info.textContent = 'Готовим recomendations…';
-    if (type === 'games' && !window.pfState.games.length) loadGames().then(loadWave);
-    else if (type === 'movies' && !window.pfState.movies.length) loadMovies().then(loadWave);
-    else info.textContent = 'Нет данных';
-    return;
-  }
-  // простая волна: берём случайную выборку, сортируем по популярности  
-  var sample = src.slice().sort(function(a,b){
-    return (b.recommendations || b.rating || 0) - (a.recommendations || a.rating || 0);
-  }).slice(0, 20);
-  info.textContent = 'Персональная подборка · ' + sample.length + ' ' + (type==='games'?'игр':'фильмов');
-  results.innerHTML = type === 'games'
-    ? sample.map(cardGame).join('')
-    : sample.map(cardMovie).join('');
-}
-
-/* ═══ ЛЮДИ ═══ */
-async function loadPeople(){
-  var info = document.getElementById('people-info');
-  var results = document.getElementById('people-results');
-  info.textContent = 'Анкеты…';
-  results.innerHTML = '';
-  if (!window.firebaseGetDocs){
-    info.textContent = 'Firebase не готов';
-    return;
-  }
-  try {
-    var col = window.pfState.peopleType === 'games' ? 'anketa_games' : 'anketa_movies';
-    var q = window.firebaseQuery(window.firebaseCollection(window.firebaseDb, col), window.firebaseLimit(20));
-    var snap = await window.firebaseGetDocs(q);
-    if (snap.empty){
-      info.textContent = 'Пока никто не заполнил анкету';
-      results.innerHTML = '<div class="empty" style="grid-column:1/-1;text-align:center;color:#6b7280;padding:32px 8px">Анкет пока нет. Заполни свою — и появишься в списке.</div>';
-      return;
-    }
-    var html = '';
-    snap.forEach(function(d){
-      var data = d.data();
-      var name = data.name || 'Пользователь';
-      html += '<div class="person-card" style="background:#141822;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px">'
-        + '<div style="font-weight:700;font-size:15px">'+esc(name)+'</div>'
-        + '<div style="color:#9aa1ae;font-size:12px;margin-top:4px">'+esc(data.taste || 'анкета заполнена')+'</div>'
-        + '</div>';
-    });
-    results.innerHTML = html;
-    info.textContent = 'Анкет: ' + snap.size;
-  } catch(e){
-    info.textContent = 'Ошибка: ' + e.message;
-  }
-}
-
-/* ═══ ДРУЗЬЯ ═══ */
-async function loadFriends(){
-  var inbound = document.getElementById('inbound-list');
-  var outbound = document.getElementById('outbound-list');
-  var list = document.getElementById('friends-list');
-  if (!window.firebaseGetDocs){
-    inbound.textContent = 'Firebase не готов';
-    return;
-  }
-  try {
-    var user = window.pfState.user;
-    if (!user){
-      inbound.innerHTML = '<div class="empty">Войди, чтобы видеть заявки</div>';
-      outbound.innerHTML = '<div class="empty">Войди, чтобы видеть заявки</div>';
-      list.innerHTML = '<div class="empty">Войди, чтобы видеть друзей</div>';
-      return;
-    }
-    var col = window.firebaseCollection(window.firebaseDb, 'friend_requests');
-    var q1 = window.firebaseQuery(col, window.firebaseWhere('to', '==', user.uid));
-    var q2 = window.firebaseQuery(col, window.firebaseWhere('from', '==', user.uid));
-    var s1 = await window.firebaseGetDocs(q1);
-    var s2 = await window.firebaseGetDocs(q2);
-    function renderCard(d, isIn){
-      var data = d.data();
-      var name = data.name || (isIn ? data.from : data.to) || 'Пользователь';
-      var actions = isIn  
-        ? '<div style="display:flex;gap:6px;margin-top:8px"><button class="btn-primary" data-accept="'+esc(d.id)+'">Принять</button><button class="btn-icon" data-decline="'+esc(d.id)+'">✕</button></div>'
-        : '';
-      return '<div class="request-card" style="background:#141822;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px">'
-        + '<div style="font-weight:600;font-size:14px">'+esc(name)+'</div>'
-        + actions + '</div>';
-    }
-    var html = '';
-    s1.forEach(function(d){ html += renderCard(d, true); });
-    inbound.innerHTML = html || '<div class="empty">Входящих нет</div>';
-    html = '';
-    s2.forEach(function(d){ html += renderCard(d, false); });
-    outbound.innerHTML = html || '<div class="empty">Ты не отправлял заявок</div>';
-    list.innerHTML = '<div class="empty">Друзья появятся после принятия заявки</div>';
-  } catch(e){
-    inbound.textContent = 'Ошибка: ' + e.message;
-  }
-}
-
-/* ═══ ИЗБРАННОЕ ═══ */
-async function loadFavorites(){
-  var info = document.getElementById('favorites-info');
-  var results = document.getElementById('favorites-results');
-  info.textContent = 'Загрузка…';
-  if (!window.firebaseGetDocs || !window.pfState.user){
-    info.textContent = 'Войди, чтобы увидеть избранное';
-    results.innerHTML = '';
-    return;
-  }
-  try {
-    var ref = window.firebaseDoc(window.firebaseDb, 'users', window.pfState.user.uid);
-    var snap = await window.firebaseGetDoc(ref);
-    var data = snap.exists() ? snap.data() : {};
-    var favs = data.favorites || {};
-    var games = (favs.games || []).map(function(id){
-      return window.pfState.games.find(function(g){ return String(g.appid) === String(id); });
-    }).filter(Boolean);
-    var movies = (favs.movies || []).map(function(id){
-      return window.pfState.movies.find(function(m){ return String(m.id || m.appid) === String(id); });
-    }).filter(Boolean);
-    if (!games.length && !movies.length){
-      info.textContent = 'Пока пусто';
-      results.innerHTML = '<div class="empty">Добавляй ♥ на карточках — они появятся здесь.</div>';
-      return;
-    }
-    info.textContent = 'В избранном: ' + (games.length + movies.length);
-    var html = '';
-    if (games.length) html += '<h3 style="grid-column:1/-1;font-size:14px;color:#9aa1ae;margin:8px 0">Игры</h3>' + games.map(cardGame).join('');
-    if (movies.length) html += '<h3 style="grid-column:1/-1;font-size:14px;color:#9aa1ae;margin:8px 0">Фильмы</h3>' + movies.map(cardMovie).join('');
-    results.innerHTML = html;
-  } catch(e){
-    info.textContent = 'Ошибка: ' + e.message;
-  }
-}
-
-/* ═══ ПЛЕЙЛИСТЫ ═══ */
-function loadPlaylists(){
-  var info = document.getElementById('playlists-info');
-  var results = document.getElementById('playlists-results');
-  info.textContent = 'Плейлисты';
-  results.innerHTML = '<div class="empty" style="grid-column:1/-1;text-align:center;color:#6b7280;padding:32px 8px">Раздел плейлистов — заглушка. Скажи, как было — допилю.</div>';
-}
-
-/* ═══ АВТОРИЗАЦИЯ ═══ */
-window.loginWithGoogle = function(){
-  if (!window.firebaseAuth){ toast('Firebase не готов'); return; }
-  window.firebaseSignInWithPopup(window.firebaseAuth, window.firebaseProvider)
-    .then(function(result){
-      toast('Вошёл как ' + (result.user.displayName || result.user.email));
-    })
-    .catch(function(e){ toast('Ошибка входа: ' + e.message); });
-};
-
-window.logoutUser = function(){
-  if (!window.firebaseAuth) return;
-  window.firebaseSignOut(window.firebaseAuth).then(function(){
-    toast('Вы вышли');
-  });
-};
-
-/* ═══ СЛУШАТЕЛЬ СОСТОЯНИЯ ═══ */
-window.addEventListener('firebase-ready', function(){
-  window.firebaseOnAuthStateChanged(window.firebaseAuth, function(user){
-    window.pfState.user = user;
-    var loginBtn = document.getElementById('login-btn');
-    var logoutBtn = document.getElementById('logout-btn');
-    if (user){
-      if (loginBtn) loginBtn.style.display = 'none';
-      if (logoutBtn) logoutBtn.style.display = 'inline-flex';
-      // загрузка профиля из Firestore  
-      window.firebaseGetDoc(window.firebaseDoc(window.firebaseDb, 'users', user.uid))
-        .then(function(snap){
-          if (snap.exists()){
-            var d = snap.data();
-            if (d.profile) window.pfState.profile = Object.assign(window.pfState.profile, d.profile);
-            if (d.pc) window.pfState.pc = Object.assign(window.pfState.pc, d.pc);
-            applyProfilePreview();
-          }
-        });
-      if (window.pfState.tab === 'friends') loadFriends();
-      if (window.pfState.tab === 'favorites') loadFavorites();
-    } else {
-      if (loginBtn) loginBtn.style.display = 'inline-flex';
-      if (logoutBtn) logoutBtn.style.display = 'none';
-    }
-  });
-});
-
-/* ═══ МОБИЛЬНОЕ МЕНЮ ═══ */
-function openMobileMenu(){ document.getElementById('pfDrawer').classList.add('open'); document.getElementById('pfDrawerBack').classList.add('open'); }
-function closeMobileMenu(){ document.getElementById('pfDrawer').classList.remove('open'); document.getElementById('pfDrawerBack').classList.remove('open'); }
-function openSettings(){ document.getElementById('settings-panel').classList.add('open'); }
-function closeSettings(){ document.getElementById('settings-panel').classList.remove('open'); }
-
-document.addEventListener('DOMContentLoaded', function(){
-  var burger = document.getElementById('pfBurger');
-  if (burger) burger.addEventListener('click', openMobileMenu);
-  var drawerClose = document.getElementById('pfDrawerClose');
-  if (drawerClose) drawerClose.addEventListener('click', closeMobileMenu);
-  var drawerBack = document.getElementById('pfDrawerBack');
-  if (drawerBack) drawerBack.addEventListener('click', closeMobileMenu);
-
-  document.querySelectorAll('.pf-drawer [data-tab], .pf-bottom [data-tab]').forEach(function(b){
-    b.addEventListener('click', function(){ switchMainTab(b.dataset.tab); });
-  });
-  var ds = document.getElementById('pfDrawerSettings');
-  if (ds) ds.addEventListener('click', function(){ closeMobileMenu(); openSettings(); });
-  var dp = document.getElementById('pfDrawerPC');
-  if (dp) dp.addEventListener('click', function(){ closeMobileMenu(); openPC(); });
-  var dpr = document.getElementById('pfDrawerProfile');
-  if (dpr) dpr.addEventListener('click', function(){ closeMobileMenu(); openProfile(); });
-
-  var so = document.getElementById('settings-open');
-  if (so) so.addEventListener('click', openSettings);
-  var sc = document.getElementById('settings-close');
-  if (sc) sc.addEventListener('click', closeSettings);
-
-  var pcO = document.getElementById('pc-open');
-  if (pcO) pcO.addEventListener('click', openPC);
-  var pcC = document.getElementById('pc-close');
-  if (pcC) pcC.addEventListener('click', closePC);
-
-  var prO = document.getElementById('profile-open');
-  if (prO) prO.addEventListener('click', openProfile);
-  var prC = document.getElementById('profile-modal-close');
-  if (prC) prC.addEventListener('click', closeProfile);
-
-  var anC = document.getElementById('anketa-modal-close');
-  if (anC) anC.addEventListener('click', closeAnketa);
-
-  var chC = document.getElementById('chat-modal-close');
-  if (chC) chC.addEventListener('click', closeChat);
-
-  // табы анкеты  
-  document.querySelectorAll('.anketa-tab').forEach(function(t){
-    t.addEventListener('click', function(){
-      document.querySelectorAll('.anketa-tab').forEach(function(x){ x.classList.toggle('active', x === t); });
-      document.querySelectorAll('.anketa-section').forEach(function(x){
-        x.classList.toggle('active', x.id === 'anketa-' + t.dataset.anketa);
-      });
-    });
-  });
-
-  // RAM в ПК  
-  document.querySelectorAll('#pc-ram-row button').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('#pc-ram-row button').forEach(function(x){ x.classList.toggle('active', x === b); });
-      window.pfState.pc.ram = +b.dataset.ram;
-    });
-  });
-
-  // pick-row профиля  
-  document.querySelectorAll('.pick-row').forEach(function(row){
-    row.querySelectorAll('button').forEach(function(b){
-      b.addEventListener('click', function(){
-        row.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x === b); });
-        var group = row.dataset.group;
-        if (group) window.pfState.profile[group] = b.dataset.value;
-        applyProfilePreview();
-      });
-    });
-  });
-  document.querySelectorAll('.profile-color-dot').forEach(function(d){
-    d.addEventListener('click', function(){
-      document.querySelectorAll('.profile-color-dot').forEach(function(x){ x.classList.toggle('active', x === d); });
-      window.pfState.profile.color = d.dataset.color;
-      applyProfilePreview();
-    });
-  });
-
-  // inputs профиля  
-  var pni = document.getElementById('profile-name-input');
-  if (pni) pni.addEventListener('input', function(){ window.pfState.profile.name = pni.value; applyProfilePreview(); });
-  var pbi = document.getElementById('profile-bio-input');
-  if (pbi) pbi.addEventListener('input', function(){ window.pfState.profile.bio = pbi.value; applyProfilePreview(); });
-
-  // save profile  
-  var ps = document.getElementById('profile-save');
-  if (ps) ps.addEventListener('click', saveProfile);
-
-  // save PC  
-  var pcs = document.getElementById('pc-save');
-  if (pcs) pcs.addEventListener('click', savePC);
-
-  // save anketa  
-  var asb = document.getElementById('anketa-save-btn');
-  if (asb) asb.addEventListener('click', saveAnketa);
-
-  // chat send  
-  var cs = document.getElementById('chat-send');
-  if (cs) cs.addEventListener('click', sendChat);
-
-  // клик по карточкам (save favorite)  
-  document.addEventListener('click', function(e){
-    var card = e.target.closest('.card');
-    if (!card) return;
-    // ...
-  });
-
-  // первая загрузка  
-  switchMainTab('games');
-});
-
-/* ═══ МОДАЛКИ ═══ */
-function openModal(id){ document.getElementById(id).classList.add('open'); document.getElementById(id).setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; }
-function closeModal(id){ document.getElementById(id).classList.remove('open'); document.getElementById(id).setAttribute('aria-hidden','true'); if (!document.querySelector('.modal.open, .side-panel.open')) document.body.style.overflow = ''; }
-
-function openPC(){
-  var pc = window.pfState.pc;
-  document.getElementById('pc-cpu-input').value = pc.cpu || '';
-  document.getElementById('pc-gpu-input').value = pc.gpu || '';
-  document.querySelectorAll('#pc-ram-row button').forEach(function(b){ b.classList.toggle('active', +b.dataset.ram === pc.ram); });
-  openModal('pc-modal');
-}
-function closePC(){ closeModal('pc-modal'); }
-
-window.openAnketa = function(){ openModal('anketa-modal'); };
-function closeAnketa(){ closeModal('anketa-modal'); }
-function openProfile(){
-  var p = window.pfState.profile;
-  document.getElementById('profile-name-input').value = p.name || '';
-  document.getElementById('profile-bio-input').value  = p.bio || '';
-  applyProfilePreview();
-  openModal('profile-modal');
-}
-function closeProfile(){ closeModal('profile-modal'); }
-function openChat(peer){
-  window.pfState.chatPeer = peer;
-  document.getElementById('chat-name').textContent = peer && peer.name || 'Чат';
-  if (peer && peer.photo) document.getElementById('chat-avatar').src = peer.photo;
-  openModal('chat-modal');
-}
-function closeChat(){ closeModal('chat-modal'); }
-
-function applyProfilePreview(){
-  var p = window.pfState.profile;
-  var name = document.getElementById('profile-preview-name');
-  var bio = document.getElementById('profile-preview-bio');
-  var av = document.getElementById('profile-preview-avatar');
-  if (name) name.textContent = p.name || 'PlayFrame User';
-  if (bio) bio.textContent = p.bio || '';
-  if (av){
-    av.textContent = String(p.name||'P').charAt(0).toUpperCase();
-    av.style.color = p.color || '#0a0d14';
-  }
-}
-
-async function saveProfile(){
-  if (!window.pfState.user){ toast('Войди, чтобы сохранить'); return; }
-  try {
-    await window.firebaseSetDoc(
-      window.firebaseDoc(window.firebaseDb, 'users', window.pfState.user.uid),
-      { profile: window.pfState.profile },
-      { merge: true }
-    );
-    toast('Профиль сохранён');
-    closeProfile();
-  } catch(e){ toast('Ошибка: ' + e.message); }
-}
-
-async function savePC(){
-  if (!window.pfState.user){ toast('Войди, чтобы сохранить'); return; }
-  window.pfState.pc.cpu = document.getElementById('pc-cpu-input').value;
-  window.pfState.pc.gpu = document.getElementById('pc-gpu-input').value;
-  try {
-    await window.firebaseSetDoc(
-      window.firebaseDoc(window.firebaseDb, 'users', window.pfState.user.uid),
-      { pc: window.pfState.pc },
-      { merge: true }
-    );
-    toast('ПК сохранён');
-    closePC();
-  } catch(e){ toast('Ошибка: ' + e.message); }
-}
-
-async function saveAnketa(){
-  if (!window.pfState.user){ toast('Войди, чтобы сохранить'); return; }
-  var movies = {
-    taste: val('ak-movies-taste'), top: val('ak-movies-top'),
-    format: val('ak-movies-format'), spoiler: val('ak-movies-spoiler'),
-    dubbing: val('ak-movies-dubbing'), schedule: val('ak-movies-schedule'),
-    about: val('ak-movies-about')
-  };
-  var games = {
-    taste: val('ak-games-taste'), top: val('ak-games-top'),
-    platform: val('ak-games-platform'), goal: val('ak-games-goal'),
-    voice: val('ak-games-voice'), schedule: val('ak-games-schedule'),
-    about: val('ak-games-about')
-  };
-  try {
-    await window.firebaseSetDoc(
-      window.firebaseDoc(window.firebaseDb, 'users', window.pfState.user.uid),
-      { anketa: { movies: movies, games: games } },
-      { merge: true }
-    );
-    await window.firebaseSetDoc(
-      window.firebaseDoc(window.firebaseDb, 'anketa_movies', window.pfState.user.uid),
-      { name: window.pfState.profile.name, taste: movies.taste, top: movies.top },
-      { merge: true }
-    );
-    await window.firebaseSetDoc(
-      window.firebaseDoc(window.firebaseDb, 'anketa_games', window.pfState.user.uid),
-      { name: window.pfState.profile.name, taste: games.taste, top: games.top },
-      { merge: true }
-    );
-    toast('Анкета сохранена');
-    closeAnketa();
-  } catch(e){ toast('Ошибка: ' + e.message); }
-}
-
-function val(id){ var el = document.getElementById(id); return el ? el.value : ''; }
-function sendChat(){
-  var input = document.getElementById('chat-input');
-  var msg = input.value.trim();
-  if (!msg) return;
-  var box = document.getElementById('chat-messages');
-  var div = document.createElement('div');
-  div.className = 'chat-msg me';
-  div.textContent = msg;
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-  input.value = '';
-}
-</script>
+    window.dispatchEvent(new Event('firebase-ready'));
+  </script>
+  <script src="script.js"></script>
 </body>
 </html>
