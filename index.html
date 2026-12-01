@@ -1,8 +1,4 @@
-+ 175
-- 20
-Изменено строк: 175 добавлений и 20 удалений.
-Исходный номер строки файла	Номер строки	Изменение строки в зависимости от контекста
-@@ -1,562 +1,717 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -23,6 +19,10 @@
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <header class="top-bar glass-panel">
+    <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
     <div class="logo">
       <span class="logo-mark" aria-hidden="true"></span>
       <span class="logo-text">PlayFrame</span>
@@ -59,6 +59,48 @@
       </button>
     </div>
   </header>
+<!-- ═══ МОБИЛЬНОЕ МЕНЮ ═══ -->
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Меню разделов">
+  <div class="drawer-head">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">PlayFrame</span>
+    </div>
+    <button type="button" class="btn-icon" id="drawer-close" aria-label="Закрыть">✕</button>
+  </div>
+
+  <button type="button" class="drawer-item active" data-tab="movies">
+    <span class="di-ico"></span><span>Фильмы</span>
+  </button>
+  <button type="button" class="drawer-item" data-tab="games">
+    <span class="di-ico"></span><span>Игры</span>
+  </button>
+  <button type="button" class="drawer-item" data-tab="wave">
+    <span class="di-ico">〜</span><span>Моя волна</span>
+  </button>
+  <button type="button" class="drawer-item" data-tab="favorites">
+    <span class="di-ico">♥</span><span>Избранное</span>
+  </button>
+  <button type="button" class="drawer-item" data-tab="people">
+    <span class="di-ico"></span><span>Люди</span>
+  </button>
+  <button type="button" class="drawer-item" data-tab="friends">
+    <span class="di-ico"></span><span>Друзья</span>
+  </button>
+
+  <div class="drawer-divider"></div>
+
+  <button type="button" class="drawer-item" id="drawer-pc">
+    <span class="di-ico"></span><span>Мой ПК</span>
+  </button>
+  <button type="button" class="drawer-item" id="drawer-settings">
+    <span class="di-ico">⚙</span><span>Настройки</span>
+  </button>
+  <button type="button" class="drawer-item" id="drawer-playlists">
+    <span class="di-ico">≡</span><span>Плейлисты</span>
+  </button>
+</nav>
 
   <main class="container">
     <section id="section-movies" class="main-section active">
@@ -706,5 +748,69 @@
     window.dispatchEvent(new Event('firebase-ready'));
   </script>
   <script src="script.js"></script>
+  <script>
+(function(){
+  var btn       = document.getElementById('burger-btn');
+  var drawer    = document.getElementById('mobile-drawer');
+  var backdrop  = document.getElementById('drawer-backdrop');
+  var closeBtn  = document.getElementById('drawer-close');
+
+  function openDrawer(){
+    if (!drawer) return;
+    drawer.classList.add('open');
+    if (backdrop) backdrop.classList.add('open');
+    if (btn){ btn.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    if (!drawer) return;
+    drawer.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    if (btn){ btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+    document.body.style.overflow = '';
+  }
+  window.openDrawer = openDrawer;
+  window.closeDrawer = closeDrawer;
+
+  if (btn)      btn.addEventListener('click', openDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  // пункты меню → переключение раздела  
+  var items = drawer ? drawer.querySelectorAll('.drawer-item[data-tab]') : [];
+  items.forEach(function(b){
+    b.addEventListener('click', function(){
+      var tab = b.dataset.tab;
+      if (tab && typeof window.switchMainTab === 'function') window.switchMainTab(tab);
+      items.forEach(function(x){ x.classList.toggle('active', x === b); });
+      closeDrawer();
+    });
+  });
+
+  // доп. кнопки  
+  var pcBtn = document.getElementById('drawer-pc');
+  if (pcBtn) pcBtn.addEventListener('click', function(){
+    closeDrawer();
+    var t = document.getElementById('pc-toggle');
+    if (t) t.click();
+  });
+  var setBtn = document.getElementById('drawer-settings');
+  if (setBtn) setBtn.addEventListener('click', function(){
+    closeDrawer();
+    var t = document.getElementById('settings-toggle');
+    if (t) t.click();
+  });
+  var plBtn = document.getElementById('drawer-playlists');
+  if (plBtn) plBtn.addEventListener('click', function(){
+    closeDrawer();
+    var t = document.getElementById('playlists-toggle');
+    if (t) t.click();
+  });
+})();
+</script>
+
 </body>
 </html>
