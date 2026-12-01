@@ -4,477 +4,313 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1117">
-<title>Vibe — Игры, Фильмы, Друзья</title>
+<title>Vibe — Игры и Фильмы</title>
 <style>
-  :root{
-    --bg:#0f1117; --surface:#171a21; --surface-2:#1e222b; --surface-3:#262a35;
-    --line:#2a2f3a; --txt:#e8eaee; --muted:#9aa1ae;
-    --accent:#6366f1; --accent-2:#8b5cf6;
-    --grad:linear-gradient(135deg,#6366f1,#8b5cf6);
-    --success:#10b981; --warn:#f59e0b; --danger:#ef4444;
-    --sh1:0 1px 3px rgba(0,0,0,.35);
-    --sh2:0 6px 20px rgba(0,0,0,.35);
-    --sh3:0 20px 50px rgba(0,0,0,.6);
-    --sh-glow:0 6px 24px rgba(99,102,241,.35);
-    --r:14px;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  [hidden]{display:none !important}
-  body{
-    background:radial-gradient(1200px 600px at 20% -200px, rgba(99,102,241,.12), transparent 70%),
-              radial-gradient(900px 500px at 100% 0%, rgba(139,92,246,.08), transparent 60%),
-              var(--bg);
-    color:var(--txt);
-    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    -webkit-tap-highlight-color:transparent;
-    padding-bottom:calc(58px + env(safe-area-inset-bottom) + 8px);
-    min-height:100vh;
-  }
-  img{max-width:100%; display:block}
-  a{color:inherit}
-  button{font:inherit; color:inherit; cursor:pointer}
+:root{
+  --bg:#0f1117; --surface:#171a21; --surface2:#1e222b; --surface3:#262a35;
+  --line:#2a2f3a; --txt:#e8eaee; --muted:#9aa1ae;
+  --accent:#6366f1; --accent2:#8b5cf6;
+  --grad:linear-gradient(135deg,#6366f1,#8b5cf6);
+  --success:#10b981; --warn:#f59e0b; --danger:#ef4444;
+  --sh1:0 1px 3px rgba(0,0,0,.35);
+  --sh2:0 6px 20px rgba(0,0,0,.35);
+  --sh3:0 20px 50px rgba(0,0,0,.6);
+  --glow:0 6px 24px rgba(99,102,241,.35);
+  --top:56px; --side:230px; --bottom:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+[hidden]{display:none!important}
+body{
+  background:radial-gradient(1100px 550px at 15% -150px,rgba(99,102,241,.14),transparent 70%),
+             radial-gradient(900px 500px at 100% 0%,rgba(139,92,246,.09),transparent 60%),
+             var(--bg);
+  color:var(--txt); min-height:100vh;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit}
+a{color:inherit;text-decoration:none}
 
-  /* ═══ TOPBAR ═══ */
-  .topbar{
-    position:sticky; top:0; z-index:40;
-    display:flex; align-items:center; gap:10px;
-    height:60px; padding:0 14px;
-    background:rgba(23,26,33,.85); backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .burger{display:none; width:40px; height:40px; border:0; background:none;
-    padding:10px 8px; flex-direction:column; justify-content:space-between; border-radius:10px}
-  .burger:active{background:var(--surface-3)}
-  .burger span{display:block; height:2px; background:var(--txt); border-radius:2px}
-  .logo{display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:17px; letter-spacing:-.3px}
-  .logo-mark{
-    width:30px; height:30px; border-radius:9px;
-    background:var(--grad); color:#fff;
-    display:flex; align-items:center; justify-content:center;
-    font-size:15px; font-weight:900; box-shadow:var(--sh-glow);
-  }
-  .logo-text{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+/* ── TOPBAR ── */
+.topbar{position:sticky;top:0;z-index:40;height:var(--top);
+  display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:rgba(23,26,33,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  font-size:15px;font-weight:900;font-style:normal;box-shadow:var(--glow)}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topspacer{flex:1}
+.btn-login{height:38px;padding:0 16px;border-radius:10px;background:var(--grad);
+  color:#fff;font-size:13px;font-weight:700;box-shadow:var(--glow);transition:.15s}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(99,102,241,.45)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;
+  font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--glow);transition:.15s}
+.avatar:hover{transform:scale(1.05)}
 
-  .tabs{display:flex; gap:4px; margin-left:14px; flex:1; overflow-x:auto; scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{
-    position:relative; height:38px; padding:0 14px;
-    border:0; border-radius:10px; background:transparent;
-    color:var(--muted); font-size:14px; font-weight:500;
-    white-space:nowrap; transition:.15s;
-    display:inline-flex; align-items:center; gap:6px;
-  }
-  .tab:hover{background:var(--surface-3); color:var(--txt)}
-  .tab.on{background:var(--grad); color:#fff; box-shadow:0 4px 14px rgba(99,102,241,.35)}
-  .topbar-right{display:flex; align-items:center; gap:6px}
-  .iconbtn{
-    width:40px; height:40px; border:0; border-radius:10px; background:none;
-    font-size:18px; display:inline-flex; align-items:center; justify-content:center;
-    transition:.15s;
-  }
-  .iconbtn:hover{background:var(--surface-3)}
-  .iconbtn:active{transform:scale(.94)}
-  .btn-login{
-    height:38px; padding:0 14px; border:0; border-radius:10px;
-    background:var(--grad); color:#fff; font-size:13px; font-weight:700;
-    box-shadow:0 4px 14px rgba(99,102,241,.35); transition:.15s;
-  }
-  .btn-login:hover{box-shadow:var(--sh-glow); transform:translateY(-1px)}
-  .avatar-btn{
-    position:relative; width:38px; height:38px; border:0; border-radius:50%;
-    background:var(--grad); color:#fff; font-weight:700; font-size:15px;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:var(--sh-glow); cursor:pointer; transition:.15s;
-  }
-  .avatar-btn:hover{transform:scale(1.05)}
-  .user-menu{
-    position:absolute; top:52px; right:8px; z-index:45;
-    min-width:200px; background:var(--surface); border:1px solid var(--line);
-    border-radius:14px; padding:6px; box-shadow:var(--sh3);
-    opacity:0; pointer-events:none; transform:translateY(-6px); transition:.15s;
-  }
-  .user-menu.open{opacity:1; pointer-events:auto; transform:translateY(0)}
-  .user-menu-head{padding:10px 12px; border-bottom:1px solid var(--line); margin-bottom:4px}
-  .user-menu-head b{display:block; font-size:14px}
-  .user-menu-head small{color:var(--muted); font-size:12px}
-  .user-menu button{
-    width:100%; text-align:left; padding:10px 12px; border:0; border-radius:8px;
-    background:none; font-size:14px; font-weight:500; color:var(--txt); transition:.15s;
-    display:flex; align-items:center; gap:10px;
-  }
-  .user-menu button:hover{background:var(--surface-3)}
-  .user-menu button.danger{color:var(--danger)}
+/* ── SIDENAV (desktop) ── */
+.sidenav{display:none;position:fixed;top:var(--top);left:0;bottom:0;width:var(--side);
+  z-index:30;padding:14px 10px;background:rgba(23,26,33,.6);
+  border-right:1px solid var(--line);overflow-y:auto}
+.sidenav .navlink{display:flex;align-items:center;gap:12px;width:100%;height:46px;
+  padding:0 12px;border-radius:11px;color:var(--muted);font-size:14px;font-weight:600;
+  margin-bottom:3px;transition:.15s;text-align:left}
+.sidenav .navlink:hover{background:var(--surface3);color:var(--txt)}
+.sidenav .navlink.on{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(99,102,241,.3)}
+.sidenav .navlink .ico{width:22px;text-align:center;font-size:17px}
+.sidenav hr{border:0;border-top:1px solid var(--line);margin:10px 6px}
 
-  /* ═══ BADGE ═══ */
-  .badge{
-    display:inline-flex; align-items:center; justify-content:center;
-    min-width:18px; height:18px; padding:0 5px; margin-left:4px;
-    border-radius:9px; background:#fff; color:var(--accent);
-    font-size:11px; font-weight:800; line-height:1;
-  }
-  .tab.on .badge{background:rgba(255,255,255,.28); color:#fff}
+/* ── MAIN ── */
+.main{padding:16px 14px 28px;max-width:1440px;margin:0 auto}
+.tools{display:flex;gap:10px;margin-bottom:14px}
+.search{flex:1;height:46px;padding:0 15px;border:1px solid var(--line);border-radius:13px;
+  background:var(--surface);color:var(--txt);font-size:15px;box-shadow:var(--sh1);transition:.15s}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(99,102,241,.18)}
+.btnfilter{height:46px;padding:0 18px;border:1px solid var(--line);border-radius:13px;
+  background:var(--surface);color:var(--txt);font-weight:600;font-size:14px;
+  display:inline-flex;align-items:center;gap:8px;box-shadow:var(--sh1);transition:.15s;white-space:nowrap}
+.btnfilter:hover{border-color:var(--accent);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;
+  padding:0 5px;border-radius:9px;background:#fff;color:var(--accent);font-size:11px;font-weight:800}
 
-  /* ═══ DRAWER ═══ */
-  .drawer{
-    position:fixed; top:0; left:0; bottom:0; z-index:60;
-    width:min(85vw,320px); background:var(--surface);
-    padding:14px 10px; overflow-y:auto;
-    transform:translateX(-102%); visibility:hidden;
-    transition:transform .22s ease, visibility .22s; box-shadow:var(--sh3);
-  }
-  .drawer.open{transform:translateX(0); visibility:visible}
-  .drawer-head{display:flex; align-items:center; justify-content:space-between;
-    padding:4px 8px 14px; font-weight:700; font-size:17px}
-  .navlink{
-    display:flex; align-items:center; gap:12px; width:100%; height:50px;
-    padding:0 12px; border:0; border-radius:12px; background:none;
-    color:var(--txt); font-size:15px; font-weight:500; text-align:left;
-    transition:.15s; margin-bottom:2px;
-  }
-  .navlink:hover{background:var(--surface-3)}
-  .navlink.on{background:var(--grad); color:#fff}
-  .navlink .emo{font-size:19px; width:24px; text-align:center}
-  .separator{border:0; border-top:1px solid var(--line); margin:10px 8px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  margin-bottom:14px;flex-wrap:wrap}
+.head h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.4px}
+.head span{color:var(--muted);font-size:13px;font-weight:500}
 
-  .backdrop{
-    position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.6);
-    backdrop-filter:blur(3px); opacity:0; pointer-events:none;
-    transition:opacity .22s;
-  }
-  .backdrop.open{opacity:1; pointer-events:auto}
+/* ── GRID ── */
+.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fill,minmax(195px,1fr))}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--sh1);cursor:pointer;transition:.22s cubic-bezier(.2,.7,.3,1)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:rgba(99,102,241,.4)}
+.card:hover .thumb img{transform:scale(1.05)}
+.thumb{aspect-ratio:460/215;background:var(--surface3);overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.thumb.ph{display:flex;align-items:center;justify-content:center;font-size:38px;
+  font-weight:800;color:rgba(255,255,255,.35)}
+.body{display:flex;flex-direction:column;gap:5px;flex:1;padding:11px 12px 12px}
+.name{margin:0;font-size:14px;font-weight:700;line-height:1.3;min-height:37px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;
+  padding-top:5px;font-size:13px;font-weight:600}
+.price{color:var(--success)} .price.free{color:var(--accent)}
+.score{color:var(--warn);display:inline-flex;gap:3px;align-items:center}
+.fav{position:absolute;top:9px;right:9px;width:34px;height:34px;border-radius:50%;
+  background:rgba(23,26,33,.92);color:#9aa1ae;font-size:15px;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 2px 8px rgba(0,0,0,.4);transition:.15s}
+.fav:hover{transform:scale(1.1)}
+.fav.on{color:var(--warn);background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.45)}
 
-  /* ═══ MAIN ═══ */
-  .main{max-width:1440px; margin:0 auto; padding:16px 14px 24px}
+/* ── BUTTONS ── */
+.btn{height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--txt);font-weight:600;font-size:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.solid{background:var(--grad);border-color:transparent;color:#fff;box-shadow:var(--glow)}
+.btn.solid:hover{box-shadow:0 8px 28px rgba(99,102,241,.45);color:#fff}
+.btn.danger{color:var(--danger);border-color:rgba(239,68,68,.35)}
+.btn.danger:hover{background:rgba(239,68,68,.1)}
+.btn.grow{flex:1}
+.morewrap{display:flex;justify-content:center;padding:22px 0 6px}
 
-  .searchbar{display:flex; gap:10px; margin-bottom:14px}
-  .search{
-    flex:1; height:48px; padding:0 16px;
-    border:1px solid var(--line); border-radius:14px;
-    background:var(--surface); color:var(--txt);
-    font-size:15px; transition:.15s; box-shadow:var(--sh1);
-  }
-  .search::placeholder{color:var(--muted)}
-  .search:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 4px rgba(99,102,241,.2)}
-  .searchbtn{height:48px; padding:0 18px; border:1px solid var(--line); border-radius:14px;
-    background:var(--surface); color:var(--txt); font-weight:600; font-size:14px;
-    display:inline-flex; align-items:center; gap:8px; box-shadow:var(--sh1); transition:.15s;
-    white-space:nowrap;
-  }
-  .searchbtn:hover{border-color:var(--accent); color:var(--accent)}
-  .searchbtn:active{transform:scale(.97)}
+/* ── EMPTY ── */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:56px 20px;background:var(--surface);
+  border:1px dashed var(--line);border-radius:18px;margin-top:6px}
+.empty .ico{width:76px;height:76px;border-radius:50%;background:var(--grad);opacity:.18;
+  display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:16px}
+.empty h3{margin:0 0 8px;font-size:18px;font-weight:700}
+.empty p{margin:0 0 18px;font-size:14px;color:var(--muted);max-width:340px;line-height:1.55}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{padding:6px 13px;border-radius:99px;background:var(--surface3);color:var(--muted);
+  font-size:12px;font-weight:600}
 
-  .pagehead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap}
-  .pagehead h1{margin:0; font-size:22px; font-weight:800; letter-spacing:-.4px}
-  .pagehead .count{color:var(--muted); font-size:13px; font-weight:500}
+/* ── FRIENDS ── */
+.panel{max-width:760px;margin:0 auto}
+.addfriend{display:flex;gap:8px;margin-bottom:16px}
+.addfriend input{flex:1;height:46px;padding:0 14px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface);color:var(--txt);font-size:14px}
+.addfriend input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.friends{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.friend{display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--sh1);transition:.15s}
+.friend:hover{border-color:rgba(99,102,241,.4);box-shadow:var(--sh2)}
+.friend .fa{width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;font-size:16px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.friend .fi{flex:1;min-width:0}
+.friend .fi b{display:block;font-size:14px;font-weight:600;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.friend .fi small{color:var(--muted);font-size:12px}
+.friend .x{width:32px;height:32px;border:1px solid rgba(239,68,68,.35);border-radius:8px;
+  color:var(--danger);font-size:14px}
+.friend .x:hover{background:rgba(239,68,68,.1)}
 
-  /* ═══ GRID / CARDS ═══ */
-  .grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
-  .card{
-    position:relative; display:flex; flex-direction:column; overflow:hidden;
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
-    box-shadow:var(--sh1); cursor:pointer; transition:.25s cubic-bezier(.2,.7,.3,1);
-  }
-  .card:hover{transform:translateY(-4px); box-shadow:var(--sh2), 0 0 0 1px rgba(99,102,241,.2); border-color:transparent}
-  .card:hover .thumb img{transform:scale(1.06)}
-  .thumb{aspect-ratio:460/215; background:var(--surface-3); overflow:hidden}
-  .thumb img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease}
-  .card-body{display:flex; flex-direction:column; gap:6px; flex:1; padding:12px 13px 13px}
-  .name{margin:0; font-size:14px; font-weight:700; line-height:1.3; min-height:37px;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-  .sub{color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:6px; font-size:13px; font-weight:600}
-  .price{color:var(--success)}
-  .price.free{color:var(--accent)}
-  .score{color:var(--warn); display:inline-flex; align-items:center; gap:3px}
-  .fav{
-    position:absolute; top:10px; right:10px; width:36px; height:36px; border:0; border-radius:50%;
-    background:rgba(23,26,33,.9); color:#9aa1ae; font-size:16px; line-height:1;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 2px 8px rgba(0,0,0,.4); transition:.15s; backdrop-filter:blur(6px);
-    border:1px solid rgba(255,255,255,.08);
-  }
-  .fav:hover{transform:scale(1.1)}
-  .fav.on{color:#f59e0b; background:rgba(245,158,11,.15); border-color:rgba(245,158,11,.4)}
+/* ── SETTINGS ── */
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--sh1)}
+.row .info h4{margin:0 0 4px;font-size:15px;font-weight:700}
+.row .info p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;word-break:break-all}
 
-  .morewrap{display:flex; justify-content:center; padding:22px 0 8px}
-  .btn{
-    height:44px; padding:0 20px; border:1px solid var(--line); border-radius:12px;
-    background:var(--surface); color:var(--txt); font-weight:600; font-size:14px;
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    transition:.15s; text-decoration:none;
-  }
-  .btn:hover{border-color:var(--accent); color:var(--accent)}
-  .btn:active{transform:scale(.97)}
-  .btn.solid{background:var(--grad); border-color:transparent; color:#fff; box-shadow:var(--sh-glow)}
-  .btn.solid:hover{box-shadow:0 8px 28px rgba(99,102,241,.45); color:#fff}
-  .btn.grow{flex:1}
-  .btn.danger{color:var(--danger); border-color:rgba(239,68,68,.3)}
-  .btn.danger:hover{background:rgba(239,68,68,.1)}
+/* ── BOTTOM NAV ── */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;
+  height:calc(var(--bottom) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(23,26,33,.94);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line)}
+.bottomnav .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;color:var(--muted);font-size:10.5px;font-weight:600;transition:.15s;position:relative}
+.bottomnav .tab .ti{font-size:20px;line-height:1}
+.bottomnav .tab.on{color:var(--accent)}
+.bottomnav .tab.on .ti{transform:translateY(-1px)}
+.bottomnav .tab .dot{position:absolute;top:8px;right:calc(50% - 16px);min-width:16px;height:16px;
+  border-radius:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;padding:0 4px}
 
-  /* ═══ EMPTY ═══ */
-  .empty{
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:60px 20px; color:var(--muted);
-    background:var(--surface); border:1px dashed var(--line); border-radius:18px;
-    margin-top:8px;
-  }
-  .empty-icon{
-    width:80px; height:80px; border-radius:22px;
-    background:var(--grad); opacity:.2;
-    display:flex; align-items:center; justify-content:center;
-    font-size:38px; margin-bottom:20px;
-    position:relative;
-  }
-  .empty-icon::after{
-    content:attr(data-emoji);
-    position:absolute; inset:0;
-    display:flex; align-items:center; justify-content:center;
-    font-size:38px; opacity:6;
-  }
-  .empty h3{margin:0 0 10px; color:var(--txt); font-size:18px; font-weight:700}
-  .empty p{margin:0 0 20px; font-size:14px; max-width:360px; line-height:1.55; color:var(--muted)}
-  .empty .pills{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
-  .pill{padding:7px 14px; border-radius:99px; background:var(--surface-3); color:var(--muted); font-size:12px; font-weight:600}
+/* ── SHEET ── */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-direction:column;
+  max-height:85vh;background:var(--surface);border-radius:20px 20px 0 0;
+  transform:translateY(103%);visibility:hidden;box-shadow:var(--sh3);
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),visibility .28s}
+.sheet.open{transform:translateY(0);visibility:visible}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--surface3);margin:10px auto 6px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;
+  padding:6px 16px 12px;font-size:17px;font-weight:700}
+.iconbtn{width:38px;height:38px;border-radius:10px;font-size:17px;
+  display:flex;align-items:center;justify-content:center}
+.iconbtn:hover{background:var(--surface3)}
+.sheet-body{flex:1;overflow-y:auto;padding:4px 16px 8px;overscroll-behavior:contain}
+.group{margin-bottom:18px}
+.group-title{margin:0 0 9px;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;
+  font-size:13px;font-weight:600;transition:.15s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff;
+  box-shadow:0 4px 14px rgba(99,102,241,.35)}
+.select{width:100%;height:46px;padding:0 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--surface);color:var(--txt);font-size:14px}
+.sheet-foot{display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line)}
 
-  /* ═══ MOBILEBAR ═══ */
-  .mobilebar{
-    position:fixed; left:0; right:0; bottom:0; z-index:35; display:none; gap:10px;
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    background:rgba(23,26,33,.92); backdrop-filter:blur(12px);
-    border-top:1px solid var(--line);
-  }
-  .mobilebar .btn{flex:1}
+/* ── MODAL ── */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.75);
+  backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-inner{position:relative;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;
+  background:var(--surface);border-radius:20px 20px 0 0;transform:translateY(12px);
+  transition:transform .25s}
+.modal.open .modal-inner{transform:translateY(0)}
+.hero{aspect-ratio:460/215;background:var(--surface3);position:relative;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero.ph{display:flex;align-items:center;justify-content:center;font-size:56px;
+  font-weight:800;color:rgba(255,255,255,.3)}
+.mclose{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
+  background:rgba(23,26,33,.92);color:#fff;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.mcontent{padding:18px 20px calc(20px + env(safe-area-inset-bottom))}
+.mcontent h2{margin:0 0 8px;font-size:21px;font-weight:800;letter-spacing:-.4px}
+.mmeta{color:var(--muted);font-size:13px;margin-bottom:12px}
+.mdesc{font-size:14px;line-height:1.6;margin:12px 0}
+.mrow{margin:8px 0;font-size:13.5px;line-height:1.6}
+.mrow b{color:var(--muted);margin-right:5px}
+.mtags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.mtag{padding:5px 11px;border-radius:99px;background:rgba(99,102,241,.16);
+  color:#a8b1ff;font-size:12px;font-weight:600}
+.mactions{display:flex;gap:10px;margin-top:18px}
 
-  /* ═══ SHEET ═══ */
-  .sheet{
-    position:fixed; left:0; right:0; bottom:0; z-index:60;
-    display:flex; flex-direction:column; max-height:85vh;
-    background:var(--surface); border-radius:20px 20px 0 0;
-    transform:translateY(102%); visibility:hidden;
-    transition:transform .28s cubic-bezier(.2,.7,.3,1), visibility .28s;
-    box-shadow:var(--sh3);
-  }
-  .sheet.open{transform:translateY(0); visibility:visible}
-  .grab{width:42px; height:5px; border-radius:3px; background:var(--surface-3); margin:10px auto 6px}
-  .sheet-head{display:flex; align-items:center; justify-content:space-between;
-    padding:6px 16px 12px; font-size:17px; font-weight:700}
-  .sheet-body{flex:1; overflow-y:auto; padding:4px 16px 8px; overscroll-behavior:contain}
-  .group{margin-bottom:20px}
-  .group-title{margin:0 0 10px; font-size:12px; letter-spacing:.5px; text-transform:uppercase;
-    color:var(--muted); font-weight:700}
-  .chips{display:flex; flex-wrap:wrap; gap:8px}
-  .chip{
-    height:36px; padding:0 14px;
-    border:1.5px solid var(--line); border-radius:99px;
-    background:var(--surface); color:var(--txt); font-size:13px; font-weight:600;
-    transition:.15s;
-  }
-  .chip:hover{border-color:var(--accent); color:var(--accent)}
-  .chip.on{background:var(--grad); border-color:transparent; color:#fff; box-shadow:0 4px 14px rgba(99,102,241,.35)}
-  .select{
-    width:100%; height:46px; padding:0 14px;
-    border:1.5px solid var(--line); border-radius:12px;
-    background:var(--surface); color:var(--txt); font-size:14px; font-weight:500;
-  }
-  .sheet-foot{display:flex; gap:10px; padding:12px 16px calc(14px + env(safe-area-inset-bottom));
-    border-top:1px solid var(--line); background:var(--surface)}
+/* ── AUTH ── */
+.aform{display:flex;flex-direction:column;gap:10px}
+.aform input{height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--bg);color:var(--txt);font-size:14px}
+.aform input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.atabs{display:flex;gap:4px;background:var(--surface3);padding:4px;border-radius:12px;margin-bottom:16px}
+.atab{flex:1;height:38px;border-radius:9px;color:var(--muted);font-size:13px;font-weight:600;transition:.15s}
+.atab.on{background:var(--surface);color:var(--txt);box-shadow:var(--sh1)}
+.ahint{color:var(--muted);font-size:12px;text-align:center;line-height:1.5;margin:14px 0 0}
 
-  /* ═══ MODAL ═══ */
-  .modal{
-    position:fixed; inset:0; z-index:70; background:rgba(0,0,0,.75);
-    backdrop-filter:blur(4px); display:flex; align-items:flex-end; justify-content:center;
-    opacity:0; pointer-events:none; transition:opacity .2s; padding:0;
-  }
-  .modal.open{opacity:1; pointer-events:auto}
-  .modal-inner{
-    position:relative; width:100%; max-width:680px; max-height:92vh; overflow-y:auto;
-    background:var(--surface); border-radius:20px 20px 0 0; padding:0;
-    transform:translateY(10px); transition:transform .25s;
-  }
-  .modal.open .modal-inner{transform:translateY(0)}
-  .modal-hero{aspect-ratio:460/215; background:var(--surface-3); position:relative; overflow:hidden}
-  .modal-hero img{width:100%; height:100%; object-fit:cover}
-  .modal-close{
-    position:absolute; top:12px; right:12px; width:38px; height:38px;
-    border:0; border-radius:50%; background:rgba(23,26,33,.92); color:#fff;
-    font-size:16px; display:flex; align-items:center; justify-content:center;
-    box-shadow:0 2px 10px rgba(0,0,0,.4); cursor:pointer; z-index:2;
-    border:1px solid rgba(255,255,255,.1);
-  }
-  .modal-content{padding:20px}
-  .modal-content h2{margin:0 0 8px; font-size:22px; font-weight:800; letter-spacing:-.4px}
-  .modal-meta{color:var(--muted); font-size:13px; margin-bottom:14px}
-  .modal-desc{font-size:14px; line-height:1.6; color:var(--txt); margin:12px 0}
-  .modal-row{margin:8px 0; font-size:13.5px; line-height:1.6}
-  .modal-row b{color:var(--muted); font-weight:600; margin-right:4px}
-  .modal-tags{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0}
-  .modal-tag{padding:5px 11px; border-radius:99px; background:rgba(99,102,241,.15);
-    color:#a8b1ff; font-size:12px; font-weight:600}
-  .modal-actions{display:flex; gap:10px; margin-top:20px; padding-bottom:env(safe-area-inset-bottom)}
+/* ── TOAST ── */
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;
+  transform:translateX(-50%) translateY(20px);background:var(--txt);color:var(--bg);
+  padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;
+  pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;
+  box-shadow:var(--sh2);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* ═══ SETTINGS / FRIENDS PANEL ═══ */
-  .panel{max-width:720px; margin:0 auto}
-  .card-row{
-    background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding:16px 18px; margin-bottom:12px; box-shadow:var(--sh1);
-    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
-  }
-  .card-row .info h4{margin:0 0 4px; font-size:15px; font-weight:700}
-  .card-row .info p{margin:0; color:var(--muted); font-size:13px; line-height:1.5; word-break:break-all}
-
-  /* Friends list */
-  .friends-grid{display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-  .friend-card{
-    display:flex; align-items:center; gap:12px;
-    background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding:14px; box-shadow:var(--sh1); transition:.15s;
-  }
-  .friend-card:hover{border-color:var(--accent); box-shadow:var(--sh2)}
-  .friend-avatar{
-    width:44px; height:44px; border-radius:50%;
-    background:var(--grad); color:#fff; font-weight:700; font-size:16px;
-    display:flex; align-items:center; justify-content:center; flex-shrink:0;
-  }
-  .friend-info{flex:1; min-width:0}
-  .friend-info b{display:block; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .friend-info small{color:var(--muted); font-size:12px}
-  .friend-remove{
-    width:32px; height:32px; border:1px solid rgba(239,68,68,.3); border-radius:8px;
-    background:none; color:var(--danger); font-size:14px; cursor:pointer;
-  }
-  .friend-remove:hover{background:rgba(239,68,68,.1)}
-
-  /* Add friend */
-  .add-friend{display:flex; gap:8px; margin-bottom:16px}
-  .add-friend input{
-    flex:1; height:44px; padding:0 14px;
-    border:1px solid var(--line); border-radius:12px;
-    background:var(--surface); color:var(--txt); font-size:14px;
-  }
-  .add-friend input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(99,102,241,.2)}
-
-  /* Auth form */
-  .auth-tabs{display:flex; gap:4px; background:var(--surface-3); padding:4px; border-radius:12px; margin-bottom:16px}
-  .auth-tab{
-    flex:1; height:38px; border:0; border-radius:9px; background:transparent;
-    color:var(--muted); font-size:13px; font-weight:600; transition:.15s;
-  }
-  .auth-tab.on{background:var(--surface); color:var(--txt); box-shadow:var(--sh1)}
-  .auth-form{display:flex; flex-direction:column; gap:10px; margin-bottom:16px}
-  .auth-form input{
-    height:46px; padding:0 14px; border:1px solid var(--line); border-radius:12px;
-    background:var(--bg); color:var(--txt); font-size:14px;
-  }
-  .auth-form input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(99,102,241,.2)}
-  .auth-hint{color:var(--muted); font-size:12px; line-height:1.5; margin:0; text-align:center}
-
-  /* ═══ TOAST ═══ */
-  .toast{
-    position:fixed; bottom:calc(80px + env(safe-area-inset-bottom)); left:50%;
-    transform:translateX(-50%) translateY(20px);
-    background:var(--txt); color:var(--bg);
-    padding:10px 18px; border-radius:99px; font-size:13px; font-weight:600;
-    opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
-    z-index:80; box-shadow:var(--sh2); white-space:nowrap; max-width:90vw;
-    text-overflow:ellipsis; overflow:hidden;
-  }
-  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
-
-  /* ═══ MEDIA ═══ */
-  @media (max-width:900px){ .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:11px} }
-  @media (max-width:768px){
-    .burger{display:flex}
-    .tabs{display:none}
-    .logo-text{font-size:16px}
-    .mobilebar{display:flex}
-    .searchbtn{display:none}
-    .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
-    .name{font-size:13px; min-height:34px}
-    .main{padding:12px 10px 24px}
-    .pagehead h1{font-size:19px}
-    .card-body{padding:10px 11px 11px}
-    .search{height:46px; font-size:14px}
-    .user-menu{position:fixed; top:56px; right:10px; left:auto}
-  }
-  @media (min-width:769px){
-    .sheet{max-width:600px; margin:0 auto; border-radius:20px; bottom:24px}
-    .modal{align-items:center}
-    .modal-inner{border-radius:20px; max-height:88vh}
-  }
+/* ── MEDIA ── */
+@media (min-width:900px){
+  .sidenav{display:block}
+  .main{margin-left:var(--side);padding:22px 26px 34px}
+  .bottomnav{display:none}
+  .sheet{max-width:600px;margin:0 auto;border-radius:20px;bottom:24px}
+  .modal{align-items:center}
+  .modal-inner{border-radius:20px;max-height:88vh}
+  body{padding-bottom:0}
+}
+@media (max-width:899px){
+  .main{padding-bottom:calc(var(--bottom) + 22px)}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+  .name{font-size:13px;min-height:34px}
+  .body{padding:10px 11px 11px}
+}
 </style>
 </head>
 <body>
+
 <header class="topbar">
-  <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
-  <a class="logo" href="./"><span class="logo-mark">V</span><span class="logo-text">Vibe</span></a>
-  <nav class="tabs">
-    <button class="tab on" data-view="games"> Игры</button>
-    <button class="tab" data-view="movies"> Фильмы</button>
-    <button class="tab" data-view="friends"> Друзья</button>
-    <button class="tab" data-view="favorites"> Избранное<b class="badge" id="favBadge1" hidden>0</b></button>
-  </nav>
-  <div class="topbar-right">
-    <button class="iconbtn" id="searchToggle" aria-label="Поиск"></button>
-    <span id="authSlot"></span>
-  </div>
+  <a class="brand" href="./"><i>V</i><b>Vibe</b></a>
+  <div class="topspacer"></div>
+  <span id="authSlot"></span>
 </header>
 
-<nav class="drawer" id="drawer">
-  <div class="drawer-head"><span>Меню</span><button class="iconbtn" id="drawerClose">✕</button></div>
-  <button class="navlink on" data-view="games"><span class="emo"></span>Игры</button>
-  <button class="navlink" data-view="movies"><span class="emo"></span>Фильмы</button>
-  <button class="navlink" data-view="friends"><span class="emo"></span>Друзья</button>
-  <button class="navlink" data-view="favorites"><span class="emo"></span>Избранное <b class="badge" id="favBadge2" hidden>0</b></button>
-  <hr class="separator">
-  <button class="navlink" data-view="settings"><span class="emo"></span>Настройки</button>
-</nav>
-<div class="backdrop" id="backdrop"></div>
+<aside class="sidenav" id="sideNav">
+  <button class="navlink on" data-view="games"><span class="ico"></span>Игры</button>
+  <button class="navlink" data-view="movies"><span class="ico"></span>Фильмы</button>
+  <button class="navlink" data-view="friends"><span class="ico"></span>Друзья</button>
+  <button class="navlink" data-view="favorites"><span class="ico"></span>Избранное</button>
+  <hr>
+  <button class="navlink" data-view="settings"><span class="ico"></span>Настройки</button>
+</aside>
 
 <main class="main">
-  <div class="searchbar">
+  <div class="tools" id="tools">
     <input class="search" id="search" type="search" placeholder="Поиск по названию…" autocomplete="off">
-    <button class="searchbtn" id="filterBtn">Фильтры</button>
+    <button class="btnfilter" id="filterBtn">Фильтры <span class="badge" id="fcount" hidden>0</span></button>
   </div>
-  <div class="pagehead">
+  <div class="head">
     <h1 id="pageTitle">Игры</h1>
-    <span class="count" id="count">Загрузка…</span>
+    <span id="count"></span>
   </div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden></div>
-  <div class="morewrap"><button class="btn" id="moreBtn" hidden>Показать ещё</button></div>
-
-  <!-- Friends panel -->
-  <div class="panel" id="friendsPanel" hidden>
-    <div class="add-friend" id="addFriendWrap">
-      <input id="friendName" type="text" placeholder="Ник друга…" maxlength="24">
-      <button class="btn solid" id="addFriendBtn">Добавить</button>
-    </div>
-    <div class="friends-grid" id="friendsGrid"></div>
-  </div>
-
-  <!-- Settings panel -->
-  <div class="panel" id="settingsPanel" hidden>
-    <div class="card-row" id="accountRow"><div class="info"><h4>Аккаунт</h4><p id="accountInfo">Не выполнен вход</p></div><button class="btn solid" id="accountBtn">Войти</button></div>
-    <div class="card-row"><div class="info"><h4>Избранное</h4><p id="favInfo">Сохранено 0 игр</p></div><button class="btn danger" id="clearFavs">Очистить</button></div>
-    <div class="card-row"><div class="info"><h4>Источник данных</h4><p>storage.yandexcloud.net/playframe-data</p></div></div>
-    <div class="card-row"><div class="info"><h4>Локальное хранилище</h4><p>Избранное, друзья и аккаунт сохраняются в этом браузере</p></div><button class="btn danger" id="resetAll">Сбросить всё</button></div>
-  </div>
+  <div id="view"></div>
 </main>
 
-<div class="mobilebar">
-  <button class="btn grow" id="filterBtnMobile">Фильтры<b class="badge" id="filterBadge" hidden>0</b></button>
-  <button class="btn grow" id="sortBtnMobile">Сортировка ▾</button>
-</div>
+<nav class="bottomnav" id="bottomNav">
+  <button class="tab on" data-view="games"><span class="ti"></span>Игры</button>
+  <button class="tab" data-view="movies"><span class="ti"></span>Фильмы</button>
+  <button class="tab" data-view="friends"><span class="ti"></span>Друзья</button>
+  <button class="tab" data-view="favorites"><span class="ti"></span>Избранное<span class="dot" id="favDot" hidden>0</span></button>
+  <button class="tab" data-view="settings"><span class="ti"></span>Ещё</button>
+</nav>
 
-<!-- Filter sheet -->
+<!-- Фильтры -->
 <div class="sheet" id="sheet">
   <div class="grab"></div>
   <div class="sheet-head"><strong>Фильтры</strong><button class="iconbtn" id="sheetClose">✕</button></div>
   <div class="sheet-body">
     <div class="group"><p class="group-title">Жанры</p><div class="chips" id="genresBox"></div></div>
-    <div class="group"><p class="group-title">Год выпуска</p><div class="chips" id="yearsBox">
+    <div class="group"><p class="group-title">Год</p><div class="chips" id="yearsBox">
       <button class="chip" data-year="2025">2025</button>
       <button class="chip" data-year="2024">2024</button>
       <button class="chip" data-year="2023">2023</button>
@@ -482,568 +318,683 @@
       <button class="chip" data-year="2020s">2020-е</button>
       <button class="chip" data-year="2010s">2010-е</button>
       <button class="chip" data-year="2000s">2000-е</button>
-      <button class="chip" data-year="1990s">1990-е</button>
     </div></div>
     <div class="group"><p class="group-title">Цена</p><div class="chips" id="priceBox">
       <button class="chip on" data-price="all">Любая</button>
-      <button class="chip" data-price="free">Бесплатные</button>
-      <button class="chip" data-price="paid">Платные</button>
+      <button class="chip" data-price="free">Бесплатно</button>
+      <button class="chip" data-price="paid">Платно</button>
     </div></div>
     <div class="group"><p class="group-title">Сортировка</p><select class="select" id="sortSel">
-      <option value="popular">По популярности</option>
+      <option value="popular">Популярные</option>
       <option value="name">По названию</option>
-      <option value="year">По году выпуска</option>
+      <option value="year">По году</option>
       <option value="meta">По оценке</option>
       <option value="price">По цене</option>
     </select></div>
   </div>
-  <div class="sheet-foot"><button class="btn" id="resetBtn">Сбросить</button><button class="btn solid grow" id="applyBtn">Показать</button></div>
+  <div class="sheet-foot">
+    <button class="btn" id="resetBtn">Сбросить</button>
+    <button class="btn solid grow" id="applyBtn">Показать</button>
+  </div>
 </div>
 
-<!-- Auth sheet -->
+<!-- Вход / Регистрация -->
 <div class="sheet" id="authSheet">
   <div class="grab"></div>
   <div class="sheet-head"><strong id="authTitle">Вход</strong><button class="iconbtn" id="authClose">✕</button></div>
   <div class="sheet-body">
-    <div class="auth-tabs">
-      <button class="auth-tab on" data-mode="login">Вход</button>
-      <button class="auth-tab" data-mode="register">Регистрация</button>
+    <div class="atabs">
+      <button class="atab on" data-mode="login">Вход</button>
+      <button class="atab" data-mode="register">Регистрация</button>
     </div>
-    <form class="auth-form" id="loginForm">
+    <form class="aform" id="loginForm">
       <input name="email" type="email" placeholder="Email" required autocomplete="email">
       <input name="password" type="password" placeholder="Пароль" required autocomplete="current-password">
-      <button type="submit" class="btn solid">Войти</button>
+      <button class="btn solid" type="submit">Войти</button>
     </form>
-    <form class="auth-form" id="registerForm" hidden>
-      <input name="name" type="text" placeholder="Имя (2–24 символа)" required minlength="2" maxlength="24" autocomplete="nickname">
+    <form class="aform" id="registerForm" hidden>
+      <input name="name" type="text" placeholder="Имя (2–24)" required minlength="2" maxlength="24">
       <input name="email" type="email" placeholder="Email" required autocomplete="email">
       <input name="password" type="password" placeholder="Пароль (мин. 4)" required minlength="4" autocomplete="new-password">
-      <button type="submit" class="btn solid">Создать аккаунт</button>
+      <button class="btn solid" type="submit">Создать аккаунт</button>
     </form>
-    <p class="auth-hint">Данные хранятся только в этом браузере. Без пароля — просто введите email и пароль.</p>
+    <p class="ahint">Аккаунт хранится только в этом браузере.</p>
   </div>
 </div>
 
-<!-- Modal -->
 <div class="modal" id="modal"><div class="modal-inner" id="modalInner"></div></div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
 'use strict';
-var DATA_BASE = 'https://storage.yandexcloud.net/playframe-data';
-var $  = function(s,r){ return (r||document).querySelector(s); };
-var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
+var DATA_BASE = 'https://storage.yandexcloud.net/playframe-data';
+
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+});}
+function toast(t){
+  var el=$('#toast'); el.textContent=t; el.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(function(){ el.classList.remove('show'); },1700);
+}
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+/* ═══ ДЕМО-ФИЛЬМЫ (без запросов к сети) ═══ */
+var DEMO_MOVIES = [
+  {id:'m1', title:'Интерстеллар', year:2014, genres:['Фантастика','Драма'], rating:8.7, overview:'Группа исследователей отправляется сквозь червоточину, чтобы найти новый дом для человечества.'},
+  {id:'m2', title:'Дюна: Часть вторая', year:2024, genres:['Фантастика','Приключения'], rating:8.5, overview:'Пол Атрейдес объединяется с фрименами, чтобы отомстить за семью и изменить судьбу Арракиса.'},
+  {id:'m3', title:'Оппенгеймер', year:2023, genres:['Драма','История'], rating:8.3, overview:'История создания атомной бомбы и морального выбора её создателя.'},
+  {id:'m4', title:'Бегущий по лезвию 2049', year:2017, genres:['Фантастика','Триллер'], rating:8.0, overview:'Офицер Кей раскрывает тайну, которая может перевернуть остатки общества.'},
+  {id:'m5', title:'Джон Уик 4', year:2023, genres:['Боевик','Триллер'], rating:7.7, overview:'Джон Уик ищет путь к свободе, но цена оказывается слишком высокой.'},
+  {id:'m6', title:'Всё везде и сразу', year:2022, genres:['Фантастика','Комедия'], rating:7.8, overview:'Мультивселенная, семейная драма и абсурдный юмор в одном фильме.'},
+  {id:'m7', title:'Топ Ган: Мэверик', year:2022, genres:['Боевик','Драма'], rating:8.2, overview:'Легендарный пилот возвращается, чтобы обучить новое поколение.'},
+  {id:'m8', title:'Барби', year:2023, genres:['Комедия','Фэнтези'], rating:6.8, overview:'Барби покидает идеальный мир и отправляется в реальный.'}
+];
+
+/* ═══ СОСТОЯНИЕ ═══ */
 var state = {
-  all: [], byId: {}, ready:false, loading:false,
-  movies: [], moviesById:{}, moviesReady:false, moviesLoading:false,
-  view:'games', query:'',
-  genres:{}, years:{}, price:'all',
-  sort:'popular', page:0, perPage:60,
-  favorites: loadFavs(),
-  user: loadUser(),
-  friends: loadFriends(),
+  view:'games',
+  query:'',
+  games:[], gamesById:{}, gamesReady:false, gamesLoading:false, gamesError:null,
+  movies: DEMO_MOVIES, moviesById:{},
+  favorite: lsGet('pf_favs', {}),
+  user: lsGet('pf_user', null),
+  session: localStorage.getItem('pf_session') === '1',
+  friends: lsGet('pf_friends', []),
+  filters: {genres:{}, years:{}, price:'all'},
+  sort:'popular',
+  page:0, perPage:60,
   authMode:'login'
 };
+state.movies.forEach(function(m){ state.moviesById[m.id] = m; });
 
-/* ═══ STORAGE ═══ */
-function loadFavs(){ try { var a=JSON.parse(localStorage.getItem('pf_favs_v1')||'[]'); var o={}; a.forEach(function(id){o[String(id)]=1;}); return o; } catch(e){ return {}; } }
-function saveFavs(){ try { localStorage.setItem('pf_favs_v1', JSON.stringify(Object.keys(state.favorites))); } catch(e){} updateFavBadges(); }
-function loadUser(){ try { return JSON.parse(localStorage.getItem('pf_user_v1')||'null'); } catch(e){ return null; } }
-function saveUser(u){ try { localStorage.setItem('pf_user_v1', JSON.stringify(u)); } catch(e){} state.user = u; }
-function isAuth(){ return state.user && localStorage.getItem('pf_session_v1') === '1'; }
-function setSession(v){ try { localStorage.setItem('pf_session_v1', v?'1':'0'); } catch(e){} }
-function hashPass(p){ try { return btoa(unescape(encodeURIComponent(p))); } catch(e){ return String(p); } }
-function loadFriends(){ try { return JSON.parse(localStorage.getItem('pf_friends_v1')||'[]'); } catch(e){ return []; } }
-function saveFriends(){ try { localStorage.setItem('pf_friends_v1', JSON.stringify(state.friends)); } catch(e){} }
+/* ═══ ХЕЛПЕРЫ ДЛЯ ИЗОБРАЖЕНИЙ ═══ */
+function hash(str){ var h=0; for (var i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))|0; } return Math.abs(h); }
+function phGrad(title){ var h=hash(String(title||'?')); 
+  return 'background:linear-gradient(135deg,hsl('+(h%360)+',55%,32%),hsl('+((h+60)%360)+',65%,46%))';
+}
+function initial(title){ return String(title||'?').charAt(0).toUpperCase(); }
 
-/* ═══ HELPERS ═══ */
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-function toast(t){ var el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){el.classList.remove('show');},1800); }
-function setCount(t){ $('#count').textContent = t; }
-function fetchJSON(url){ return fetch(url,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); }
+/* ═══ ИЗБРАННОЕ ═══ */
+function isFav(key){ return !!state.favorite[key]; }
+function toggleFav(key){
+  if (state.favorite[key]){ delete state.favorite[key]; toast('Убрано из избранного'); }
+  else { state.favorite[key] = 1; toast('Добавлено в избранное'); }
+  lsSet('pf_favs', state.favorite);
+  updateFavCounters();
+  if (state.view === 'favorites') render();
+}
+function updateFavCounters(){
+  var n = Object.keys(state.favorite).length;
+  var dot = $('#favDot');
+  if (dot){ dot.hidden = n === 0; dot.textContent = n > 99 ? '99+' : n; }
+}
 
-/* ═══ AUTH ═══ */
-function renderAuthBtn(){
+/* ═══ АККАУНТ ═══ */
+function isAuth(){ return state.session && state.user; }
+function renderAuthSlot(){
   var slot = $('#authSlot');
-  if (!isAuth() || !state.user){
+  if (!isAuth()){
     slot.innerHTML = '<button class="btn-login" id="loginBtn">Войти</button>';
     $('#loginBtn').addEventListener('click', function(){ openAuth('login'); });
     return;
   }
-  var initial = (state.user.name||'?').charAt(0).toUpperCase();
-  slot.innerHTML = '<button class="avatar-btn" id="avatarBtn">'+esc(initial)+'</button>'
-    + '<div class="user-menu" id="userMenu">'
-    +   '<div class="user-menu-head"><b>'+esc(state.user.name)+'</b><small>'+esc(state.user.email||'')+'</small></div>'
-    +   '<button data-action="friends"> Друзья</button>'
-    +   '<button data-action="settings"> Настройки</button>'
-    +   '<button data-action="logout" class="danger"> Выйти</button>'
-    + '</div>';
-  var av = $('#avatarBtn'), menu = $('#userMenu');
-  av.addEventListener('click', function(e){ e.stopPropagation(); menu.classList.toggle('open'); });
-  document.addEventListener('click', function(){ menu.classList.remove('open'); });
-  menu.addEventListener('click', function(e){
-    var b = e.target.closest('[data-action]'); if (!b) return;
-    var a = b.dataset.action;
-    if (a === 'logout'){ setSession(false); state.user = null; renderAuthBtn(); renderFriends(); renderSettings(); render(true); toast('Вы вышли'); }
-    else if (a === 'friends'){ setView('friends'); }
-    else if (a === 'settings'){ setView('settings'); }
-    menu.classList.remove('open');
+  var letter = String(state.user.name || '?').charAt(0).toUpperCase();
+  slot.innerHTML = '<button class="avatar" id="avatarBtn" title="'+esc(state.user.name)+'">'+esc(letter)+'</button>';
+  $('#avatarBtn').addEventListener('click', function(){
+    setView('settings');
+    toast('Вы вошли как ' + state.user.name);
   });
-  updateFavBadges(); renderSettings(); renderFriends();
 }
 
 function openAuth(mode){
   state.authMode = mode || 'login';
-  $$('.auth-tab').forEach(function(t){ t.classList.toggle('on', t.dataset.mode === state.authMode); });
+  $$('.atab').forEach(function(t){ t.classList.toggle('on', t.dataset.mode === state.authMode); });
   $('#loginForm').hidden = state.authMode !== 'login';
   $('#registerForm').hidden = state.authMode !== 'register';
   $('#authTitle').textContent = state.authMode === 'register' ? 'Регистрация' : 'Вход';
   openSheet('#authSheet');
 }
 
+$$('.atab').forEach(function(t){
+  t.addEventListener('click', function(){ openAuth(t.dataset.mode); });
+});
 $('#loginForm').addEventListener('submit', function(e){
   e.preventDefault();
   var f = e.target;
-  var email = (f.email.value||'').trim().toLowerCase();
-  var pass = f.password.value||'';
-  var u = loadUser();
-  if (!u){ toast('Аккаунт не найден. Зарегистрируйтесь'); return; }
+  var email = String(f.email.value||'').trim().toLowerCase();
+  var pass = String(f.password.value||'');
+  var u = state.user;
+  if (!u){ toast('Аккаунта нет — зарегистрируйтесь'); openAuth('register'); return; }
   if (String(u.email||'').toLowerCase() !== email){ toast('Неверный email'); return; }
-  if (u.pass !== hashPass(pass)){ toast('Неверный пароль'); return; }
-  setSession(true); state.user = u; renderAuthBtn(); renderFriends(); renderSettings(); render(true);
-  closeAll(); toast('Добро пожаловать, '+u.name);
+  if (u.pass !== btoa(pass)){ toast('Неверный пароль'); return; }
+  state.session = true;
+  try { localStorage.setItem('pf_session','1'); } catch(err){}
+  renderAuthSlot(); closeAll(); render();
+  toast('С возвращением, ' + u.name);
   f.reset();
 });
 $('#registerForm').addEventListener('submit', function(e){
   e.preventDefault();
   var f = e.target;
-  var name = (f.name.value||'').trim();
-  var email = (f.email.value||'').trim().toLowerCase();
-  var pass = f.password.value||'';
+  var name = String(f.name.value||'').trim();
+  var email = String(f.email.value||'').trim().toLowerCase();
+  var pass = String(f.password.value||'');
   if (name.length < 2){ toast('Имя минимум 2 символа'); return; }
-  if (!email || email.indexOf('@') === -1){ toast('Укажите email'); return; }
+  if (email.indexOf('@') === -1){ toast('Некорректный email'); return; }
   if (pass.length < 4){ toast('Пароль минимум 4 символа'); return; }
-  saveUser({ name:name, email:email, pass:hashPass(pass), created:Date.now() });
-  setSession(true);
-  renderAuthBtn(); renderFriends(); renderSettings(); render(true);
-  closeAll(); toast('Аккаунт создан: '+name);
+  state.user = { name:name, email:email, pass:btoa(pass), created:Date.now() };
+  lsSet('pf_user', state.user);
+  state.session = true;
+  try { localStorage.setItem('pf_session','1'); } catch(err){}
+  renderAuthSlot(); closeAll(); render();
+  toast('Аккаунт создан: ' + name);
   f.reset();
 });
-$$('.auth-tab').forEach(function(t){
-  t.addEventListener('click', function(){ openAuth(t.dataset.mode); });
-});
-$('#authClose').addEventListener('click', closeAll);
 
-/* ═══ FRIENDS ═══ */
-function renderFriends(){
-  var panel = $('#friendsPanel');
-  var wrap = $('#addFriendWrap');
-  var grid = $('#friendsGrid');
-  if (!isAuth()){
-    wrap.hidden = true;
-    grid.innerHTML = '';
-    panel.querySelector('.empty')?.remove();
-    var empty = document.createElement('div');
-    empty.className = 'empty';
-    empty.innerHTML = '<div class="empty-icon"></div><h3>Войдите, чтобы добавлять друзей</h3><p>Друзья сохраняются локально в этом браузере.</p>';
-    var btn = document.createElement('button'); btn.className='btn solid'; btn.textContent='Войти';
-    btn.addEventListener('click', function(){ openAuth('login'); });
-    empty.appendChild(btn);
-    panel.appendChild(empty);
-    return;
-  }
-  panel.querySelector('.empty')?.remove();
-  wrap.hidden = false;
-  if (!state.friends.length){
-    grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);text-align:center;padding:24px 8px;font-size:14px">У вас пока нет друзей. Добавьте по нику </div>';
-    return;
-  }
-  grid.innerHTML = state.friends.map(function(f, i){
-    var color = 'hsl(' + ((i*67)%360) + ',60%,50%)';
-    var initial = (f.name||'?').charAt(0).toUpperCase();
-    return '<div class="friend-card">'
-      + '<div class="friend-avatar" style="background:'+color+'">'+esc(initial)+'</div>'
-      + '<div class="friend-info"><b>'+esc(f.name)+'</b><small>добавлен '+new Date(f.added).toLocaleDateString('ru-RU')+'</small></div>'
-      + '<button class="friend-remove" data-remove="'+esc(f.name)+'" aria-label="Удалить">✕</button>'
-      + '</div>';
-  }).join('');
-  $$('#friendsGrid [data-remove]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var n = b.getAttribute('data-remove');
-      state.friends = state.friends.filter(function(f){ return f.name !== n; });
-      saveFriends(); renderFriends(); toast('Удалён: '+n);
+/* ═══ ИГРЫ ═══ */
+function loadGames(){
+  if (state.gamesLoading || state.gamesReady) return;
+  state.gamesLoading = true; state.gamesError = null;
+  render();
+  fetch(DATA_BASE + '/games-index.json', {cache:'no-cache'})
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(idx){
+      var shards = (idx && Array.isArray(idx.shards)) ? idx.shards : [];
+      if (!shards.length) throw new Error('Индекс пуст');
+      var all = [], seen = {}, done = 0, total = shards.length, ptr = 0, CONC = 6;
+      function worker(){
+        if (ptr >= total) return Promise.resolve();
+        var s = shards[ptr++];
+        var file = String(s.file || '').replace(/^\/+/, '');
+        return fetch(DATA_BASE + '/' + file, {cache:'no-cache'})
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(arr){
+            if (Array.isArray(arr)){
+              for (var i=0;i<arr.length;i++){
+                var g = arr[i];
+                if (!g || !g.appid) continue;
+                var id = String(g.appid);
+                if (seen[id]) continue;
+                seen[id] = 1; all.push(g);
+              }
+            }
+            done++;
+            $('#count').textContent = 'Загрузка ' + done + '/' + total + ' · ' + all.length + ' игр';
+            return worker();
+          })
+          .catch(function(){ done++; return worker(); });
+      }
+      var tasks = [];
+      for (var i=0;i<Math.min(CONC,total);i++) tasks.push(worker());
+      return Promise.all(tasks).then(function(){
+        all.sort(function(a,b){ return (b.recommendations||0)-(a.recommendations||0); });
+        state.games = all; state.gamesById = {};
+        all.forEach(function(g){ state.gamesById[String(g.appid)] = g; });
+        state.gamesReady = true; state.gamesLoading = false;
+        buildGenres();
+        if (state.view === 'games' || state.view === 'favorites') render();
+      });
+    })
+    .catch(function(e){
+      state.gamesLoading = false;
+      state.gamesError = e.message || 'Ошибка сети';
+      if (state.view === 'games') render();
     });
-  });
-}
-$('#addFriendBtn').addEventListener('click', function(){
-  if (!isAuth()){ openAuth('login'); return; }
-  var inp = $('#friendName');
-  var n = (inp.value||'').trim();
-  if (n.length < 2){ toast('Минимум 2 символа'); return; }
-  if (state.friends.some(function(f){ return f.name.toLowerCase() === n.toLowerCase(); })){ toast('Уже в друзьях'); return; }
-  state.friends.push({ name:n, added:Date.now() });
-  saveFriends(); inp.value = ''; renderFriends(); toast('Добавлен: '+n);
-});
-
-/* ═══ FAV BADGES ═══ */
-function updateFavBadges(){
-  var n = Object.keys(state.favorites).length;
-  $$('#favBadge1, #favBadge2').forEach(function(el){
-    if (!el) return; el.hidden = n === 0; el.textContent = n > 99 ? '99+' : n;
-  });
-  var info = $('#favInfo'); if (info) info.textContent = 'Сохранено ' + n + ' игр';
-}
-
-/* ═══ SETTINGS ═══ */
-function renderSettings(){
-  var info = $('#accountInfo'), btn = $('#accountBtn');
-  if (!info || !btn) return;
-  if (isAuth() && state.user){
-    info.textContent = state.user.name + ' · ' + (state.user.email||'');
-    btn.textContent = 'Выйти';
-    btn.classList.remove('solid');
-    btn.classList.add('danger');
-    btn.onclick = function(){ setSession(false); state.user = null; renderAuthBtn(); renderSettings(); renderFriends(); toast('Вы вышли'); };
-  } else {
-    info.textContent = 'Не выполнен вход';
-    btn.textContent = 'Войти';
-    btn.classList.remove('danger');
-    btn.classList.add('solid');
-    btn.onclick = function(){ openAuth('login'); };
-  }
-}
-
-/* ═══ GAMES ═══ */
-function bootstrapGames(){
-  if (state.loading || state.ready) return;
-  state.loading = true;
-  setCount('Загрузка игр…');
-  fetchJSON(DATA_BASE + '/games-index.json').then(function(idx){
-    var shards = (idx && Array.isArray(idx.shards)) ? idx.shards : [];
-    if (!shards.length){ setCount('Игр пока нет'); state.loading = false; return; }
-    var all=[], seen={}, done=0, total=shards.length, ptr=0, CONC=6;
-    function worker(){
-      if (ptr >= total) return Promise.resolve();
-      var s = shards[ptr++];
-      var file = String(s.file||'').replace(/^\/+/, '');
-      return fetchJSON(DATA_BASE + '/' + file).then(function(arr){
-        if (Array.isArray(arr)) for (var i=0;i<arr.length;i++){ var g=arr[i]; if(!g||!g.appid)continue; var id=String(g.appid); if(seen[id])continue; seen[id]=1; all.push(g); }
-        done++; setCount('Игр: '+all.length+' ('+done+'/'+total+')');
-        return worker();
-      }).catch(function(){ done++; return worker(); });
-    }
-    var tasks=[]; for (var i=0;i<Math.min(CONC,total);i++) tasks.push(worker());
-    return Promise.all(tasks).then(function(){
-      all.sort(function(a,b){ return (b.recommendations||0) - (a.recommendations||0); });
-      state.all = all; state.byId={};
-      for (var k=0;k<all.length;k++) state.byId[String(all[k].appid)]=all[k];
-      state.ready = true; state.loading = false;
-      buildGenres(); render(true);
-    });
-  }).catch(function(e){ state.loading = false; setCount('Ошибка: '+e.message); console.error(e); });
 }
 
 function buildGenres(){
-  var counts={};
-  for (var i=0;i<state.all.length;i++){ var gs=state.all[i].genres||[]; for (var j=0;j<gs.length;j++) counts[gs[j]]=(counts[gs[j]]||0)+1; }
-  var arr = Object.keys(counts).map(function(k){ return [k,counts[k]]; });
-  arr.sort(function(a,b){ return b[1]-a[1]; }); arr = arr.slice(0,20);
-  $('#genresBox').innerHTML = arr.map(function(x){ return '<button class="chip" data-genre="'+esc(x[0])+'">'+esc(x[0])+'</button>'; }).join('');
+  var counts = {};
+  state.games.forEach(function(g){
+    (g.genres||[]).forEach(function(x){ counts[x] = (counts[x]||0)+1; });
+  });
+  var arr = Object.keys(counts).map(function(k){ return [k, counts[k]]; });
+  arr.sort(function(a,b){ return b[1]-a[1]; });
+  arr = arr.slice(0,20);
+  $('#genresBox').innerHTML = arr.map(function(x){
+    return '<button class="chip" data-genre="'+esc(x[0])+'">'+esc(x[0])+'</button>';
+  }).join('');
 }
 
-function priceText(g){
-  if (g.is_free) return 'Бесплатно';
-  if (!g.price_usd) return '—';
-  return '$' + Number(g.price_usd).toFixed(2);
-}
-
-function filterList(){
-  var arr = state.all;
-  if (state.view === 'favorites') arr = arr.filter(function(g){ return state.favorites[String(g.appid)]; });
+function filterGames(){
+  var arr = state.games.slice();
   var q = state.query.trim().toLowerCase();
   if (q) arr = arr.filter(function(g){ return String(g.name||'').toLowerCase().indexOf(q) !== -1; });
-  var gsel = Object.keys(state.genres).filter(function(k){ return state.genres[k]; });
-  if (gsel.length) arr = arr.filter(function(g){ var gs=g.genres||[]; for(var i=0;i<gsel.length;i++) if(gs.indexOf(gsel[i])!==-1) return true; return false; });
-  var ysel = Object.keys(state.years).filter(function(k){ return state.years[k]; });
+  var gsel = Object.keys(state.filters.genres).filter(function(k){ return state.filters.genres[k]; });
+  if (gsel.length) arr = arr.filter(function(g){
+    var gs = g.genres || [];
+    for (var i=0;i<gsel.length;i++) if (gs.indexOf(gsel[i]) !== -1) return true;
+    return false;
+  });
+  var ysel = Object.keys(state.filters.years).filter(function(k){ return state.filters.years[k]; });
   if (ysel.length) arr = arr.filter(function(g){
-    var y=+g.release_year; if(!y) return false;
-    for (var i=0;i<ysel.length;i++){ var k=ysel[i];
-      if (k.slice(-1)==='s'){ var b=parseInt(k,10); if(y>=b&&y<=b+9) return true; }
-      else if (String(y)===k) return true;
+    var y = +g.release_year; if (!y) return false;
+    for (var i=0;i<ysel.length;i++){
+      var k = ysel[i];
+      if (k.slice(-1) === 's'){ var b = parseInt(k,10); if (y >= b && y <= b+9) return true; }
+      else if (String(y) === k) return true;
     }
     return false;
   });
-  if (state.price==='free') arr = arr.filter(function(g){ return g.is_free || !g.price_usd; });
-  if (state.price==='paid') arr = arr.filter(function(g){ return !g.is_free && g.price_usd > 0; });
-  var out = arr.slice(); var s = state.sort;
-  out.sort(function(a,b){
-    if (s==='name') return String(a.name||'').localeCompare(String(b.name||''),'ru');
-    if (s==='year') return (b.release_year||0) - (a.release_year||0);
-    if (s==='meta') return (b.metacritic||0) - (a.metacritic||0);
-    if (s==='price') return (a.price_usd||0) - (b.price_usd||0);
-    return (b.recommendations||0) - (a.recommendations||0);
+  if (state.filters.price === 'free') arr = arr.filter(function(g){ return g.is_free || !g.price_usd; });
+  if (state.filters.price === 'paid') arr = arr.filter(function(g){ return !g.is_free && g.price_usd > 0; });
+  var s = state.sort;
+  arr.sort(function(a,b){
+    if (s === 'name') return String(a.name||'').localeCompare(String(b.name||''),'ru');
+    if (s === 'year') return (b.release_year||0)-(a.release_year||0);
+    if (s === 'meta') return (b.metacritic||0)-(a.metacritic||0);
+    if (s === 'price') return (a.price_usd||0)-(b.price_usd||0);
+    return (b.recommendations||0)-(a.recommendations||0);
   });
-  return out;
+  return arr;
 }
 
-function gameCardHTML(g){
-  var img = g.header_image || g.poster_url || '';
+function gameCard(g){
+  var key = 'g:' + g.appid;
+  var fav = isFav(key);
   var sub = (g.genres||[]).slice(0,2).join(' · ');
-  if (g.release_year) sub = sub ? sub+' · '+g.release_year : String(g.release_year);
-  var fav = state.favorites[String(g.appid)];
+  if (g.release_year) sub = sub ? sub + ' · ' + g.release_year : String(g.release_year);
+  var img = g.header_image || g.poster_url || '';
+  var priceTxt = g.is_free ? 'Бесплатно' : (g.price_usd ? '$'+Number(g.price_usd).toFixed(2) : '—');
   var priceCls = (g.is_free || !g.price_usd) ? 'price free' : 'price';
   var score = g.metacritic ? '<span class="score">★ '+esc(g.metacritic)+'</span>' : '';
-  return '<article class="card" data-open="game:'+esc(g.appid)+'">'
-    + '<div class="thumb">' + (img ? '<img loading="lazy" src="'+esc(img)+'" alt="" onerror="this.style.display=\'none\'">' : '') + '</div>'
-    + '<button class="fav'+(fav?' on':'')+'" data-fav="'+esc(g.appid)+'" aria-label="Избранное">'+(fav?'★':'☆')+'</button>'
-    + '<div class="card-body">'
+  return '<article class="card" data-open="'+key+'">'
+    + (img  
+      ? '<div class="thumb"><img loading="lazy" src="'+esc(img)+'" alt="" onerror="this.parentNode.className=\'thumb ph\';this.parentNode.style.cssText=\''+phGrad(g.name)+'\';this.parentNode.textContent=\''+esc(initial(g.name))+'\';"></div>'
+      : '<div class="thumb ph" style="'+phGrad(g.name)+'">'+esc(initial(g.name))+'</div>')
+    + '<button class="fav'+(fav?' on':'')+'" data-fav="'+key+'">'+(fav?'★':'☆')+'</button>'
+    + '<div class="body">'
     +   '<h3 class="name">'+esc(g.name)+'</h3>'
     +   '<div class="sub">'+esc(sub)+'</div>'
-    +   '<div class="card-foot"><span class="'+priceCls+'">'+esc(priceText(g))+'</span>'+score+'</div>'
+    +   '<div class="foot"><span class="'+priceCls+'">'+esc(priceTxt)+'</span>'+score+'</div>'
     + '</div></article>';
 }
 
-/* ═══ MOVIES ═══ */
-function bootstrapMovies(){
-  if (state.moviesLoading || state.moviesReady) return;
-  state.moviesLoading = true;
-  fetchJSON(DATA_BASE + '/movies-index.json').then(function(idx){
-    var shards = (idx && Array.isArray(idx.shards)) ? idx.shards : [];
-    if (!shards.length){ state.moviesLoading=false; state.moviesReady=true; if (state.view==='movies') render(true); return; }
-    var all=[], seen={}, done=0, total=shards.length, ptr=0, CONC=5;
-    function worker(){
-      if (ptr >= total) return Promise.resolve();
-      var s = shards[ptr++]; var file = String(s.file||'').replace(/^\/+/, '');
-      return fetchJSON(DATA_BASE + '/' + file).then(function(arr){
-        if (Array.isArray(arr)) for (var i=0;i<arr.length;i++){ var m=arr[i]; if(!m||!m.id&&!m.appid)continue; var id=String(m.id||m.appid); if(seen[id])continue; seen[id]=1; all.push(m); }
-        done++; return worker();
-      }).catch(function(){ done++; return worker(); });
-    }
-    var tasks=[]; for (var i=0;i<Math.min(CONC,total);i++) tasks.push(worker());
-    return Promise.all(tasks).then(function(){
-      state.movies = all; state.moviesById = {};
-      for (var k=0;k<all.length;k++){ var id=String(all[k].id||all[k].appid); state.moviesById[id]=all[k]; }
-      state.moviesReady = true; state.moviesLoading = false;
-      if (state.view==='movies') render(true);
-    });
-  }).catch(function(){ state.moviesLoading = false; state.moviesReady = true; if (state.view==='movies') render(true); });
-}
-
-function movieCardHTML(m){
-  var img = m.poster_url || m.header_image || '';
-  var sub = (m.genres||[]).slice(0,2).join(' · ');
-  if (m.year || m.release_year) sub = sub ? sub+' · '+(m.year||m.release_year) : String(m.year||m.release_year);
+function movieCard(m){
+  var key = 'm:' + m.id;
+  var fav = isFav(key);
+  var sub = (m.genres||[]).join(' · ');
+  if (m.year) sub = sub ? sub + ' · ' + m.year : String(m.year);
   var score = m.rating ? '<span class="score">★ '+esc(m.rating)+'</span>' : '';
-  return '<article class="card" data-open="movie:'+esc(m.id||m.appid)+'">'
-    + '<div class="thumb">' + (img ? '<img loading="lazy" src="'+esc(img)+'" alt="" onerror="this.style.display=\'none\'">' : '') + '</div>'
-    + '<div class="card-body">'
-    +   '<h3 class="name">'+esc(m.title || m.name || '—')+'</h3>'
+  return '<article class="card" data-open="'+key+'">'
+    + '<div class="thumb ph" style="'+phGrad(m.title)+'">'+esc(initial(m.title))+'</div>'
+    + '<button class="fav'+(fav?' on':'')+'" data-fav="'+key+'">'+(fav?'★':'☆')+'</button>'
+    + '<div class="body">'
+    +   '<h3 class="name">'+esc(m.title)+'</h3>'
     +   '<div class="sub">'+esc(sub)+'</div>'
-    +   '<div class="card-foot"><span class="sub">'+esc(m.overview ? m.overview.slice(0,40)+'…' : '')+'</span>'+score+'</div>'
+    +   '<div class="foot"><span class="sub">Фильм</span>'+score+'</div>'
     + '</div></article>';
 }
 
-/* ═══ RENDER ═══ */
-function showEmpty(emoji, title, text, pills){
-  var el = $('#empty');
-  el.innerHTML = '<div class="empty-icon" data-emoji="'+emoji+'"></div>'
-    + '<h3>'+esc(title)+'</h3>'
-    + '<p>'+esc(text)+'</p>'
-    + (pills ? '<div class="pills">'+pills.map(function(p){ return '<span class="pill">'+esc(p)+'</span>'; }).join('')+'</div>' : '');
-  el.hidden = false; $('#grid').hidden = true; $('#moreBtn').hidden = true;
-}
-function hideEmpty(){ $('#empty').hidden = true; $('#grid').hidden = false; }
+/* ═══ РЕНДЕРЫ РАЗДЕЛОВ ═══ */
+var TITLES = {games:'Игры', movies:'Фильмы', friends:'Друзья', favorites:'Избранное', settings:'Настройки'};
 
-function render(reset){
-  if (reset) state.page = 0;
-  var TITLES = { games:'Игры', movies:'Фильмы', friends:'Друзья', favorites:'Избранное', settings:'Настройки' };
-  $('#pageTitle').textContent = TITLES[state.view] || 'Vibe';
-
-  // hide all custom panels + reset searchbar visible per section  
-  $('#friendsPanel').hidden = true;
-  $('#settingsPanel').hidden = true;
-  $('.searchbar').hidden = false;
-
-  if (state.view === 'settings'){ $('#grid').hidden=true; $('#empty').hidden=true; $('#moreBtn').hidden=true; $('#settingsPanel').hidden=false; $('.searchbar').hidden=true; setCount(''); renderSettings(); return; }
-
-  if (state.view === 'friends'){ $('#grid').hidden=true; $('#empty').hidden=true; $('#moreBtn').hidden=true; $('#friendsPanel').hidden=false; $('.searchbar').hidden=true; setCount(isAuth() ? (state.friends.length + ' друзей') : 'Войдите в аккаунт'); renderFriends(); return; }
-
-  if (state.view === 'movies'){
-    if (!state.moviesReady && !state.moviesLoading) bootstrapMovies();
-    if (!state.moviesReady){ setCount('Загрузка фильмов…'); showEmpty('','Загрузка…','Проверяем каталог фильмов в облаке'); return; }
-    if (!state.movies.length){ setCount('0 фильмов'); showEmpty('','Раздел «Фильмы» скоро','Каталог фильмов ещё не подключён. Показываем игры — они уже есть.','Ждём данные'); return; }
-    hideEmpty();
-    $('#grid').innerHTML = state.movies.slice(0, 60).map(movieCardHTML).join('');
-    setCount('Найдено: ' + state.movies.length.toLocaleString('ru-RU') + ' фильмов');
+function renderGames(){
+  var view = $('#view');
+  if (state.gamesError){
+    $('#count').textContent = 'Ошибка';
+    view.innerHTML = '<div class="empty">'
+      + '<div class="ico"></div>'
+      + '<h3>Не удалось загрузить игры</h3>'
+      + '<p>Ошибка: '+esc(state.gamesError)+'. Проверь доступ к бакету и CORS.</p>'
+      + '<button class="btn solid" data-retry>Повторить</button>'
+      + '</div>';
     return;
   }
-
-  // games or favorites  
-  if (!state.ready){ if (!state.loading) bootstrapGames(); setCount('Загрузка игр…'); $('#grid').hidden = true; return; }
-
-  hideEmpty();
-  var list = filterList();
+  if (!state.gamesReady){
+    $('#count').textContent = 'Загрузка…';
+    view.innerHTML = '<div class="empty">'
+      + '<div class="ico"></div>'
+      + '<h3>Загружаем игры</h3>'
+      + '<p>Читаем индекс и шарды из облака. Обычно занимает несколько секунд.</p>'
+      + '<div class="pills"><span class="pill">Первый запуск может быть дольше</span></div>'
+      + '</div>';
+    return;
+  }
+  var list = filterGames();
   var shown = Math.min(list.length, (state.page+1) * state.perPage);
+  $('#count').textContent = 'Найдено: ' + list.length.toLocaleString('ru-RU') + ' игр';
+  if (!list.length){
+    view.innerHTML = '<div class="empty"><div class="ico"></div>'
+      + '<h3>Ничего не найдено</h3><p>Сбрось фильтры или измени поиск.</p>'
+      + '<button class="btn solid" data-reset>Сбросить фильтры</button></div>';
+    return;
+  }
+  var html = '<div class="grid">' + list.slice(0,shown).map(gameCard).join('') + '</div>';
+  if (shown < list.length){
+    html += '<div class="morewrap"><button class="btn" data-more>Показать ещё ' + (list.length-shown).toLocaleString('ru-RU') + '</button></div>';
+  }
+  view.innerHTML = html;
+}
 
-  if (state.view === 'favorites' && list.length === 0){ setCount('0 игр'); showEmpty('','В избранном пусто','Тапни ☆ на карточке игры, чтобы сохранить её тут.','Избранное локально'); return; }
-  if (list.length === 0){ setCount('0 игр'); showEmpty('','Ничего не найдено','Сбрось фильтры или измени поисковый запрос.'); return; }
+function renderMovies(){
+  var q = state.query.trim().toLowerCase();
+  var list = state.movies.slice();
+  if (q) list = list.filter(function(m){ return String(m.title||'').toLowerCase().indexOf(q) !== -1; });
+  $('#count').textContent = 'Найдено: ' + list.length + ' фильмов';
+  if (!list.length){
+    $('#view').innerHTML = '<div class="empty"><div class="ico"></div>'
+      + '<h3>Ничего не найдено</h3><p>Измени поисковый запрос.</p></div>';
+    return;
+  }
+  $('#view').innerHTML = '<div class="grid">' + list.map(movieCard).join('') + '</div>';
+}
 
-  $('#grid').innerHTML = list.slice(0, shown).map(gameCardHTML).join('');
-  setCount('Найдено: ' + list.length.toLocaleString('ru-RU') + ' игр');
-  $('#moreBtn').hidden = shown >= list.length;
-  if (!$('#moreBtn').hidden) $('#moreBtn').textContent = 'Показать ещё ' + (list.length-shown).toLocaleString('ru-RU');
-  $('#applyBtn').textContent = 'Показать ' + list.length.toLocaleString('ru-RU');
+function renderFriends(){
+  if (!isAuth()){
+    $('#count').textContent = 'Войдите';
+    $('#view').innerHTML = '<div class="empty"><div class="ico"></div>'
+      + '<h3>Войдите, чтобы добавлять друзей</h3>'
+      + '<p>Список друзей привязан к аккаунту и хранится в этом браузере.</p>'
+      + '<button class="btn solid" data-login>Войти</button></div>';
+    return;
+  }
+  $('#count').textContent = state.friends.length + ' друзей';
+  var html = '<div class="panel">';
+  html += '<div class="addfriend"><input id="friendInput" type="text" placeholder="Ник друга (2–24)" maxlength="24">'
+       +  '<button class="btn solid" data-addfriend>Добавить</button></div>';
+  if (!state.friends.length){
+    html += '<div class="empty"><div class="ico"></div><h3>Пока никого нет</h3>'
+         +  '<p>Добавь друга по нику — он появится в списке.</p></div>';
+  } else {
+    html += '<div class="friends">';
+    state.friends.forEach(function(f, i){
+      var hue = (i*67) % 360;
+      html += '<div class="friend">'
+        + '<div class="fa" style="background:hsl('+hue+',60%,45%)">'+esc(initial(f.name))+'</div>'
+        + '<div class="fi"><b>'+esc(f.name)+'</b><small>добавлен '+new Date(f.added).toLocaleDateString('ru-RU')+'</small></div>'
+        + '<button class="x" data-removefriend="'+esc(f.name)+'">✕</button>'
+        + '</div>';
+    });
+    html += '</div>';
+  }
+  html += '</div>';
+  $('#view').innerHTML = html;
+}
+
+function renderFavorites(){
+  var gameKeys = Object.keys(state.favorite).filter(function(k){ return k.indexOf('g:') === 0; });
+  var movieKeys = Object.keys(state.favorite).filter(function(k){ return k.indexOf('m:') === 0; });
+  var games = gameKeys.map(function(k){ return state.gamesById[k.slice(2)]; }).filter(Boolean);
+  var movies = movieKeys.map(function(k){ return state.moviesById[k.slice(2)]; }).filter(Boolean);
+
+  if (!games.length && !movies.length){
+    $('#count').textContent = '0';
+    $('#view').innerHTML = '<div class="empty"><div class="ico"></div>'
+      + '<h3>В избранном пусто</h3>'
+      + '<p>Нажми ☆ на карточке игры или фильма — они появятся здесь.</p></div>';
+    return;
+  }
+  $('#count').textContent = (games.length + movies.length) + ' в избранном';
+  var html = '';
+  if (games.length) html += '<h3 style="margin:0 0 10px;font-size:15px;color:var(--muted)">Игры · '+games.length+'</h3>'
+    + '<div class="grid">' + games.map(gameCard).join('') + '</div>';
+  if (movies.length) html += '<h3 style="margin:22px 0 10px;font-size:15px;color:var(--muted)">Фильмы · '+movies.length+'</h3>'
+    + '<div class="grid">' + movies.map(movieCard).join('') + '</div>';
+  $('#view').innerHTML = html;
+}
+
+function renderSettings(){
+  $('#count').textContent = '';
+  var html = '<div class="panel">';
+  if (isAuth()){
+    html += '<div class="row"><div class="info"><h4>'+esc(state.user.name)+'</h4>'
+         +  '<p>'+esc(state.user.email || '')+'</p></div>'
+         +  '<button class="btn danger" data-logout>Выйти</button></div>';
+  } else {
+    html += '<div class="row"><div class="info"><h4>Аккаунт</h4>'
+         +  '<p>Войдите или создайте аккаунт</p></div>'
+         +  '<button class="btn solid" data-login>Войти</button></div>';
+  }
+  html += '<div class="row"><div class="info"><h4>Избранное</h4>'
+       +  '<p id="favInfo">Сохранено ' + Object.keys(state.favorite).length + ' элементов</p></div>'
+       +  '<button class="btn danger" data-clearfav>Очистить</button></div>';
+  html += '<div class="row"><div class="info"><h4>Друзья</h4>'
+       +  '<p>В списке: ' + state.friends.length + '</p></div>'
+       +  '<button class="btn danger" data-clearfriends>Очистить</button></div>';
+  html += '<div class="row"><div class="info"><h4>Источник игр</h4>'
+       +  '<p>storage.yandexcloud.net/playframe-data</p></div></div>';
+  html += '<div class="row"><div class="info"><h4>Сброс всего</h4>'
+       +  '<p>Удалить аккаунт, избранное и друзей</p></div>'
+       +  '<button class="btn danger" data-resetall>Сбросить</button></div>';
+  html += '<div class="row"><div class="info"><h4>О разделе «Фильмы»</h4>'
+       +  '<p>Сейчас показан демо-каталог. Как только в бакете появится movies-index.json, раздел переключится на реальные данные.</p></div></div>';
+  html += '</div>';
+  $('#view').innerHTML = html;
+}
+
+function render(){
+  if (state.view === 'settings'){ $('#tools').hidden = true; }
+  else if (state.view === 'friends'){ $('#tools').hidden = true; }
+  else { $('#tools').hidden = false; }
+
+  $('#pageTitle').textContent = TITLES[state.view] || 'Vibe';
+
+  if (state.view === 'games') renderGames();
+  else if (state.view === 'movies') renderMovies();
+  else if (state.view === 'friends') renderFriends();
+  else if (state.view === 'favorites') renderFavorites();
+  else if (state.view === 'settings') renderSettings();
+
+  updateFavCounters();
   updateFilterBadge();
 }
 
 function updateFilterBadge(){
   var n = 0;
-  Object.keys(state.genres).forEach(function(k){ if(state.genres[k]) n++; });
-  Object.keys(state.years).forEach(function(k){ if(state.years[k]) n++; });
-  if (state.price !== 'all') n++;
-  var b = $('#filterBadge'); b.hidden = n === 0; b.textContent = n;
+  Object.keys(state.filters.genres).forEach(function(k){ if (state.filters.genres[k]) n++; });
+  Object.keys(state.filters.years).forEach(function(k){ if (state.filters.years[k]) n++; });
+  if (state.filters.price !== 'all') n++;
+  var b = $('#fcount');
+  b.hidden = n === 0;
+  b.textContent = n;
 }
 
-/* ═══ MODAL ═══ */
-function openModal(key){
+/* ═══ КЛИКИ ПО #view ═══ */
+$('#view').addEventListener('click', function(e){
+  var b;
+  if ((b = e.target.closest('[data-fav]'))){
+    e.preventDefault(); e.stopPropagation();
+    var key = b.getAttribute('data-fav');
+    toggleFav(key);
+    var on = isFav(key);
+    b.classList.toggle('on', on);
+    b.textContent = on ? '★' : '☆';
+    return;
+  }
+  if ((b = e.target.closest('[data-open]'))){ openCard(b.getAttribute('data-open')); return; }
+  if (e.target.closest('[data-more]')){ state.page++; render(); return; }
+  if (e.target.closest('[data-reset]')){
+    state.filters = {genres:{},years:{},price:'all'};
+    state.query = ''; $('#search').value = '';
+    $$('.chip','#genresBox').forEach(function(c){ c.classList.remove('on'); });
+    $$('.chip','#yearsBox').forEach(function(c){ c.classList.remove('on'); });
+    $$('.chip','#priceBox').forEach(function(c){ c.classList.toggle('on', c.dataset.price === 'all'); });
+    render(); return;
+  }
+  if (e.target.closest('[data-retry]')){ state.gamesError = null; loadGames(); return; }
+  if (e.target.closest('[data-login]')){ openAuth('login'); return; }
+  if (e.target.closest('[data-logout]')){ logout(); return; }
+  if (e.target.closest('[data-addfriend]')){
+    var inp = $('#friendInput'); if (!inp) return;
+    var n = String(inp.value||'').trim();
+    if (n.length < 2){ toast('Ник минимум 2 символа'); return; }
+    if (state.friends.some(function(f){ return f.name.toLowerCase() === n.toLowerCase(); })){ toast('Уже в друзьях'); return; }
+    state.friends.push({name:n, added:Date.now()});
+    lsSet('pf_friends', state.friends);
+    render(); toast('Добавлен: ' + n);
+    return;
+  }
+  if ((b = e.target.closest('[data-removefriend]'))){
+    var nm = b.getAttribute('data-removefriend');
+    state.friends = state.friends.filter(function(f){ return f.name !== nm; });
+    lsSet('pf_friends', state.friends);
+    render(); toast('Удалён: ' + nm);
+    return;
+  }
+  if (e.target.closest('[data-clearfav]')){
+    state.favorite = {}; lsSet('pf_favs', state.favorite);
+    render(); toast('Избранное очищено');
+    return;
+  }
+  if (e.target.closest('[data-clearfriends]')){
+    state.friends = []; lsSet('pf_friends', state.friends);
+    render(); toast('Список друзей очищен');
+    return;
+  }
+  if (e.target.closest('[data-resetall]')){
+    if (!confirm('Сбросить аккаунт, избранное и друзей?')) return;
+    ['pf_favs','pf_friends','pf_user','pf_session'].forEach(function(k){
+      try { localStorage.removeItem(k); } catch(err){}
+    });
+    state.favorite = {}; state.friends = []; state.user = null; state.session = false;
+    renderAuthSlot(); render(); toast('Всё сброшено');
+    return;
+  }
+});
+
+function logout(){
+  state.session = false;
+  try { localStorage.setItem('pf_session','0'); } catch(e){}
+  renderAuthSlot(); render(); toast('Вы вышли');
+}
+
+/* ═══ МОДАЛКА КАРТОЧКИ ═══ */
+function openCard(key){
   var parts = String(key).split(':');
   var type = parts[0], id = parts[1];
-  var item = type === 'game' ? state.byId[id] : state.moviesById[id];
+  var item = type === 'g' ? state.gamesById[id] : state.moviesById[id];
   if (!item) return;
+
+  var title = type === 'g' ? item.name : item.title;
   var img = item.header_image || item.poster_url || '';
-  var html = (img ? '<div class="modal-hero"><img src="'+esc(img)+'" alt=""></div>' : '<div class="modal-hero"></div>');
-  html += '<button class="modal-close" onclick="document.getElementById(\'modal\').classList.remove(\'open\');document.body.style.overflow=\'\'">✕</button>';
-  html += '<div class="modal-content"><h2>'+esc(item.name || item.title || '—')+'</h2>';
+  var html = '';
+  html += img  
+    ? '<div class="hero"><img src="'+esc(img)+'" alt="" onerror="this.parentNode.className=\'hero ph\';this.parentNode.style.cssText=\''+phGrad(title)+'\';this.parentNode.textContent=\''+esc(initial(title))+'\';"></div>'
+    : '<div class="hero ph" style="'+phGrad(title)+'">'+esc(initial(title))+'</div>';
+  html += '<button class="mclose" data-mclose>✕</button>';
+  html += '<div class="mcontent">';
+  html += '<h2>'+esc(title)+'</h2>';
   var meta = [];
-  if (item.release_date || item.year) meta.push(esc(item.release_date || item.year));
-  if (item.developers && item.developers.length) meta.push(esc(item.developers.join(', ')));
-  if (meta.length) html += '<div class="modal-meta">'+meta.join(' · ')+'</div>';
+  if (type === 'g' && item.release_date) meta.push(item.release_date);
+  if (type === 'm' && item.year) meta.push(item.year);
+  if (item.developers && item.developers.length) meta.push(item.developers.join(', '));
+  if (meta.length) html += '<div class="mmeta">'+esc(meta.join(' · '))+'</div>';
   var desc = item.short_description || item.overview;
-  if (desc) html += '<p class="modal-desc">'+esc(desc)+'</p>';
-  if (item.genres && item.genres.length) html += '<div class="modal-tags">'+item.genres.map(function(x){ return '<span class="modal-tag">'+esc(x)+'</span>'; }).join('')+'</div>';
-  if (type==='game'){
-    if (item.publishers && item.publishers.length) html += '<div class="modal-row"><b>Издатель:</b>'+esc(item.publishers.join(', '))+'</div>';
-    var extra = [ item.is_free ? 'Бесплатно' : (item.price_usd ? '$'+Number(item.price_usd).toFixed(2) : '—') ];
-    if (item.metacritic) extra.push('Metacritic: '+item.metacritic);
-    if (item.recommendations) extra.push('Отзывов: '+item.recommendations.toLocaleString('ru-RU'));
-    html += '<div class="modal-row">'+extra.join(' · ')+'</div>';
-    html += '<div class="modal-actions"><a class="btn solid grow" href="https://store.steampowered.com/app/'+esc(item.appid)+'/" target="_blank" rel="noopener">Открыть в Steam</a>';
-    html += '<button class="btn" data-fav-modal="'+esc(item.appid)+'">'+(state.favorites[String(item.appid)] ? '★ В избранном' : '☆ В избранное')+'</button></div>';
-  } else {
-    html += '<div class="modal-actions"><button class="btn grow" onclick="document.getElementById(\'modal\').classList.remove(\'open\');document.body.style.overflow=\'\'">Закрыть</button></div>';
+  if (desc) html += '<p class="mdesc">'+esc(desc)+'</p>';
+  if (item.genres && item.genres.length){
+    html += '<div class="mtags">' + item.genres.map(function(x){
+      return '<span class="mtag">'+esc(x)+'</span>';
+    }).join('') + '</div>';
   }
-  html += '</div>';
-  var inner = $('#modalInner'); inner.innerHTML = html;
-  var favBtn = inner.querySelector('[data-fav-modal]');
-  if (favBtn) favBtn.addEventListener('click', function(){
-    toggleFav(id); this.textContent = state.favorites[String(id)] ? '★ В избранном' : '☆ В избранное';
-    if (state.view==='favorites') render(true);
+  if (type === 'g'){
+    if (item.publishers && item.publishers.length){
+      html += '<div class="mrow"><b>Издатель:</b>'+esc(item.publishers.join(', '))+'</div>';
+    }
+    var line = [item.is_free ? 'Бесплатно' : (item.price_usd ? '$'+Number(item.price_usd).toFixed(2) : '—')];
+    if (item.metacritic) line.push('Metacritic: ' + item.metacritic);
+    if (item.recommendations) line.push('Отзывов: ' + item.recommendations.toLocaleString('ru-RU'));
+    html += '<div class="mrow">'+esc(line.join(' · '))+'</div>';
+  }
+  html += '<div class="mactions">';
+  if (type === 'g'){
+    html += '<a class="btn solid grow" href="https://store.steampowered.com/app/'+esc(item.appid)+'/" target="_blank" rel="noopener">Открыть в Steam</a>';
+  }
+  var favNow = isFav(key);
+  html += '<button class="btn" data-modalfav="'+esc(key)+'">'+(favNow?'★ В избранном':'☆ В избранное')+'</button>';
+  html += '</div></div>';
+
+  var inner = $('#modalInner');
+  inner.innerHTML = html;
+  inner.querySelector('[data-mclose]').addEventListener('click', closeModal);
+  var fb = inner.querySelector('[data-modalfav]');
+  if (fb) fb.addEventListener('click', function(){
+    toggleFav(key);
+    fb.textContent = isFav(key) ? '★ В избранном' : '☆ В избранное';
   });
-  $('#modal').classList.add('open'); document.body.style.overflow = 'hidden';
+  $('#modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
-
-function toggleFav(id){
-  id = String(id);
-  if (state.favorites[id]){ delete state.favorites[id]; toast('Убрано из избранного'); }
-  else { state.favorites[id]=1; toast('Добавлено в избранное'); }
-  saveFavs();
+function closeModal(){
+  $('#modal').classList.remove('open');
+  if (!$('.sheet.open')) document.body.style.overflow = '';
 }
+$('#modal').addEventListener('click', function(e){ if (e.target === this) closeModal(); });
 
-/* ═══ NAV ═══ */
+/* ═══ НАВИГАЦИЯ ═══ */
 function setView(v){
-  state.view = v;
+  state.view = v; state.page = 0;
   $$('.tab').forEach(function(t){ t.classList.toggle('on', t.dataset.view === v); });
   $$('.navlink').forEach(function(t){ t.classList.toggle('on', t.dataset.view === v); });
-  closeAll(); render(true); window.scrollTo({top:0, behavior:'smooth'});
+  closeAll();
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
 }
-$$('.tab, .navlink').forEach(function(b){ if (b.dataset.view) b.addEventListener('click', function(){ setView(b.dataset.view); }); });
+$$('.tab, .navlink').forEach(function(b){
+  if (b.dataset.view) b.addEventListener('click', function(){ setView(b.dataset.view); });
+});
 
-/* ═══ UI ═══ */
-function openDrawer(){ $('#drawer').classList.add('open'); $('#backdrop').classList.add('open'); document.body.style.overflow='hidden'; }
-function openSheet(sel){ $(sel).classList.add('open'); $('#backdrop').classList.add('open'); document.body.style.overflow='hidden'; }
+/* ═══ ШТОРКИ ═══ */
+function openSheet(sel){ $(sel).classList.add('open'); document.body.style.overflow = 'hidden'; }
 function closeAll(){
-  $$('.drawer, .sheet').forEach(function(x){ x.classList.remove('open'); });
-  $('#backdrop').classList.remove('open');
-  if (!$('#modal').classList.contains('open')) document.body.style.overflow='';
+  $$('.sheet').forEach(function(x){ x.classList.remove('open'); });
+  if (!$('#modal').classList.contains('open')) document.body.style.overflow = '';
 }
-
-$('#burger').addEventListener('click', openDrawer);
-$('#drawerClose').addEventListener('click', closeAll);
-$('#backdrop').addEventListener('click', closeAll);
 $('#sheetClose').addEventListener('click', closeAll);
 $('#authClose').addEventListener('click', closeAll);
 $('#filterBtn').addEventListener('click', function(){ openSheet('#sheet'); });
-$('#filterBtnMobile').addEventListener('click', function(){ openSheet('#sheet'); });
-$('#sortBtnMobile').addEventListener('click', function(){ openSheet('#sheet'); $('#sortSel').focus(); });
 $('#applyBtn').addEventListener('click', closeAll);
-$('#searchToggle').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); setTimeout(function(){ $('#search').focus(); }, 300); });
-document.addEventListener('keydown', function(e){ if (e.key==='Escape'){ closeAll(); $('#modal').classList.remove('open'); document.body.style.overflow=''; } });
-
-// drag to close  
-var startY = 0;
-document.addEventListener('touchstart', function(e){ if (e.target.closest('.sheet')) startY = e.touches[0].clientY; }, {passive:true});
-document.addEventListener('touchmove', function(e){ if (e.target.closest('.sheet') && e.touches[0].clientY - startY > 80) closeAll(); }, {passive:true});
-
-// search  
-var searchTimer;
-$('#search').addEventListener('input', function(){
-  clearTimeout(searchTimer); searchTimer = setTimeout(function(){ state.query = $('#search').value; render(true); }, 200);
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){ closeAll(); closeModal(); }
 });
 
-// filters  
+/* ═══ ПОИСК / ФИЛЬТРЫ ═══ */
+var searchTimer;
+$('#search').addEventListener('input', function(){
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){ state.query = $('#search').value; state.page = 0; render(); }, 200);
+});
+
 $('#genresBox').addEventListener('click', function(e){
   var b = e.target.closest('[data-genre]'); if (!b) return;
   var g = b.dataset.genre;
-  if (state.genres[g]) delete state.genres[g]; else state.genres[g]=1;
-  b.classList.toggle('on', !!state.genres[g]); render(true);
+  if (state.filters.genres[g]) delete state.filters.genres[g]; else state.filters.genres[g] = 1;
+  b.classList.toggle('on', !!state.filters.genres[g]); state.page = 0; render();
 });
 $('#yearsBox').addEventListener('click', function(e){
   var b = e.target.closest('[data-year]'); if (!b) return;
   var y = b.dataset.year;
-  if (state.years[y]) delete state.years[y]; else state.years[y]=1;
-  b.classList.toggle('on', !!state.years[y]); render(true);
+  if (state.filters.years[y]) delete state.filters.years[y]; else state.filters.years[y] = 1;
+  b.classList.toggle('on', !!state.filters.years[y]); state.page = 0; render();
 });
 $('#priceBox').addEventListener('click', function(e){
   var b = e.target.closest('[data-price]'); if (!b) return;
-  state.price = b.dataset.price;
-  $$('[data-price]', $('#priceBox')).forEach(function(x){ x.classList.toggle('on', x === b); });
-  render(true);
+  state.filters.price = b.dataset.price;
+  $$('[data-price]','#priceBox').forEach(function(x){ x.classList.toggle('on', x === b); });
+  state.page = 0; render();
 });
-$('#sortSel').addEventListener('change', function(){ state.sort = this.value; render(true); });
+$('#sortSel').addEventListener('change', function(){
+  state.sort = this.value; state.page = 0; render();
+});
 $('#resetBtn').addEventListener('click', function(){
-  state.genres={}; state.years={}; state.price='all'; state.sort='popular'; state.query='';
-  $('#search').value=''; $('#sortSel').value='popular';
-  $$('.chip', $('#genresBox')).forEach(function(c){ c.classList.remove('on'); });
-  $$('.chip', $('#yearsBox')).forEach(function(c){ c.classList.remove('on'); });
-  $$('.chip', $('#priceBox')).forEach(function(c){ c.classList.toggle('on', c.dataset.price==='all'); });
-  render(true); toast('Фильтры сброшены');
-});
-$('#moreBtn').addEventListener('click', function(){ state.page++; render(false); });
-
-// grid clicks  
-$('#grid').addEventListener('click', function(e){
-  var favBtn = e.target.closest('[data-fav]');
-  if (favBtn){ e.preventDefault(); e.stopPropagation(); var id=favBtn.getAttribute('data-fav'); toggleFav(id); var on=!!state.favorites[id]; favBtn.classList.toggle('on', on); favBtn.textContent=on?'★':'☆'; if (state.view==='favorites') render(true); return; }
-  var card = e.target.closest('[data-open]'); if (card) openModal(card.getAttribute('data-open'));
-});
-$('#modal').addEventListener('click', function(e){ if (e.target === this){ this.classList.remove('open'); if (!$('.drawer.open') && !$('.sheet.open')) document.body.style.overflow=''; } });
-
-// settings actions  
-$('#clearFavs').addEventListener('click', function(){ state.favorites={}; saveFavs(); render(true); toast('Избранное очищено'); });
-$('#resetAll').addEventListener('click', function(){
-  if (!confirm('Сбросить всё: избранное, друзья, аккаунт?')) return;
-  ['pf_favs_v1','pf_friends_v1','pf_user_v1','pf_session_v1'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
-  state.favorites={}; state.friends=[]; state.user=null;
-  renderAuthBtn(); renderFriends(); renderSettings(); updateFavBadges(); render(true); toast('Всё сброшено');
+  state.filters = {genres:{},years:{},price:'all'};
+  state.sort = 'popular'; state.query = '';
+  $('#search').value = ''; $('#sortSel').value = 'popular';
+  $$('.chip','#genresBox').forEach(function(c){ c.classList.remove('on'); });
+  $$('.chip','#yearsBox').forEach(function(c){ c.classList.remove('on'); });
+  $$('.chip','#priceBox').forEach(function(c){ c.classList.toggle('on', c.dataset.price === 'all'); });
+  state.page = 0; render(); toast('Фильтры сброшены');
 });
 
-/* ═══ BOOT ═══ */
-updateFavBadges();
-renderAuthBtn();
-bootstrapGames();
+/* ═══ СТАРТ ═══ */
+renderAuthSlot();
+updateFavCounters();
+render();
+loadGames();
 })();
 </script>
 </body>
