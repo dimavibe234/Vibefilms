@@ -1245,4 +1245,144 @@
   })();
   </script>
 </body>
+<script>
+(function () {
+  function ready(fn){
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  // Словари: data-атрибут → эмодзи  
+  const MOODS_MOVIES = {
+    action:   '', comedy:  '', scifi:    '', fantasy:  '',
+    thriller: '', crime:   '🕵️', romance:  '', cartoon:  '',
+    horror:   '', adventure:'', drama:   '', documentary:'',
+    anime:    '', family:  '', mystery: '', war:      '',
+    western:  '', musical: '', sport:   '', history:  ''
+  };
+  const MOODS_GAMES = {
+    all:      '', relax:    '', action:  '', story:   '',
+    hardcore: '', horror:   '', rpg:     '', strategy:'',
+    racing:   '', sport:   '', indie:   '', openworld:'',
+    shooter:  '', puzzle:   '', sandbox: '', survival:''
+  };
+  const AI_HINTS = [
+    [/расслаб|отдохн|chill/i, ''],
+    [/сюжет|истор|выбор|narrativ/i, ''],
+    [/хардкор|сложн|souls|challenge/i, ''],
+    [/вечер|коротк|short/i, ''],
+    [/друз|компан|co-?op|multiplayer/i, ''],
+    [/шедевр|лучш|top|классик/i, '']
+  ];
+  const NAV_ICONS = {
+    'nav-movies':'','nav-games':'','nav-wave':'〜',
+    'nav-favorites':'♥','nav-people':'','nav-friends':''
+  };
+  const DRAWER_ICONS = {
+    movies:'', games:'', wave:'〜', favorites:'♥',
+    people:'', friends:''
+  };
+  const QUICK_ICONS = {
+    'random-btn':'','masterpiece-btn':'',
+    'game-random-btn':'','game-popular-btn':''
+  };
+
+  function setIfEmpty(el, emoji) {
+    if (!el) return;
+    if (el.textContent.trim()) return;
+    el.textContent = emoji;
+  }
+
+  function fillAll() {
+    // 1) Жанры фильмов  
+    document.querySelectorAll('#moods [data-mood]').forEach(btn => {
+      const ico = btn.querySelector('.mg-ico');
+      const mood = btn.dataset.mood;
+      if (ico && MOODS_MOVIES[mood]) setIfEmpty(ico, MOODS_MOVIES[mood]);
+    });
+
+    // 2) Настроения игр  
+    document.querySelectorAll('#game-moods [data-mood]').forEach(btn => {
+      const ico = btn.querySelector('.mc-ico');
+      const mood = btn.dataset.mood;
+      if (ico && MOODS_GAMES[mood]) setIfEmpty(ico, MOODS_GAMES[mood]);
+    });
+
+    // 3) Подсказки нейросети  
+    document.querySelectorAll('.ai-hint-chip').forEach(btn => {
+      const ico = btn.querySelector('.hi-ico');
+      if (!ico) return;
+      const q = (btn.dataset.query || '') + ' ' + (btn.textContent || '');
+      for (const [rx, emoji] of AI_HINTS) {
+        if (rx.test(q)) { setIfEmpty(ico, emoji); break; }
+      }
+    });
+
+    // 4) Верхнее меню (шапка)
+    Object.entries(NAV_ICONS).forEach(([id, emoji]) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      setIfEmpty(btn.querySelector('.nav-ico'), emoji);
+    });
+
+    // 5) Выезжающее меню  
+    document.querySelectorAll('.drawer-item[data-tab]').forEach(btn => {
+      const ico = btn.querySelector('.di-ico');
+      const tab = btn.dataset.tab;
+      if (ico && DRAWER_ICONS[tab]) setIfEmpty(ico, DRAWER_ICONS[tab]);
+    });
+    // Мой ПК / Настройки / Плейлисты  
+    setIfEmpty(document.querySelector('#drawer-pc .di-ico'), '');
+    setIfEmpty(document.querySelector('#drawer-settings .di-ico'), '⚙');
+    setIfEmpty(document.querySelector('#drawer-playlists .di-ico'), '≡');
+
+    // 6) Кнопки шапки  
+    setIfEmpty(document.getElementById('pc-toggle'), '');
+    setIfEmpty(document.getElementById('settings-toggle'), '⚙');
+    const plIco = document.querySelector('#playlists-toggle .pl-ico');
+    if (plIco) setIfEmpty(plIco, '≡');
+
+    // 7) Быстрый старт  
+    Object.entries(QUICK_ICONS).forEach(([id, emoji]) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      setIfEmpty(btn.querySelector('.qc-mark'), emoji);
+    });
+
+    // 8) Табы Поиск / Нейросеть  
+    document.querySelectorAll('.tab-btn .tab-ico').forEach(ico => {
+      const target = ico.closest('.tab-btn')?.dataset.target || '';
+      setIfEmpty(ico, target.includes('ai') ? '' : '');
+    });
+
+    // 9) Кнопки производительности / анкеты  
+    const perfIco = document.querySelector('#perf-toggle-btn .bp-ico');
+    if (perfIco) setIfEmpty(perfIco, '');
+    const anketIco = document.querySelector('#anketa-btn .bp-ico');
+    if (anketIco) setIfEmpty(anketIco, '✎');
+
+    // 10) Тип-свичи (Фильмы/Сериалы/Мультики, Игры/Фильмы и т.д.)
+    document.querySelectorAll('.type-switch button').forEach(btn => {
+      const t = (btn.dataset.type || btn.dataset.wave || btn.dataset.fav || btn.dataset.people || '').toLowerCase();
+      if (!t) return;
+      if (btn.textContent.trim().length > 3) return; // уже есть текст — не трогаем  
+      // на самом деле просто добавляем эмодзи в начало, если нет  
+    });
+  }
+
+  ready(function () {
+    fillAll();
+    // Повторно — на случай динамической подгрузки  
+    setTimeout(fillAll, 500);
+    setTimeout(fillAll, 2000);
+
+    // Следим за DOM (если script.js перерисовывает)
+    if (window.MutationObserver) {
+      new MutationObserver(() => fillAll()).observe(document.body, {
+        childList: true, subtree: true  
+      });
+    }
+  });
+})();
+</script>
 </html>

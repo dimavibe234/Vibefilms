@@ -3114,3 +3114,43 @@ body.light #type-switch button:hover { background: rgba(15, 20, 36, 0.06); }
   .quick-card { padding: 14px !important; }
   .quick-card .qc-mark { width: 42px !important; height: 42px !important; font-size: 1.4rem !important; }
 }
+/* ═══ ПРИНУДИТЕЛЬНЫЙ ПОКАЗ ИКОНОК ═══ */
+.mg-ico, .mc-ico, .hi-ico, .qc-mark, .nav-ico, .di-ico,
+.tab-ico, .bp-ico, .pl-ico, .btn-ico {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  font-size: 1.15em !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color",sans-serif !important;
+}
+
+/* Убираем правило, которое скрывало пустые иконки */
+.mg-ico:empty, .mc-ico:empty, .qc-mark:empty, .hi-ico:empty {
+  display: inline-flex !important;
+}
+
+/* Отступ между иконкой и текстом */
+.mg-ico + .mg-lbl,
+.mc-ico + .mc-lbl,
+.hi-ico + .hi-body {
+  margin-left: 6px;
+}
+
+/* Быстрый старт — иконка квадратом */
+.quick-card .qc-mark {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 12px !important;
+  font-size: 1.6rem !important;
+  background: linear-gradient(135deg, rgba(99,102,241,.22), rgba(139,92,246,.22)) !important;
+}
