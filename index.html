@@ -15,6 +15,48 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" defer></script>
 </head>
 <body>
+  <script>  
+(function(){
+  var btn = document.getElementById('burger-btn');
+  var drawer = document.getElementById('mobile-drawer');
+  var back = document.getElementById('drawer-backdrop');
+  var closeBtn = document.getElementById('drawer-close');
+  function open(){
+    if (!drawer) return;
+    drawer.classList.add('open');
+    back && back.classList.add('open');
+    btn && btn.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    drawer && drawer.classList.remove('open');
+    back && back.classList.remove('open');
+    btn && btn.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  btn && btn.addEventListener('click', open);
+  back && back.addEventListener('click', close);
+  closeBtn && closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+
+  document.querySelectorAll('.drawer-item[data-tab]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (typeof window.switchMainTab === 'function') window.switchMainTab(b.dataset.tab);
+      document.querySelectorAll('.drawer-item[data-tab]').forEach(function(x){
+        x.classList.toggle('active', x === b);
+      });
+      close();
+    });
+  });
+  var pcb = document.getElementById('drawer-pc');
+  pcb && pcb.addEventListener('click', function(){ close(); document.getElementById('pc-toggle')?.click(); });
+  var stb = document.getElementById('drawer-settings');
+  stb && stb.addEventListener('click', function(){ close(); document.getElementById('settings-toggle')?.click(); });
+  var plb = document.getElementById('drawer-playlists');
+  plb && plb.addEventListener('click', function(){ close(); document.getElementById('playlists-toggle')?.click(); });
+})();
+</script>  
+
   <div class="bg-glow" aria-hidden="true"></div>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
